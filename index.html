@@ -3,116 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeemy's Web Lab Portfolio</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <title>JEEMY // CSF3133 CYBER ARCHIVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <div class="cyber-grid-bg"></div>
+
     <div class="container">
-        <header class="hero-header">
-            <img src="PngIndex/photo1.png" alt="Jeemy Martial Arts Action" class="hero-bg">
-            <div class="hero-overlay">
-                <div class="profile-ring">
-                    <img src="PngIndex/photo2.png" alt="Jeemy Profile Picture" class="profile-img">
+        <nav class="hud-bar">
+            <div class="hud-status">
+                <span class="pulse-dot"></span>
+                <span>SYS.ONLINE // UMT.MOBILE_COMPUTING</span>
+            </div>
+            <div class="hud-id">ID: S81029 &bull; CSF3133</div>
+        </nav>
+
+        <header class="hero-bento">
+            <img src="action.jpg" alt="Jeemy Action Backdrop" class="hero-bg">
+            <div class="hero-content">
+                <div class="avatar-wrapper">
+                    <div class="avatar-ring">
+                        <img src="profile.jpg" alt="Jeemy Profile" class="profile-img">
+                    </div>
+                    <span class="lvl-tag">DEV // 03</span>
                 </div>
-                <h1><span>Jeemy's</span> Web Programming Labs</h1>
-                <p>Directory of completed lab exercises and coursework</p>
-                <span class="course-pill">CSF3133 &bull; Bachelor of Computer Science (Mobile Computing)</span>
+                <div class="hero-info">
+                    <p class="eyebrow">WEB-BASED INTERFACE DESIGN ARCHIVE</p>
+                    <h1>JEEMY<span>.SYS</span></h1>
+                    <p class="bio">Interactive coursework directory &amp; UI engineering modules. Hover or tap any module card to flip and access exercise files.</p>
+                </div>
             </div>
         </header>
 
         <main class="lab-grid">
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 1</h2>
-                    <span class="badge">3 Exercises</span>
-                </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab1Jeemy/Html/Lab1WonderExer.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab1Jeemy/Html/lab1_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab1Jeemy/Html/lab1_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
 
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 2</h2>
-                    <span class="badge">4 Exercises</span>
+            <!-- Lab 1 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab1.jpg" alt="Lab 1 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 01</span>
+                            <h2>LAB 1</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 1</h3>
+                            <span class="badge">3 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab1Jeemy/Html/Lab1WonderExer.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab1Jeemy/Html/lab1_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab1Jeemy/Html/lab1_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab2Jeemy/Lab2ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab2Jeemy/Lab2_Exer2.html"><span>Exercise 2</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab2Jeemy/Lab2_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab2Jeemy/Lab2_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
+            </div>
 
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 3</h2>
-                    <span class="badge">3 Exercises</span>
+            <!-- Lab 2 -->
+            <div class="flip-card accent-magenta">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab2.jpg" alt="Lab 2 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 02</span>
+                            <h2>LAB 2</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 2</h3>
+                            <span class="badge">4 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab2Jeemy/Lab2ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab2Jeemy/Lab2_Exer2.html"><span>Exercise 2</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab2Jeemy/Lab2_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab2Jeemy/Lab2_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab3Jeemy/Lab3ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab3Jeemy/Lab3_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab3Jeemy/Lab3_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
+            </div>
 
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 4</h2>
-                    <span class="badge">3 Exercises</span>
+            <!-- Lab 3 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab3.jpg" alt="Lab 3 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 03</span>
+                            <h2>LAB 3</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 3</h3>
+                            <span class="badge">3 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab3Jeemy/Lab3ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab3Jeemy/Lab3_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab3Jeemy/Lab3_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab4Jeemy/Html/Lab4ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab4Jeemy/Html/Lab4_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab4Jeemy/Html/Lab4_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
+            </div>
 
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 5</h2>
-                    <span class="badge">3 Exercises</span>
+            <!-- Lab 4 -->
+            <div class="flip-card accent-magenta">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab4.jpg" alt="Lab 4 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 04</span>
+                            <h2>LAB 4</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 4</h3>
+                            <span class="badge">3 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab4Jeemy/Html/Lab4ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab4Jeemy/Html/Lab4_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab4Jeemy/Html/Lab4_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab5Jeemy/Html/Lab5ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab5Jeemy/Html/Lab5_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab5Jeemy/Html/Lab5_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
+            </div>
 
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 6</h2>
-                    <span class="badge">3 Exercises</span>
+            <!-- Lab 5 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab5.jpg" alt="Lab 5 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 05</span>
+                            <h2>LAB 5</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 5</h3>
+                            <span class="badge">3 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab5Jeemy/Html/Lab5ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab5Jeemy/Html/Lab5_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab5Jeemy/Html/Lab5_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab6Jeemy/Html/Lab6ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab6Jeemy/Html/Lab6_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab6Jeemy/Html/Lab6_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
+            </div>
 
-            <section class="lab-card">
-                <div class="card-header">
-                    <h2>Lab 7</h2>
-                    <span class="badge">3 Exercises</span>
+            <!-- Lab 6 -->
+            <div class="flip-card accent-magenta">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab6.jpg" alt="Lab 6 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 06</span>
+                            <h2>LAB 6</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 6</h3>
+                            <span class="badge">3 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab6Jeemy/Html/Lab6ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab6Jeemy/Html/Lab6_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab6Jeemy/Html/Lab6_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="exercise-list">
-                    <li><a href="Lab7Jeemy/Html/Lab7ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab7Jeemy/Html/Lab7_ExerA.html"><span>Exercise A</span><span class="arrow">&rarr;</span></a></li>
-                    <li><a href="Lab7Jeemy/Html/Lab7_ExerB.html"><span>Exercise B</span><span class="arrow">&rarr;</span></a></li>
-                </ul>
-            </section>
+            </div>
+
+            <!-- Lab 7 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="lab7.jpg" alt="Lab 7 Cover" class="card-cover">
+                        <div class="front-overlay">
+                            <span class="mod-code">MOD // 07</span>
+                            <h2>LAB 7</h2>
+                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
+                        </div>
+                    </div>
+                    <div class="flip-back">
+                        <div class="back-header">
+                            <h3>LAB 7</h3>
+                            <span class="badge">3 FILES</span>
+                        </div>
+                        <ul class="exercise-list">
+                            <li><a href="Lab7Jeemy/Html/Lab7ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab7Jeemy/Html/Lab7_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
+                            <li><a href="Lab7Jeemy/Html/Lab7_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
         </main>
 
         <footer>
-            <p>Hosted on GitHub Pages &bull; <span>Jeemy (S81029)</span></p>
+            <p>DEPLOYED ON GITHUB PAGES &bull; <span>JEEMY (S81029)</span> &bull; UMT</p>
         </footer>
     </div>
 
