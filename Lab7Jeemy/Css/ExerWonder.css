@@ -190,7 +190,7 @@ body {
 
 /* 2. Form on Image */
 .bg-form-img {
-    background-image: linear-gradient(to right, rgba(7, 8, 10, 0.2), rgba(7, 8, 10, 0.85)), url("member-bg.png");
+    background-image: linear-gradient(to right, rgba(7, 8, 10, 0.2), rgba(7, 8, 10, 0.85)), url("../Png/member-bg.png");
     min-height: 420px;
     background-position: center;
     background-repeat: no-repeat;
