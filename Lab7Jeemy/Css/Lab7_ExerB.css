@@ -157,7 +157,7 @@ body {
 
 /* 4. Form on Image */
 .form-bg {
-  background-image: url("photoB1.png");
+  background-image: url("../Png/photoB1.png");
   background-size: cover;
   background-position: center;
   padding: 40px 20px;
