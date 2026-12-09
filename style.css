@@ -101,19 +101,20 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: center 25%;
-    opacity: 0.25;
-    filter: grayscale(40%) contrast(1.15);
+    opacity: 0.55;
+    filter: grayscale(20%) contrast(1.1);
 }
 
 .hero-content {
     position: relative;
     z-index: 1;
-    background: linear-gradient(110deg, rgba(4, 6, 14, 0.92) 35%, rgba(11, 16, 30, 0.68) 100%);
+    background: linear-gradient(110deg, rgba(4, 6, 14, 0.78) 35%, rgba(11, 16, 30, 0.35) 100%);
     padding: 2.5rem;
     display: flex;
     align-items: center;
     gap: 2rem;
 }
+
 
 .avatar-wrapper {
     position: relative;
