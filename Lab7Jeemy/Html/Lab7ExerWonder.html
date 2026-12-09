@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseFit Studio | Train Stronger Every Day</title>
+    <!-- Font Awesome for Social Media Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="ExerWonder.css">
+</head>
+<body>
+
+    <!-- 3. Side Navigation -->
+    <nav class="sidenav" id="mySidenav">
+        <div class="brand-logo">PULSE<span>FIT</span></div>
+        <a href="#home">Home</a>
+        <a href="#programs">Workout Programs</a>
+        <a href="#join">Member Portal</a>
+        <a href="#coach">Head Coach</a>
+        <a href="#challenge">Fitness Challenge</a>
+        <a href="#faq">Gym FAQ</a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+
+        <!-- 1. Transparent Image Text -->
+        <section id="home" class="hero-container">
+            <img src="hero-gym.png" alt="Gym Workout Floor">
+            <div class="transparent-overlay">
+                <h1>Push Beyond Your Limits</h1>
+                <p>Strength training, HIIT sessions, and personalized coaching for every fitness level.</p>
+            </div>
+        </section>
+
+        <!-- 4. Automatic Slideshow -->
+        <section id="programs" class="section-box">
+            <h2>Training Programs</h2>
+            <div class="slideshow-container">
+                <div class="mySlides fade">
+                    <img src="../Png/slide1-strength.png" alt="Weightlifting">
+                    <div class="caption-text">Strength & Hypertrophy Training</div>
+                </div>
+
+                <div class="mySlides fade">
+                    <img src="../Png/slide2-cardio.png" alt="Cardio and HIIT">
+                    <div class="caption-text">High-Intensity Cardio & Endurance</div>
+                </div>
+
+                <div class="mySlides fade">
+                    <img src="../Png/slide3-yoga.png" alt="Yoga and Mobility">
+                    <div class="caption-text">Mobility, Stretching & Recovery</div>
+                </div>
+            </div>
+            <div class="dot-container">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <!-- 2. Form on Image -->
+        <section id="join" class="bg-form-img">
+            <form class="login-container" onsubmit="handleMemberLogin(event)">
+                <h2>Member Check-In</h2>
+                <p class="form-sub">Log in to book classes and view your workout schedule.</p>
+
+                <label for="email"><b>Member Email</b></label>
+                <input type="email" placeholder="Enter your email" name="email" required>
+
+                <label for="psw"><b>Password</b></label>
+                <input type="password" placeholder="Enter your password" name="psw" required>
+
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+        </section>
+
+        <!-- Two-Column Layout for Profile Card & Progress Bar -->
+        <div class="two-col-grid">
+
+            <!-- 5. Profile Card -->
+            <section id="coach" class="section-box">
+                <h2>Lead Fitness Coach</h2>
+                <div class="card">
+                    <img src="../Png/Ronaldoshah.png" alt="Personal Trainer">
+                    <h3>Coach Nazhimshah</h3>
+                    <p class="title">Certified Strength & Conditioning Coach</p>
+                    <p>Kuala Nerus Fitness Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-strava"></i></a>
+                    </div>
+                    <p><button class="card-btn" onclick="alert('Session request sent to Coach Daniel!')">Book 1-on-1 Session</button></p>
+                </div>
+            </section>
+
+            <!-- 6. Progress Bar -->
+            <section id="challenge" class="section-box">
+                <h2>30-Day Campus Fitness Challenge</h2>
+                <p>Track your completed workout sessions toward this month's 20-session target.</p>
+                
+                <div class="progress-wrapper">
+                    <div id="myProgress">
+                        <div id="myBar">65%</div>
+                    </div>
+                </div>
+                <p class="progress-note">Completed: <span id="sessionCount">13</span> / 20 workouts</p>
+                <button class="btn small-btn" onclick="completeWorkout()">+ Log Workout Session</button>
+            </section>
+
+        </div>
+
+        <!-- 7. Collapsible Section -->
+        <section id="faq" class="section-box">
+            <h2>Gym & Membership FAQ</h2>
+
+            <button class="collapsible">What are PulseFit Studio's opening hours?</button>
+            <div class="content">
+                <p>We are open daily from 6:30 AM to 11:00 PM, including weekends and public holidays.</p>
+            </div>
+
+            <button class="collapsible">Do you offer student membership rates?</button>
+            <div class="content">
+                <p>Yes! Full-time university students get 30% off monthly passes when presenting a valid student ID at the front desk.</p>
+            </div>
+
+            <button class="collapsible">Can beginners join group HIIT classes?</button>
+            <div class="content">
+                <p>Definitely. Our coaches provide modified movements for every exercise so beginners can train safely at their own pace.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 PulseFit Studio | CSF3133 Web-Based Interface Design Lab 7</p>
+        </footer>
+
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="ExerWonder.js"></script>
+</body>
+</html>
