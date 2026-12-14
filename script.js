@@ -94,7 +94,6 @@ const CAPSTONE_MODULE = {
     { name: "Exercise Wonderbuuk", path: "Lab7Jeemy/Html/Lab7ExerWonder.html" },
     { name: "Exercise A", path: "Lab7Jeemy/Html/Lab7_ExerA.html" },
     { name: "Exercise B", path: "Lab7Jeemy/Html/Lab7_ExerB.html" },
-    { name: "Capstone Main Index", path: "Lab7Jeemy/index.html" }
   ]
 };
 
