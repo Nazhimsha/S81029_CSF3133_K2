@@ -50,9 +50,9 @@ const LAB_MODULES = [
     theme: "theme-magenta",
     xp: "+300 XP COMPLETED",
     files: [
-      { name: "Exercise Wonderbuuk", path: "Lab4Jeemy/Lab4ExerWonder.html" },
-      { name: "Exercise A", path: "Lab4Jeemy/lab4_ExerA.html" },
-      { name: "Exercise B", path: "Lab4Jeemy/lab4_ExerB.html" }
+      { name: "Exercise Wonderbuuk", path: "Lab4Jeemy/Html/Lab4ExerWonder.html" },
+      { name: "Exercise A", path: "Lab4Jeemy/Html/lab4_ExerA.html" },
+      { name: "Exercise B", path: "Lab4Jeemy/Html/lab4_ExerB.html" }
     ]
   },
   {
@@ -63,9 +63,9 @@ const LAB_MODULES = [
     theme: "theme-cyan",
     xp: "+300 XP COMPLETED",
     files: [
-      { name: "Exercise Wonderbuuk", path: "Lab5Jeemy/Lab5ExerWonder.html" },
-      { name: "Exercise A", path: "Lab5Jeemy/lab5_ExerA.html" },
-      { name: "Exercise B", path: "Lab5Jeemy/lab5_ExerB.html" }
+      { name: "Exercise Wonderbuuk", path: "Lab5Jeemy/Html/Lab5ExerWonder.html" },
+      { name: "Exercise A", path: "Lab5Jeemy/Html/lab5_ExerA.html" },
+      { name: "Exercise B", path: "Lab5Jeemy/Html/lab5_ExerB.html" }
     ]
   },
   {
@@ -76,9 +76,9 @@ const LAB_MODULES = [
     theme: "theme-magenta",
     xp: "+300 XP COMPLETED",
     files: [
-      { name: "Exercise Wonderbuuk", path: "Lab6Jeemy/Lab6ExerWonder.html" },
-      { name: "Exercise A", path: "Lab6Jeemy/lab6_ExerA.html" },
-      { name: "Exercise B", path: "Lab6Jeemy/lab6_ExerB.html" }
+      { name: "Exercise Wonderbuuk", path: "Lab6Jeemy/Html/Lab6ExerWonder.html" },
+      { name: "Exercise A", path: "Lab6Jeemy/Html/lab6_ExerA.html" },
+      { name: "Exercise B", path: "Lab6Jeemy/Html/lab6_ExerB.html" }
     ]
   }
 ];
@@ -90,9 +90,9 @@ const CAPSTONE_MODULE = {
   subtitle: "FINAL CAPSTONE",
   cover: "PngIndex/photo7.png",
   files: [
-    { name: "Exercise Wonderbuuk", path: "Lab7Jeemy/Lab7ExerWonder.html" },
-    { name: "Exercise A", path: "Lab7Jeemy/lab7_ExerA.html" },
-    { name: "Exercise B", path: "Lab7Jeemy/lab7_ExerB.html" },
+    { name: "Exercise Wonderbuuk", path: "Lab7Jeemy/Html/Lab7ExerWonder.html" },
+    { name: "Exercise A", path: "Lab7Jeemy/Html/lab7_ExerA.html" },
+    { name: "Exercise B", path: "Lab7Jeemy/Html/lab7_ExerB.html" },
     { name: "Capstone Main Index", path: "Lab7Jeemy/index.html" }
   ]
 };
