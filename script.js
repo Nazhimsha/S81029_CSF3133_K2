@@ -25,8 +25,8 @@ const LAB_MODULES = [
     xp: "+300 XP COMPLETED",
     files: [
       { name: "Exercise Wonderbuuk", path: "Lab2Jeemy/Lab2ExerWonder.html" },
-      { name: "Exercise A", path: "Lab2Jeemy/lab2_ExerA.html" },
-      { name: "Exercise B", path: "Lab2Jeemy/lab2_ExerB.html" }
+      { name: "Exercise A", path: "Lab2Jeemy/Lab2_ExerA.html" },
+      { name: "Exercise B", path: "Lab2Jeemy/Lab2_ExerB.html" }
     ]
   },
   {
@@ -51,8 +51,8 @@ const LAB_MODULES = [
     xp: "+300 XP COMPLETED",
     files: [
       { name: "Exercise Wonderbuuk", path: "Lab4Jeemy/Html/Lab4ExerWonder.html" },
-      { name: "Exercise A", path: "Lab4Jeemy/Html/lab4_ExerA.html" },
-      { name: "Exercise B", path: "Lab4Jeemy/Html/lab4_ExerB.html" }
+      { name: "Exercise A", path: "Lab4Jeemy/Html/Lab4_ExerA.html" },
+      { name: "Exercise B", path: "Lab4Jeemy/Html/Lab4_ExerB.html" }
     ]
   },
   {
@@ -64,8 +64,8 @@ const LAB_MODULES = [
     xp: "+300 XP COMPLETED",
     files: [
       { name: "Exercise Wonderbuuk", path: "Lab5Jeemy/Html/Lab5ExerWonder.html" },
-      { name: "Exercise A", path: "Lab5Jeemy/Html/lab5_ExerA.html" },
-      { name: "Exercise B", path: "Lab5Jeemy/Html/lab5_ExerB.html" }
+      { name: "Exercise A", path: "Lab5Jeemy/Html/Lab5_ExerA.html" },
+      { name: "Exercise B", path: "Lab5Jeemy/Html/Lab5_ExerB.html" }
     ]
   },
   {
@@ -77,8 +77,8 @@ const LAB_MODULES = [
     xp: "+300 XP COMPLETED",
     files: [
       { name: "Exercise Wonderbuuk", path: "Lab6Jeemy/Html/Lab6ExerWonder.html" },
-      { name: "Exercise A", path: "Lab6Jeemy/Html/lab6_ExerA.html" },
-      { name: "Exercise B", path: "Lab6Jeemy/Html/lab6_ExerB.html" }
+      { name: "Exercise A", path: "Lab6Jeemy/Html/Lab6_ExerA.html" },
+      { name: "Exercise B", path: "Lab6Jeemy/Html/Lab6_ExerB.html" }
     ]
   }
 ];
