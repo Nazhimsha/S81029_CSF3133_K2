@@ -25,6 +25,7 @@ const LAB_MODULES = [
     xp: "+300 XP COMPLETED",
     files: [
       { name: "Exercise Wonderbuuk", path: "Lab2Jeemy/Lab2ExerWonder.html" },
+      { name: "Exercise 2", path: "Lab2Jeemy/Lab2_Exer2.html" },
       { name: "Exercise A", path: "Lab2Jeemy/Lab2_ExerA.html" },
       { name: "Exercise B", path: "Lab2Jeemy/Lab2_ExerB.html" }
     ]
@@ -38,8 +39,8 @@ const LAB_MODULES = [
     xp: "+300 XP COMPLETED",
     files: [
       { name: "Exercise Wonderbuuk", path: "Lab3Jeemy/Lab3ExerWonder.html" },
-      { name: "Exercise A", path: "Lab3Jeemy/lab3_ExerA.html" },
-      { name: "Exercise B", path: "Lab3Jeemy/lab3_ExerB.html" }
+      { name: "Exercise A", path: "Lab3Jeemy/Lab3_ExerA.html" },
+      { name: "Exercise B", path: "Lab3Jeemy/Lab3_ExerB.html" }
     ]
   },
   {
@@ -91,8 +92,8 @@ const CAPSTONE_MODULE = {
   cover: "PngIndex/photo7.png",
   files: [
     { name: "Exercise Wonderbuuk", path: "Lab7Jeemy/Html/Lab7ExerWonder.html" },
-    { name: "Exercise A", path: "Lab7Jeemy/Html/lab7_ExerA.html" },
-    { name: "Exercise B", path: "Lab7Jeemy/Html/lab7_ExerB.html" },
+    { name: "Exercise A", path: "Lab7Jeemy/Html/Lab7_ExerA.html" },
+    { name: "Exercise B", path: "Lab7Jeemy/Html/Lab7_ExerB.html" },
     { name: "Capstone Main Index", path: "Lab7Jeemy/index.html" }
   ]
 };
