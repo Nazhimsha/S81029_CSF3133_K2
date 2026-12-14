@@ -1,228 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JEEMY // CSF3133 CYBER ARCHIVE</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEEMY.SYS // CSF3133 Web-Based Interface Design Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Moving Spatial Cyber Background -->
+  <div class="spatial-bg" aria-hidden="true">
+    <div class="bg-image-layer"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-magenta"></div>
+    <canvas id="hud-grid"></canvas>
+  </div>
 
-    <div class="cyber-grid-bg"></div>
+  <div class="hud-shell">
+    <!-- Top Telemetry Bar -->
+    <header class="top-hud">
+      <div class="hud-pill status-pill">
+        <span class="pulse-dot"></span>
+        <span>SYS.ONLINE // UMT.MOBILE_COMPUTING</span>
+      </div>
 
-    <div class="container">
-        <nav class="hud-bar">
-            <div class="hud-status">
-                <span class="pulse-dot"></span>
-                <span>SYS.ONLINE // UMT.MOBILE_COMPUTING</span>
-            </div>
-            <div class="hud-id">ID: S81029 &bull; CSF3133</div>
-        </nav>
+      <div class="sync-panel glass-card">
+        <div class="sync-ring-wrap">
+          <svg class="sync-ring" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="hudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00F5D4" />
+                <stop offset="100%" stop-color="#FF007F" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="32" cy="32" r="26" />
+            <circle class="ring-progress" cx="32" cy="32" r="26" />
+          </svg>
+        </div>
 
-        <header class="hero-bento">
-            <img src="PngIndex/photobackgd.png" alt="Jeemy Action Backdrop" class="hero-bg">
-            <div class="hero-content">
-                <div class="avatar-wrapper">
-                    <div class="avatar-ring">
-                        <img src="PngIndex/photodp.png" alt="Jeemy Profile" class="profile-img">
-                    </div>
-                    <span class="lvl-tag">DEV // 03</span>
-                </div>
-                <div class="hero-info">
-                    <p class="eyebrow">WEB-BASED INTERFACE DESIGN ARCHIVE</p>
-                    <h1>JEEMY<span>.SYS</span></h1>
-                    <p class="bio">May not good in paper, but may be good in finding solutions by creativities. Me myself been through lot of things anyone cant visualize, believeee more than you can imagine. God is real, the power of god you cant imagine, you only human. Me Nazhim wanna fix the past that cant be change by showing the future. I do things in my bedroom everyday, so believeee in your process. Mom believed and loved you Nazhim <3 .</p>
-                </div>
-            </div>
-        </header>
+        <div class="sync-meta">
+          <div class="sync-row">
+            <span class="sync-title">ARCHIVE SYNC: 22 / 22 FILES</span>
+            <span class="sync-pct">[100%]</span>
+          </div>
+          <div class="sync-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+            <div class="sync-bar-fill"></div>
+          </div>
+          <div class="sync-subrow">
+            <span>[ LEVEL 03 DEV • ARCHIVIST ]</span>
+            <span id="review-counter" class="review-counter">REVIEWED: 0 / 22</span>
+          </div>
+        </div>
+      </div>
 
-        <main class="lab-grid">
+      <div class="hud-right-group">
+        <div class="hud-pill id-pill">ID: S81029 • CSF3133</div>
+        <button id="reset-log-btn" class="hud-btn" type="button" title="Reset lecturer inspection marks">
+          <span class="reset-icon">&#8635;</span> RESET LOG
+        </button>
+      </div>
+    </header>
 
-            <!-- Lab 1 -->
-            <div class="flip-card">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo1.png" alt="Lab 1 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 01</span>
-                            <h2>LAB 1</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 1</h3>
-                            <span class="badge">3 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab1Jeemy/Html/Lab1WonderExer.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab1Jeemy/Html/lab1_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab1Jeemy/Html/lab1_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <!-- Hero Profile Card -->
+    <section class="hero-card glass-card tilt-surface" aria-label="Developer Profile">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="glare-layer" aria-hidden="true"></div>
 
-            <!-- Lab 2 -->
-            <div class="flip-card accent-magenta">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo2.png" alt="Lab 2 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 02</span>
-                            <h2>LAB 2</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 2</h3>
-                            <span class="badge">4 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab2Jeemy/Lab2ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab2Jeemy/Lab2_Exer2.html"><span>Exercise 2</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab2Jeemy/Lab2_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab2Jeemy/Lab2_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+      <div class="avatar-column">
+        <div class="avatar-ring">
+          <img src="PngIndex/photodp.png" alt="Nazhim (Jeemy) Portrait" />
+        </div>
+        <span class="dev-badge">DEV // 03</span>
+      </div>
 
-            <!-- Lab 3 -->
-            <div class="flip-card">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo3.png" alt="Lab 3 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 03</span>
-                            <h2>LAB 3</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 3</h3>
-                            <span class="badge">3 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab3Jeemy/Lab3ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab3Jeemy/Lab3_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab3Jeemy/Lab3_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">WEB-BASED INTERFACE DESIGN ARCHIVE</p>
+        <h1 class="hero-title">JEEMY<span>.SYS</span></h1>
+        <p class="hero-bio">
+          May not good in paper, but may be good in finding solutions by creativities. Me
+          myself been through lot of things anyone cant visualize, believeee more than
+          you can imagine. God is real, the power of god you cant imagine, you only
+          human. Me Nazhim wanna fix tha past that cant be change by showing the
+          future. I do things in my bedroom everyday, so believeee in your process. Mom
+          believed and loved you Nazhiim &lt;3 .
+        </p>
 
-            <!-- Lab 4 -->
-            <div class="flip-card accent-magenta">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo4.png" alt="Lab 4 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 04</span>
-                            <h2>LAB 4</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 4</h3>
-                            <span class="badge">3 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab4Jeemy/Html/Lab4ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab4Jeemy/Html/Lab4_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab4Jeemy/Html/Lab4_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-stats">
+          <span class="stat-chip">7 MODULES</span>
+          <span class="stat-chip">22 FILES</span>
+          <span class="stat-chip stat-complete">100% COMPLETE</span>
+        </div>
+      </div>
+    </section>
 
-            <!-- Lab 5 -->
-            <div class="flip-card">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo5.png" alt="Lab 5 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 05</span>
-                            <h2>LAB 5</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 5</h3>
-                            <span class="badge">3 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab5Jeemy/Html/Lab5ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab5Jeemy/Html/Lab5_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab5Jeemy/Html/Lab5_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <!-- Lab Modules Grid (LAB 1 - LAB 6) -->
+    <main>
+      <section id="labs-grid" class="labs-grid" aria-label="Laboratory Modules 1 to 6"></section>
 
-            <!-- Lab 6 -->
-            <div class="flip-card accent-magenta">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo6.png" alt="Lab 6 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 06</span>
-                            <h2>LAB 6</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 6</h3>
-                            <span class="badge">3 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab6Jeemy/Html/Lab6ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab6Jeemy/Html/Lab6_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab6Jeemy/Html/Lab6_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+      <!-- Full-Width Bento Capstone Card (LAB 7) -->
+      <section id="capstone-container" class="capstone-wrap" aria-label="Final Capstone Module 7"></section>
+    </main>
+  </div>
 
-            <!-- Lab 7 -->
-            <div class="flip-card">
-                <div class="flip-inner">
-                    <div class="flip-front">
-                        <img src="PngIndex/photo7.png" alt="Lab 7 Cover" class="card-cover">
-                        <div class="front-overlay">
-                            <span class="mod-code">MOD // 07</span>
-                            <h2>LAB 7</h2>
-                            <span class="hover-hint">[ HOVER TO FLIP ]</span>
-                        </div>
-                    </div>
-                    <div class="flip-back">
-                        <div class="back-header">
-                            <h3>LAB 7</h3>
-                            <span class="badge">3 FILES</span>
-                        </div>
-                        <ul class="exercise-list">
-                            <li><a href="Lab7Jeemy/Html/Lab7ExerWonder.html"><span>Exercise Wonderbuuk</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab7Jeemy/Html/Lab7_ExerA.html"><span>Exercise A</span><span class="arrow">&#8599;</span></a></li>
-                            <li><a href="Lab7Jeemy/Html/Lab7_ExerB.html"><span>Exercise B</span><span class="arrow">&#8599;</span></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-
-        <footer>
-            <p>DEPLOYED ON GITHUB PAGES &bull; <span>JEEMY (S81029)</span> &bull; UMT</p>
-        </footer>
-    </div>
-
+  <script src="script.js"></script>
 </body>
 </html>
