@@ -687,10 +687,13 @@ body {
 }
 
 /* =========================================
-   6. FULL-WIDTH LAB 7 CAPSTONE BENTO CARD
+   6. FULL-WIDTH LAB 7, LAB 8 & GP PROJECT BENTO CARDS
    ========================================= */
 .capstone-wrap {
   margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .capstone-card {
@@ -704,12 +707,40 @@ body {
     0 0 24px rgba(0, 245, 212, 0.14);
 }
 
+.capstone-card.theme-magenta {
+  border: 1.5px solid rgba(255, 0, 127, 0.55);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(255, 0, 127, 0.14);
+}
+
 .capstone-visual {
   position: relative;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+/* Transparent GP Project Logo (no background + spin on hover) */
+.gp-logo-float {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  background: transparent;
+  z-index: 2;
+  filter: drop-shadow(0 0 14px rgba(0, 245, 212, 0.35));
+  transform: translateY(-50%) rotate(0deg) scale(1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.capstone-card:hover .gp-logo-float,
+.gp-logo-float:hover {
+  transform: translateY(-50%) rotate(360deg) scale(1.08);
+  filter: drop-shadow(0 0 22px rgba(0, 245, 212, 0.65));
 }
 
 .capstone-subtitle {
@@ -787,5 +818,18 @@ body {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+  .gp-logo-float {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 130px;
+    height: 130px;
+    margin: 10px auto;
+    transform: rotate(0deg) scale(1);
+  }
+  .capstone-card:hover .gp-logo-float,
+  .gp-logo-float:hover {
+    transform: rotate(360deg) scale(1.08);
   }
 }
