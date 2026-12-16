@@ -1,6 +1,6 @@
 /* ==========================================================================
-   1. LAB MODULE CONFIGURATION (22 COMPLETED FILES ACROSS 7 MODULES)
-   Update any file path below if a specific file in Lab1Jeemy..Lab7Jeemy differs.
+   1. LAB MODULE CONFIGURATION (31 COMPLETED FILES ACROSS 9 MODULES)
+   Update any file path below if a specific file in Lab1Jeemy..Lab8Jeemy differs.
    ========================================================================== */
 const LAB_MODULES = [
   {
@@ -84,21 +84,54 @@ const LAB_MODULES = [
   }
 ];
 
-const CAPSTONE_MODULE = {
-  id: 7,
-  code: "MOD // 07",
-  title: "LAB 7",
-  subtitle: "FINAL CAPSTONE",
-  cover: "PngIndex/photo7.png",
-  files: [
-    { name: "Exercise Wonderbuuk", path: "Lab7Jeemy/Html/Lab7ExerWonder.html" },
-    { name: "Exercise A", path: "Lab7Jeemy/Html/Lab7_ExerA.html" },
-    { name: "Exercise B", path: "Lab7Jeemy/Html/Lab7_ExerB.html" },
-  ]
-};
+const CAPSTONE_MODULES = [
+  {
+    id: 7,
+    code: "MOD // 07",
+    title: "LAB 7",
+    subtitle: "FINAL CAPSTONE",
+    cover: "PngIndex/photo7.png",
+    theme: "theme-cyan",
+    files: [
+      { name: "Exercise Wonderbuuk", path: "Lab7Jeemy/Html/Lab7ExerWonder.html" },
+      { name: "Exercise A", path: "Lab7Jeemy/Html/Lab7_ExerA.html" },
+      { name: "Exercise B", path: "Lab7Jeemy/Html/Lab7_ExerB.html" }
+    ]
+  },
+  {
+    id: 8,
+    code: "MOD // 08",
+    title: "LAB 8",
+    subtitle: "LABORATORY MODULE 8",
+    cover: "PngIndex/photo8.png",
+    theme: "theme-magenta",
+    files: [
+      { name: "Exercise Wonderbuuk", path: "Lab8Jeemy/Html/Lab8ExerWonder.html" },
+      { name: "Exercise A", path: "Lab8Jeemy/Html/Lab8_ExerA.html" },
+      { name: "Exercise B", path: "Lab8Jeemy/Html/Lab8_ExerB.html" }
+    ]
+  },
+  {
+    id: 9,
+    code: "GP // FINAL",
+    title: "SOBERPORT",
+    subtitle: "GROUP PROJECT • COASTAL CAFÉ WEB APP",
+    cover: "PngIndex/Soberportlogo.png",
+    isLogoOnly: true,
+    theme: "theme-cyan",
+    files: [
+      { name: "Home (index.html)", path: "GP Project - SoberPort/index.html" },
+      { name: "About Us (about.html)", path: "GP Project - SoberPort/about.html" },
+      { name: "Our Menu (menu.html)", path: "GP Project - SoberPort/menu.html" },
+      { name: "Our Story (story.html)", path: "GP Project - SoberPort/story.html" },
+      { name: "Reviews (reviews.html)", path: "GP Project - SoberPort/reviews.html" },
+      { name: "Contact Us (contact.html)", path: "GP Project - SoberPort/contact.html" }
+    ]
+  }
+];
 
 const STORAGE_KEY = "jeemy_csf3133_reviewed_files";
-const TOTAL_FILES = 22;
+const TOTAL_FILES = 31;
 
 /* ==========================================================================
    2. LECTURER INSPECTION TRACKER (LOCALSTORAGE)
@@ -137,7 +170,7 @@ function updateReviewTelemetry() {
 }
 
 /* ==========================================================================
-   3. RENDER LAB CARDS & CAPSTONE BENTO MODULE
+   3. RENDER LAB CARDS & CAPSTONE BENTO MODULES
    ========================================================================== */
 function renderArchive() {
   const grid = document.getElementById("labs-grid");
@@ -182,26 +215,31 @@ function renderArchive() {
     </article>`
   ).join("");
 
-  capstoneWrap.innerHTML = `
-    <article class="capstone-card glass-card theme-cyan">
+  capstoneWrap.innerHTML = CAPSTONE_MODULES.map(
+    (mod) => `
+    <article class="capstone-card glass-card ${mod.theme}">
       <div class="capstone-visual">
-        <img class="card-cover" src="${CAPSTONE_MODULE.cover}" alt="${CAPSTONE_MODULE.title} preview" />
-        <div class="card-vignette"></div>
-        <span class="mod-tag">${CAPSTONE_MODULE.code}</span>
+        ${
+          mod.isLogoOnly
+            ? `<img class="gp-logo-float" src="${mod.cover}" alt="${mod.title} logo" />`
+            : `<img class="card-cover" src="${mod.cover}" alt="${mod.title} preview" />
+               <div class="card-vignette"></div>`
+        }
+        <span class="mod-tag">${mod.code}</span>
         <div class="card-front-footer">
-          <h2 class="lab-heading">${CAPSTONE_MODULE.title}</h2>
-          <p class="capstone-subtitle">${CAPSTONE_MODULE.subtitle}</p>
+          <h2 class="lab-heading">${mod.title}</h2>
+          <p class="capstone-subtitle">${mod.subtitle}</p>
           <span class="status-completed">COMPLETED &#10003;</span>
         </div>
       </div>
 
       <div class="capstone-files-pane">
         <div class="capstone-top-row">
-          <span class="capstone-status">COMPLETED • ${CAPSTONE_MODULE.files.length}/${CAPSTONE_MODULE.files.length} FILES &#10003;</span>
+          <span class="capstone-status">COMPLETED • ${mod.files.length}/${mod.files.length} FILES &#10003;</span>
           <div class="capstone-mini-bar" aria-hidden="true"></div>
         </div>
         <ul class="exercise-list">
-          ${CAPSTONE_MODULE.files
+          ${mod.files
             .map(
               (file) => `
             <li>
@@ -214,7 +252,8 @@ function renderArchive() {
             .join("")}
         </ul>
       </div>
-    </article>`;
+    </article>`
+  ).join("");
 
   attachInteractions();
   updateReviewTelemetry();
