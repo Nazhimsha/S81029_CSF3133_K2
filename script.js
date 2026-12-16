@@ -103,7 +103,7 @@ const LAB_MODULES = [
     theme: "theme-magenta",
     xp: "+300 XP COMPLETED",
     files: [
-      { name: "Exercise Wonderbuuk", path: "Lab8Jeemy/Html/Lab8ExerWonder.html" },
+      { name: "Exercise Wonderbuuk", path: "Lab8Jeemy/Html/Lab8_ExerWonderindex.html" },
       { name: "Exercise A", path: "Lab8Jeemy/Html/Lab8_ExerA.html" },
       { name: "Exercise B", path: "Lab8Jeemy/Html/Lab8_ExerB.html" }
     ]
