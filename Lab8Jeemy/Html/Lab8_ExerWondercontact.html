@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Start Your Project | FutureTech Solutions</title>
+  <!-- Bootstrap 5.3 CSS & Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Custom Neon Theme CSS -->
+  <link rel="stylesheet" href="../Css/Lab8_ExerWonder.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top ft-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="Lab8_ExerWonderindex.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 48" width="210" height="42" fill="none" aria-label="FutureTech Solutions Logo">
+          <defs>
+            <linearGradient id="ftGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00F0FF"/>
+              <stop offset="50%" stop-color="#2979FF"/>
+              <stop offset="100%" stop-color="#FF007F"/>
+            </linearGradient>
+            <linearGradient id="ftGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00F0FF"/>
+              <stop offset="100%" stop-color="#CCFF00"/>
+            </linearGradient>
+          </defs>
+          <polygon points="24,3 44,14 44,34 24,45 4,34 4,14" fill="#0D1124" stroke="url(#ftGrad1)" stroke-width="2.4"/>
+          <path d="M16 17 H32 M16 17 V32 M16 24 H28" stroke="url(#ftGrad2)" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="33" cy="31" r="3" fill="#FF007F"/>
+          <text x="55" y="24" fill="#F4F7FF" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="18" letter-spacing="0.4">FUTURE<tspan fill="#00F0FF">TECH</tspan></text>
+          <text x="56" y="38" fill="#CCFF00" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="9.5" letter-spacing="2.2">SOLUTIONS // IT</text>
+        </svg>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ftMainNav"
+        aria-controls="ftMainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="ftMainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="Lab8_ExerWonderindex.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Lab8_ExerWonderabout.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="Lab8_ExerWonderservices.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Lab8_ExerWondercontact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="d-flex align-items-center gap-2 px-2 py-1 rounded-pill" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);" title="Switch Neon Accent">
+            <span class="small font-mono text-secondary d-none d-xl-inline">GLOW:</span>
+            <button type="button" class="btn p-0 rounded-circle" data-accent-mode="cyan" aria-label="Cyan Glow" style="width:14px;height:14px;background:#00F0FF;box-shadow:0 0 8px #00F0FF;"></button>
+            <button type="button" class="btn p-0 rounded-circle" data-accent-mode="lime" aria-label="Acid Lime Glow" style="width:14px;height:14px;background:#CCFF00;box-shadow:0 0 8px #CCFF00;"></button>
+            <button type="button" class="btn p-0 rounded-circle" data-accent-mode="magenta" aria-label="Neon Magenta Glow" style="width:14px;height:14px;background:#FF007F;box-shadow:0 0 8px #FF007F;"></button>
+          </div>
+          <a href="Lab8_ExerWondercontact.html" class="btn btn-neon-cyan btn-sm px-3 py-2">Start Project</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="py-5">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb font-mono small">
+            <li class="breadcrumb-item"><a href="Lab8_ExerWonderindex.html" class="text-cyan text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-secondary" aria-current="page">Contact</li>
+          </ol>
+        </nav>
+
+        <div class="row g-5">
+          <!-- Left Info & FAQ -->
+          <div class="col-lg-5">
+            <span class="ft-badge-pill mb-3"><span class="ft-status-dot"></span> RESPONSE TIME: &lt; 2 HOURS</span>
+            <h1 class="display-5 mb-3">Let&rsquo;s Engineer Your <span class="text-neon-gradient">Next Breakthrough</span>.</h1>
+            <p class="mb-4">Share your infrastructure goals, security audit needs, or software timeline. A principal architect will reply with a tailored plan.</p>
+
+            <div class="d-flex flex-column gap-3 mb-4">
+              <div class="p-3 rounded-3 d-flex align-items-center gap-3" style="background:#0D1124;border:1px solid rgba(0,240,255,0.22);">
+                <div class="ft-icon-box icon-cyan mb-0"><i class="bi bi-envelope-at"></i></div>
+                <div>
+                  <div class="small font-mono text-cyan">EMAIL DESK</div>
+                  <div class="fw-semibold">hello@futuretech.io</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-3 d-flex align-items-center gap-3" style="background:#0D1124;border:1px solid rgba(255,0,127,0.22);">
+                <div class="ft-icon-box icon-magenta mb-0"><i class="bi bi-geo-alt"></i></div>
+                <div>
+                  <div class="small font-mono text-magenta">TECH HUB</div>
+                  <div class="fw-semibold">Level 18, Cyberjaya Tech Hub, Selangor</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bootstrap Accordion FAQ -->
+            <h2 class="h5 font-mono text-lime mb-3">// QUICK FAQ</h2>
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    How quickly can a sprint start?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-secondary">Discovery audits begin within 3 to 5 business days after initial scoping.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed small" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Do you sign mutual NDAs?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-secondary">Yes, we execute a mutual NDA before accessing any repositories or cloud environments.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Inquiry Form -->
+          <div class="col-lg-7">
+            <div class="ft-card ft-card-cyan p-4 p-lg-5">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 mb-0">Project Inquiry Form</h2>
+                <span class="font-mono small text-lime">* REQUIRED</span>
+              </div>
+
+              <form id="ftContactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inquiryName" class="form-label small font-mono text-cyan">FULL NAME *</label>
+                    <input type="text" class="form-control" id="inquiryName" placeholder="e.g. Aina Sofea" required>
+                    <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inquiryEmail" class="form-label small font-mono text-cyan">WORK EMAIL *</label>
+                    <input type="email" class="form-control" id="inquiryEmail" placeholder="aina@company.com" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inquiryCompany" class="form-label small font-mono text-cyan">COMPANY / STARTUP</label>
+                    <input type="text" class="form-control" id="inquiryCompany" placeholder="e.g. NovaCloud Sdn Bhd">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inquiryService" class="form-label small font-mono text-cyan">SERVICE NEEDED *</label>
+                    <select class="form-select" id="inquiryService" required>
+                      <option value="" selected disabled>Select consulting track...</option>
+                      <option value="IT Strategy & Planning">IT Strategy &amp; Planning</option>
+                      <option value="Cloud Computing">Cloud Computing</option>
+                      <option value="Cybersecurity Consulting">Cybersecurity Consulting</option>
+                      <option value="Software Development">Software Development</option>
+                      <option value="Enterprise AI Integration">Enterprise AI Integration</option>
+                      <option value="DevOps & CI/CD Automation">DevOps &amp; CI/CD Automation</option>
+                    </select>
+                    <div class="invalid-feedback">Please choose a service.</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex justify-content-between">
+                      <label for="inquiryMessage" class="form-label small font-mono text-cyan">PROJECT BRIEF *</label>
+                      <span id="messageCharCount" class="small font-mono text-secondary">0 / 500 characters</span>
+                    </div>
+                    <textarea class="form-control" id="inquiryMessage" rows="4" maxlength="500"
+                      placeholder="Describe your current stack, challenges, or goals..." required></textarea>
+                    <div class="invalid-feedback">Please provide at least 15 characters.</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="requestNda" checked>
+                      <label class="form-check-label small text-secondary" for="requestNda">Send mutual NDA prior to discovery call.</label>
+                    </div>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-neon-cyan w-100 py-3">
+                      Transmit Inquiry <i class="bi bi-send-fill ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="inquirySuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-lime fw-bold"><i class="bi bi-check-circle-fill me-2"></i>Inquiry Transmitted</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small mb-3">Thank you, <strong id="confirmUserName" class="text-white">Client</strong>! Your request is logged.</p>
+          <div class="p-3 rounded-3 font-mono small" style="background:#080B18;border:1px solid rgba(204,255,0,0.35);">
+            <div><span class="text-secondary">TICKET ID:</span> <span id="confirmTicketId" class="text-lime fw-bold">FT-000000</span></div>
+            <div><span class="text-secondary">SERVICE:</span> <span id="confirmServiceName" class="text-cyan">Cloud</span></div>
+            <div><span class="text-secondary">EMAIL:</span> <span id="confirmUserEmail" class="text-white">email</span></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-neon-lime btn-sm" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ft-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 48" width="195" height="38" class="mb-3" fill="none" aria-label="FutureTech Solutions Logo">
+            <polygon points="24,3 44,14 44,34 24,45 4,34 4,14" fill="#0D1124" stroke="#00F0FF" stroke-width="2.4"/>
+            <path d="M16 17 H32 M16 17 V32 M16 24 H28" stroke="#CCFF00" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="33" cy="31" r="3" fill="#FF007F"/>
+            <text x="55" y="24" fill="#F4F7FF" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="18" letter-spacing="0.4">FUTURE<tspan fill="#00F0FF">TECH</tspan></text>
+            <text x="56" y="38" fill="#CCFF00" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="9.5" letter-spacing="2.2">SOLUTIONS // IT</text>
+          </svg>
+          <p class="small mb-3">High-velocity IT consulting, cloud architecture, and zero-trust cybersecurity for startups and modern enterprises.</p>
+          <div class="d-inline-flex align-items-center gap-2 font-mono small text-lime">
+            <span class="ft-status-dot"></span> ALL SYSTEMS OPERATIONAL
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h6 class="font-mono small text-cyan text-uppercase mb-3">Pages</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="Lab8_ExerWonderindex.html">Home</a></li>
+            <li><a href="Lab8_ExerWonderabout.html">About</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Services</a></li>
+            <li><a href="Lab8_ExerWondercontact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="font-mono small text-magenta text-uppercase mb-3">Solutions</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="Lab8_ExerWonderservices.html">IT Strategy</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Cloud Computing</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Cybersecurity</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Software &amp; AI</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="font-mono small text-lime text-uppercase mb-3">Headquarters</h6>
+          <p class="small mb-1"><i class="bi bi-geo-alt text-cyan me-2"></i>Level 69, Johor Bahru Tech Hub, Johor</p>
+          <p class="small mb-1"><i class="bi bi-envelope text-magenta me-2"></i>KKKB@futuretech.io</p>
+          <p class="small mb-0"><i class="bi bi-telephone text-lime me-2"></i>+60 3-8000 8000</p>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(0, 240, 255, 0.15);">
+      <div class="d-flex flex-column flex-sm-row justify-content-between small text-secondary gap-2">
+        <span>&copy; 2026 FutureTech Solutions. All rights reserved.</span>
+        <span class="font-mono">Lab Exercise 8 // Bootstrap 5 Neon Theme</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle & Custom Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../Js/Lab8_ExerWonder.js"></script>
+</body>
+</html>

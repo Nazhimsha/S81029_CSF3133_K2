@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - IT Consulting Capabilities | FutureTech Solutions</title>
+  <!-- Bootstrap 5.3 CSS & Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Custom Neon Theme CSS -->
+  <link rel="stylesheet" href="../Css/Lab8_ExerWonder.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top ft-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="Lab8_ExerWonderindex.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 48" width="210" height="42" fill="none" aria-label="FutureTech Solutions Logo">
+          <defs>
+            <linearGradient id="ftGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00F0FF"/>
+              <stop offset="50%" stop-color="#2979FF"/>
+              <stop offset="100%" stop-color="#FF007F"/>
+            </linearGradient>
+            <linearGradient id="ftGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00F0FF"/>
+              <stop offset="100%" stop-color="#CCFF00"/>
+            </linearGradient>
+          </defs>
+          <polygon points="24,3 44,14 44,34 24,45 4,34 4,14" fill="#0D1124" stroke="url(#ftGrad1)" stroke-width="2.4"/>
+          <path d="M16 17 H32 M16 17 V32 M16 24 H28" stroke="url(#ftGrad2)" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="33" cy="31" r="3" fill="#FF007F"/>
+          <text x="55" y="24" fill="#F4F7FF" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="18" letter-spacing="0.4">FUTURE<tspan fill="#00F0FF">TECH</tspan></text>
+          <text x="56" y="38" fill="#CCFF00" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="9.5" letter-spacing="2.2">SOLUTIONS // IT</text>
+        </svg>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ftMainNav"
+        aria-controls="ftMainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="ftMainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="Lab8_ExerWonderindex.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Lab8_ExerWonderabout.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Lab8_ExerWonderservices.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="Lab8_ExerWondercontact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="d-flex align-items-center gap-2 px-2 py-1 rounded-pill" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);" title="Switch Neon Accent">
+            <span class="small font-mono text-secondary d-none d-xl-inline">GLOW:</span>
+            <button type="button" class="btn p-0 rounded-circle" data-accent-mode="cyan" aria-label="Cyan Glow" style="width:14px;height:14px;background:#00F0FF;box-shadow:0 0 8px #00F0FF;"></button>
+            <button type="button" class="btn p-0 rounded-circle" data-accent-mode="lime" aria-label="Acid Lime Glow" style="width:14px;height:14px;background:#CCFF00;box-shadow:0 0 8px #CCFF00;"></button>
+            <button type="button" class="btn p-0 rounded-circle" data-accent-mode="magenta" aria-label="Neon Magenta Glow" style="width:14px;height:14px;background:#FF007F;box-shadow:0 0 8px #FF007F;"></button>
+          </div>
+          <a href="Lab8_ExerWondercontact.html" class="btn btn-neon-cyan btn-sm px-3 py-2">Start Project</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="py-5">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb font-mono small">
+            <li class="breadcrumb-item"><a href="Lab8_ExerWonderindex.html" class="text-cyan text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-secondary" aria-current="page">Services</li>
+          </ol>
+        </nav>
+
+        <!-- Header & Category Filter -->
+        <div class="row align-items-end g-4 mb-5">
+          <div class="col-lg-7">
+            <span class="ft-badge-pill mb-3">CAPABILITIES MATRIX</span>
+            <h1 class="display-5 mb-3">End-to-End <span class="text-neon-gradient">IT Consulting</span> Services</h1>
+            <p class="lead mb-0">Filter by domain or click any card to inspect technical deliverables and timelines.</p>
+          </div>
+          <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+            <button type="button" class="ft-filter-btn active" data-filter="all">All</button>
+            <button type="button" class="ft-filter-btn" data-filter="strategy">IT Strategy</button>
+            <button type="button" class="ft-filter-btn" data-filter="cloud">Cloud</button>
+            <button type="button" class="ft-filter-btn" data-filter="security">Security</button>
+            <button type="button" class="ft-filter-btn" data-filter="software">Software &amp; AI</button>
+          </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 service-item" data-category="strategy">
+            <div class="ft-card ft-card-cyan d-flex flex-column justify-content-between">
+              <div>
+                <div class="ft-icon-box icon-cyan"><i class="bi bi-compass"></i></div>
+                <h3 class="h4 mb-2">IT Strategy &amp; Planning</h3>
+                <p class="small mb-4">Architecture reviews, digital transformation roadmaps, and CTO-level advisory aligned to business KPIs.</p>
+              </div>
+              <button type="button" class="btn btn-outline-neon btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#serviceDetailModal" data-service-modal="true"
+                data-title="IT Strategy &amp; Planning" data-category-label="IT STRATEGY" data-timeline="2 – 4 Weeks"
+                data-desc="Complete audit of your stack, workflows, and cloud costs with a 12-month execution roadmap."
+                data-deliverables="Technical Debt &amp; Stack Audit|FinOps Cloud Cost Optimization|System Architecture Blueprints|12-Month Execution Roadmap">
+                Inspect Deliverables
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 service-item" data-category="cloud">
+            <div class="ft-card ft-card-blue d-flex flex-column justify-content-between">
+              <div>
+                <div class="ft-icon-box icon-blue"><i class="bi bi-cloud-arrow-up"></i></div>
+                <h3 class="h4 mb-2">Cloud Computing</h3>
+                <p class="small mb-4">Zero-downtime migration to AWS, Azure, or GCP with auto-scaling Kubernetes and Terraform IaC.</p>
+              </div>
+              <button type="button" class="btn btn-outline-neon btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#serviceDetailModal" data-service-modal="true"
+                data-title="Cloud Computing" data-category-label="CLOUD ARCHITECTURE" data-timeline="4 – 8 Weeks"
+                data-desc="Migrate legacy workloads to multi-region cloud clusters built for high availability and auto-scaling."
+                data-deliverables="Zero-Downtime App &amp; DB Migration|Terraform Infrastructure-as-Code|Kubernetes Cluster Setup|24/7 Grafana Telemetry">
+                Inspect Deliverables
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 service-item" data-category="security">
+            <div class="ft-card ft-card-magenta d-flex flex-column justify-content-between">
+              <div>
+                <div class="ft-icon-box icon-magenta"><i class="bi bi-shield-lock"></i></div>
+                <h3 class="h4 mb-2">Cybersecurity Consulting</h3>
+                <p class="small mb-4">Penetration testing, zero-trust network architecture, and ISO-27001 / SOC-2 compliance hardening.</p>
+              </div>
+              <button type="button" class="btn btn-outline-neon btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#serviceDetailModal" data-service-modal="true"
+                data-title="Cybersecurity Consulting" data-category-label="CYBERSECURITY" data-timeline="3 – 6 Weeks"
+                data-desc="Uncover and patch critical vulnerabilities across web apps, APIs, and cloud IAM permissions."
+                data-deliverables="Web &amp; API Penetration Test|Zero-Trust IAM Hardening|Automated DevSecOps Scanning|ISO-27001 Compliance Roadmap">
+                Inspect Deliverables
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 service-item" data-category="software">
+            <div class="ft-card ft-card-lime d-flex flex-column justify-content-between">
+              <div>
+                <div class="ft-icon-box icon-lime"><i class="bi bi-terminal"></i></div>
+                <h3 class="h4 mb-2">Software Development</h3>
+                <p class="small mb-4">Responsive web applications, cross-platform mobile apps, and scalable TypeScript/Node APIs.</p>
+              </div>
+              <button type="button" class="btn btn-outline-neon btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#serviceDetailModal" data-service-modal="true"
+                data-title="Software Development" data-category-label="FULL-STACK ENGINEERING" data-timeline="6 – 12 Weeks"
+                data-desc="End-to-end design, engineering, and testing for modern SaaS platforms and mobile applications."
+                data-deliverables="Responsive UI/UX Design System|Full-Stack Web &amp; Mobile Codebase|Automated E2E Test Suite|CI/CD Deployment Pipeline">
+                Inspect Deliverables
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 service-item" data-category="software">
+            <div class="ft-card ft-card-cyan d-flex flex-column justify-content-between">
+              <div>
+                <div class="ft-icon-box icon-cyan"><i class="bi bi-cpu"></i></div>
+                <h3 class="h4 mb-2">Enterprise AI Integration</h3>
+                <p class="small mb-4">Private RAG knowledge assistants and intelligent workflow automation with strict data privacy guardrails.</p>
+              </div>
+              <button type="button" class="btn btn-outline-neon btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#serviceDetailModal" data-service-modal="true"
+                data-title="Enterprise AI Integration" data-category-label="APPLIED AI" data-timeline="3 – 6 Weeks"
+                data-desc="Deploy custom LLM pipelines integrated securely with your internal documents and databases."
+                data-deliverables="Private Vector DB &amp; RAG Engine|Custom Workflow Agents|Security &amp; Hallucination Guardrails|Team Governance Playbook">
+                Inspect Deliverables
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 service-item" data-category="cloud">
+            <div class="ft-card ft-card-magenta d-flex flex-column justify-content-between">
+              <div>
+                <div class="ft-icon-box icon-magenta"><i class="bi bi-hdd-network"></i></div>
+                <h3 class="h4 mb-2">DevOps &amp; CI/CD Automation</h3>
+                <p class="small mb-4">Automated GitHub Actions pipelines, blue/green deployments, and 99.99% reliability engineering.</p>
+              </div>
+              <button type="button" class="btn btn-outline-neon btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#serviceDetailModal" data-service-modal="true"
+                data-title="DevOps &amp; CI/CD Automation" data-category-label="DEVOPS &amp; SRE" data-timeline="2 – 5 Weeks"
+                data-desc="Ship code safely multiple times per day with automated testing and instant rollback pipelines."
+                data-deliverables="GitHub Actions CI/CD Workflows|Zero-Downtime Blue/Green Releases|Centralized Log &amp; Alerting|Disaster Recovery Automation">
+                Inspect Deliverables
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quote Estimator -->
+    <section class="py-5">
+      <div class="container">
+        <div class="ft-card ft-card-lime p-4 p-lg-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+              <span class="font-mono small text-lime">// INTERACTIVE CALCULATOR</span>
+              <h2 class="h3 mt-2 mb-3">Consulting Scope Estimator</h2>
+              <p class="small mb-0">Adjust service track and squad size to estimate your project investment.</p>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                  <label for="estServiceType" class="form-label small font-mono text-cyan">SERVICE TRACK</label>
+                  <select id="estServiceType" class="form-select">
+                    <option value="2200">IT Strategy &amp; Planning ($2,200 base)</option>
+                    <option value="3500" selected>Cloud Computing ($3,500 base)</option>
+                    <option value="3800">Cybersecurity Consulting ($3,800 base)</option>
+                    <option value="4500">Software Development ($4,500 base)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between">
+                    <label for="estTeamSize" class="form-label small font-mono text-cyan">SQUAD SIZE</label>
+                    <span id="estTeamLabel" class="small font-mono text-lime">2 Senior Consultants</span>
+                  </div>
+                  <input type="range" class="form-range" id="estTeamSize" min="1" max="5" value="2">
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="estPrioritySla">
+                    <label class="form-check-label small" for="estPrioritySla">Include 24/7 Priority SLA (+25%)</label>
+                  </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-center justify-content-between p-3 rounded-3" style="background:#080B18;border:1px solid rgba(204,255,0,0.35);">
+                  <div>
+                    <div class="small font-mono text-secondary">ESTIMATE</div>
+                    <div id="estTotalCost" class="h3 mb-0 text-lime font-mono">$5,800</div>
+                  </div>
+                  <a id="estBookBtn" href="Lab8_ExerWondercontact.html" class="btn btn-neon-lime btn-sm">Lock Quote</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Service Details Modal -->
+  <div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span id="modalServiceBadge" class="font-mono small text-cyan d-block">TRACK</span>
+            <h5 class="modal-title fw-bold" id="modalServiceTitle">Service Title</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modalServiceDesc" class="small mb-3"></p>
+          <div class="p-3 rounded-3 mb-3" style="background:#080B18;border:1px solid rgba(0,240,255,0.2);">
+            <div class="small font-mono text-magenta mb-2">DELIVERABLES:</div>
+            <ul id="modalServiceDeliverables" class="list-unstyled small mb-0"></ul>
+          </div>
+          <div class="d-flex justify-content-between small font-mono">
+            <span class="text-secondary">TIMELINE:</span>
+            <span id="modalServiceTimeline" class="text-lime fw-bold">3 – 6 Weeks</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-neon btn-sm" data-bs-dismiss="modal">Close</button>
+          <a id="modalServiceCta" href="Lab8_ExerWondercontact.html" class="btn btn-neon-cyan btn-sm">Request Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ft-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 48" width="195" height="38" class="mb-3" fill="none" aria-label="FutureTech Solutions Logo">
+            <polygon points="24,3 44,14 44,34 24,45 4,34 4,14" fill="#0D1124" stroke="#00F0FF" stroke-width="2.4"/>
+            <path d="M16 17 H32 M16 17 V32 M16 24 H28" stroke="#CCFF00" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="33" cy="31" r="3" fill="#FF007F"/>
+            <text x="55" y="24" fill="#F4F7FF" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="18" letter-spacing="0.4">FUTURE<tspan fill="#00F0FF">TECH</tspan></text>
+            <text x="56" y="38" fill="#CCFF00" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="9.5" letter-spacing="2.2">SOLUTIONS // IT</text>
+          </svg>
+          <p class="small mb-3">High-velocity IT consulting, cloud architecture, and zero-trust cybersecurity for startups and modern enterprises.</p>
+          <div class="d-inline-flex align-items-center gap-2 font-mono small text-lime">
+            <span class="ft-status-dot"></span> ALL SYSTEMS OPERATIONAL
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h6 class="font-mono small text-cyan text-uppercase mb-3">Pages</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="Lab8_ExerWonderindex.html">Home</a></li>
+            <li><a href="Lab8_ExerWonderabout.html">About</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Services</a></li>
+            <li><a href="Lab8_ExerWondercontact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="font-mono small text-magenta text-uppercase mb-3">Solutions</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="Lab8_ExerWonderservices.html">IT Strategy</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Cloud Computing</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Cybersecurity</a></li>
+            <li><a href="Lab8_ExerWonderservices.html">Software &amp; AI</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="font-mono small text-lime text-uppercase mb-3">Headquarters</h6>
+          <p class="small mb-1"><i class="bi bi-geo-alt text-cyan me-2"></i>Level 69, Johor Bahru Tech Hub, Johor</p>
+          <p class="small mb-1"><i class="bi bi-envelope text-magenta me-2"></i>KKKB@futuretech.io</p>
+          <p class="small mb-0"><i class="bi bi-telephone text-lime me-2"></i>+60 3-8000 8000</p>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(0, 240, 255, 0.15);">
+      <div class="d-flex flex-column flex-sm-row justify-content-between small text-secondary gap-2">
+        <span>&copy; 2026 FutureTech Solutions. All rights reserved.</span>
+        <span class="font-mono">Lab Exercise 8 // Bootstrap 5 Neon Theme</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle & Custom Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../Js/Lab8_ExerWonder.js"></script>
+</body>
+</html>
