@@ -448,7 +448,7 @@ body {
 }
 
 /* =========================================
-   5. 3D FLIP LAB CARDS (LAB 1 - LAB 6)
+   5. 3D FLIP LAB CARDS (LAB 1 - LAB 8)
    ========================================= */
 .labs-grid {
   display: grid;
@@ -687,102 +687,62 @@ body {
 }
 
 /* =========================================
-   6. FULL-WIDTH LAB 7, LAB 8 & GP PROJECT BENTO CARDS
+   6. GP PROJECT LOGO SLOT (BESIDE LAB 7 & 8)
    ========================================= */
-.capstone-wrap {
-  margin-top: 20px;
+.gp-logo-slot {
+  height: 215px;
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
 }
 
-.capstone-card {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  min-height: 210px;
-  overflow: hidden;
-  border: 1.5px solid rgba(0, 245, 212, 0.55);
-  box-shadow:
-    0 16px 38px rgba(0, 0, 0, 0.6),
-    0 0 24px rgba(0, 245, 212, 0.14);
-}
-
-.capstone-card.theme-magenta {
-  border: 1.5px solid rgba(255, 0, 127, 0.55);
-  box-shadow:
-    0 16px 38px rgba(0, 0, 0, 0.6),
-    0 0 24px rgba(255, 0, 127, 0.14);
-}
-
-.capstone-visual {
+.gp-logo-link {
   position: relative;
-  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
 }
 
-/* Transparent GP Project Logo (no background + spin on hover) */
-.gp-logo-float {
-  position: absolute;
-  right: 28px;
-  top: 50%;
+.gp-logo-img {
   width: 155px;
   height: 155px;
   object-fit: contain;
   background: transparent;
-  z-index: 2;
-  filter: drop-shadow(0 0 14px rgba(0, 245, 212, 0.35));
-  transform: translateY(-50%) rotate(0deg) scale(1);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  filter: drop-shadow(0 0 16px rgba(0, 245, 212, 0.35));
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
-.capstone-card:hover .gp-logo-float,
-.gp-logo-float:hover {
-  transform: translateY(-50%) rotate(360deg) scale(1.08);
-  filter: drop-shadow(0 0 22px rgba(0, 245, 212, 0.65));
+.gp-logo-link:hover .gp-logo-img {
+  transform: rotate(360deg) scale(1.08);
+  filter: drop-shadow(0 0 24px rgba(0, 245, 212, 0.75));
 }
 
-.capstone-subtitle {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--silver);
-  margin-bottom: 4px;
-}
-
-.capstone-files-pane {
-  padding: 18px 22px;
-  background: rgba(7, 11, 24, 0.72);
-  border-left: 1px solid rgba(148, 163, 184, 0.18);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.capstone-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.capstone-status {
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--emerald);
-}
-
-.capstone-mini-bar {
-  width: 110px;
-  height: 5px;
+.gp-view-label {
+  margin-top: 8px;
+  padding: 5px 14px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--cyan), var(--emerald));
-  box-shadow: 0 0 10px rgba(16, 245, 160, 0.5);
+  background: rgba(4, 6, 14, 0.88);
+  border: 1px solid var(--cyan);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.gp-logo-link:hover .gp-view-label {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* =========================================
@@ -791,13 +751,6 @@ body {
 @media (max-width: 960px) {
   .labs-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .capstone-card {
-    grid-template-columns: 1fr;
-  }
-  .capstone-files-pane {
-    border-left: none;
-    border-top: 1px solid rgba(148, 163, 184, 0.18);
   }
 }
 
@@ -818,18 +771,5 @@ body {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-  }
-  .gp-logo-float {
-    position: relative;
-    right: auto;
-    top: auto;
-    width: 130px;
-    height: 130px;
-    margin: 10px auto;
-    transform: rotate(0deg) scale(1);
-  }
-  .capstone-card:hover .gp-logo-float,
-  .gp-logo-float:hover {
-    transform: rotate(360deg) scale(1.08);
   }
 }
