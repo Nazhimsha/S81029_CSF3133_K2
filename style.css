@@ -690,40 +690,57 @@ body {
    6. GP PROJECT LOGO SLOT (BESIDE LAB 7 & 8)
    ========================================= */
 .gp-logo-slot {
-  height: 215px;
+  min-height: 215px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
+  border: none;
 }
 
 .gp-logo-link {
   position: relative;
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
   cursor: pointer;
 }
 
+.gp-top-label {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.45);
+}
+
 .gp-logo-img {
-  width: 155px;
-  height: 155px;
+  width: 175px;
+  height: 175px;
   object-fit: contain;
   background: transparent;
+  border: none;
+  outline: none;
   filter: drop-shadow(0 0 16px rgba(0, 245, 212, 0.35));
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
 .gp-logo-link:hover .gp-logo-img {
-  transform: rotate(360deg) scale(1.08);
+  transform: rotate(360deg) scale(1.07);
   filter: drop-shadow(0 0 24px rgba(0, 245, 212, 0.75));
 }
 
 .gp-view-label {
-  margin-top: 8px;
+  margin-top: 6px;
   padding: 5px 14px;
   border-radius: 999px;
   background: rgba(4, 6, 14, 0.88);
