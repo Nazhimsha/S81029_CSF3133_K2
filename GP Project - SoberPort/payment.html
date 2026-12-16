@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proceed to Payment | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 1.75rem;
+    }
+
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pay-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .pay-card h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--espresso);
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.15rem;
+    }
+
+    /* Delivery Details Rows (Name, Phone number, Address, Remark with Edit | Trash) */
+    .detail-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .detail-input-pill {
+      flex: 1;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .detail-input-pill:focus {
+      border-color: var(--primary);
+      background: #FFFDF9;
+    }
+
+    .detail-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .detail-actions button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    .detail-actions button:hover {
+      color: var(--primary);
+    }
+
+    .detail-actions button.icon-del {
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    /* Delivery Options */
+    .delivery-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .delivery-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.78rem 1.15rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .delivery-option:hover {
+      border-color: var(--primary);
+    }
+
+    .delivery-option.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px rgba(30, 22, 18, 0.18);
+    }
+
+    .delivery-option-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .delivery-option-left strong {
+      font-size: 0.95rem;
+    }
+
+    .delivery-option-left span {
+      font-size: 0.82rem;
+      opacity: 0.8;
+    }
+
+    .delivery-fee-tag {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .later-time-box {
+      margin-top: 0.65rem;
+      display: none;
+    }
+
+    .later-time-box.visible {
+      display: block;
+    }
+
+    .later-time-box input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    /* Payment Method Stack */
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .method-tile {
+      width: 100%;
+      padding: 1.35rem 1.25rem;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--espresso);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .method-tile:hover {
+      border-color: var(--primary);
+    }
+
+    .method-tile.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+      box-shadow: 0 8px 20px rgba(30, 22, 18, 0.2);
+    }
+
+    .method-note {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-size: 0.85rem;
+      color: var(--espresso);
+    }
+
+    /* Bottom TOTAL ALL Bar & PAY NOW Button */
+    .total-all-bar {
+      background: var(--surface);
+      border: 2px solid var(--espresso);
+      border-radius: 18px;
+      padding: 1.15rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .total-all-bar span {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--espresso);
+    }
+
+    .total-all-bar strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .pay-now-wrap {
+      text-align: center;
+    }
+
+    .pay-now-btn {
+      width: 100%;
+      max-width: 560px;
+      padding: 1.1rem 2rem;
+      border-radius: 18px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 880px) {
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Soberport Logo" onerror="handleImgFallback(this, 'SP')" />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          🛒
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1>Proceed to Payment</h1>
+        <p>Complete your order securely and easily!</p>
+      </div>
+
+      <div class="banner-showcase">
+        <img src="assets/drinks/Spanish Latte.jpeg" alt="Secure Checkout" onerror="handleImgFallback(this, 'FAST DELIVERY')" />
+        <div>
+          <span class="banner-showcase-tag">Kuala Terengganu Delivery</span>
+          <strong>Chilled &amp; Sealed Fresh</strong>
+          <span>Delivered straight from Pantai Batu Burok</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="payment-grid">
+      <!-- LEFT COLUMN -->
+      <div class="left-stack">
+        <!-- DELIVERY DETAILS -->
+        <section class="pay-card">
+          <h2>Delivery Details</h2>
+          <div class="detail-rows">
+            <div class="detail-row">
+              <input type="text" id="custName" class="detail-input-pill" placeholder="Name" value="Nazhim" />
+              <div class="detail-actions">
+                <button type="button" onclick="focusDetail('custName')">Edit</button>
+                <span>|</span>
+                <button type="button" class="icon-del" onclick="clearDetail('custName')" aria-label="Clear Name">🗑️</button>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <input type="tel" id="custPhone" class="detail-input-pill" placeholder="Phone number" value="+60 11-2345 6789" />
+              <div class="detail-actions">
+                <button type="button" onclick="focusDetail('custPhone')">Edit</button>
+                <span>|</span>
+                <button type="button" class="icon-del" onclick="clearDetail('custPhone')" aria-label="Clear Phone">🗑️</button>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <input type="text" id="custAddress" class="detail-input-pill" placeholder="Address" value="Kolej Kediaman UMT, Kuala Nerus, Terengganu" />
+              <div class="detail-actions">
+                <button type="button" onclick="focusDetail('custAddress')">Edit</button>
+                <span>|</span>
+                <button type="button" class="icon-del" onclick="clearDetail('custAddress')" aria-label="Clear Address">🗑️</button>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <input type="text" id="custRemark" class="detail-input-pill" placeholder="Remark" value="Less ice, call upon arrival at guardhouse" />
+              <div class="detail-actions">
+                <button type="button" onclick="focusDetail('custRemark')">Edit</button>
+                <span>|</span>
+                <button type="button" class="icon-del" onclick="clearDetail('custRemark')" aria-label="Clear Remark">🗑️</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DELIVERY OPTIONS -->
+        <section class="pay-card">
+          <h2>Delivery Options</h2>
+          <div class="delivery-options" id="deliveryOptionsList">
+            <div class="delivery-option active" data-speed="Priority" data-eta="20 - 30 mins" data-fee="5.50">
+              <div class="delivery-option-left">
+                <strong>Priority</strong>
+                <span>(20 mins)</span>
+              </div>
+              <span class="delivery-fee-tag">RM 5.50</span>
+            </div>
+
+            <div class="delivery-option" data-speed="Standard" data-eta="35 - 45 mins" data-fee="3.50">
+              <div class="delivery-option-left">
+                <strong>Standard</strong>
+                <span>(35 mins)</span>
+              </div>
+              <span class="delivery-fee-tag">RM 3.50</span>
+            </div>
+
+            <div class="delivery-option" data-speed="Save" data-eta="50 - 60 mins" data-fee="2.00">
+              <div class="delivery-option-left">
+                <strong>Save</strong>
+                <span>(50 mins)</span>
+              </div>
+              <span class="delivery-fee-tag">RM 2.00</span>
+            </div>
+
+            <div class="delivery-option" data-speed="Order for later" data-eta="Scheduled Slot" data-fee="3.50">
+              <div class="delivery-option-left">
+                <strong>Order for later</strong>
+                <span>(Schedule time)</span>
+              </div>
+              <span class="delivery-fee-tag">RM 3.50</span>
+            </div>
+          </div>
+
+          <div class="later-time-box" id="laterTimeBox">
+            <input type="time" id="scheduledTimeInput" value="17:30" aria-label="Scheduled Delivery Time" />
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: PAYMENT METHOD -->
+      <section class="pay-card">
+        <h2>Payment Method</h2>
+        <div class="payment-methods" id="paymentMethodsList">
+          <button type="button" class="method-tile active" data-method="Credit / Debit Card">Credit / Debit Card</button>
+          <button type="button" class="method-tile" data-method="Touch n Go eWallet">Touch n Go eWallet</button>
+          <button type="button" class="method-tile" data-method="Online Banking">Online Banking</button>
+          <button type="button" class="method-tile" data-method="Cash on delivery">Cash on delivery</button>
+        </div>
+
+        <div class="method-note" id="methodNote">
+          Selected: <strong>Credit / Debit Card</strong> — Instant Visa &amp; Mastercard payment verified upon checkout.
+        </div>
+      </section>
+    </div>
+
+    <!-- TOTAL ALL BAR -->
+    <div class="total-all-bar">
+      <span>TOTAL ALL</span>
+      <strong id="totalAllAmount">RM 0.00</strong>
+    </div>
+
+    <!-- PAY NOW BUTTON -->
+    <div class="pay-now-wrap">
+      <button type="button" class="btn btn-primary pay-now-btn" id="payNowBtn">PAY NOW</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/soberport_official" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+        <a href="contact.html">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let selectedDeliveryFee = 5.50;
+    let selectedDeliverySpeed = 'Priority';
+    let selectedDeliveryEta = '20 - 30 mins';
+    let selectedPaymentMethod = 'Credit / Debit Card';
+
+    const METHOD_DESCRIPTIONS = {
+      'Credit / Debit Card': 'Instant Visa & Mastercard payment verified upon checkout.',
+      'Touch n Go eWallet': 'Scan DuitNow / TNG QR immediately after confirming.',
+      'Online Banking': 'FPX instant transfer (Maybank2u, CIMB Clicks, Bank Islam, RHB).',
+      'Cash on delivery': 'Pay exact cash directly to your Soberport rider at your doorstep.'
+    };
+
+    function focusDetail(id) {
+      const el = document.getElementById(id);
+      el.focus();
+      el.select();
+    }
+
+    function clearDetail(id) {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.focus();
+    }
+
+    function computeTotals() {
+      const cart = getCart();
+      const subtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const promoCode = localStorage.getItem(PROMO_STORAGE_KEY) || '';
+      let discount = 0;
+
+      if (promoCode && SOBERPORT_PROMOS[promoCode]) {
+        const promo = SOBERPORT_PROMOS[promoCode];
+        discount = promo.type === 'percent' ? subtotal * promo.value : Math.min(subtotal, promo.value);
+      }
+
+      const grandTotal = Math.max(0, subtotal - discount) + selectedDeliveryFee;
+      document.getElementById('totalAllAmount').textContent = formatRM(grandTotal);
+      return { subtotal, discount, deliveryFee: selectedDeliveryFee, grandTotal, items: cart };
+    }
+
+    document.querySelectorAll('.delivery-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.delivery-option').forEach((o) => o.classList.remove('active'));
+        opt.classList.add('active');
+        selectedDeliveryFee = parseFloat(opt.dataset.fee);
+        selectedDeliverySpeed = opt.dataset.speed;
+        selectedDeliveryEta = opt.dataset.eta;
+
+        const laterBox = document.getElementById('laterTimeBox');
+        if (selectedDeliverySpeed === 'Order for later') {
+          laterBox.classList.add('visible');
+        } else {
+          laterBox.classList.remove('visible');
+        }
+        computeTotals();
+      });
+    });
+
+    document.querySelectorAll('.method-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        document.querySelectorAll('.method-tile').forEach((t) => t.classList.remove('active'));
+        tile.classList.add('active');
+        selectedPaymentMethod = tile.dataset.method;
+        document.getElementById('methodNote').innerHTML = `Selected: <strong>${selectedPaymentMethod}</strong> — ${METHOD_DESCRIPTIONS[selectedPaymentMethod]}`;
+      });
+    });
+
+    document.getElementById('payNowBtn').addEventListener('click', () => {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const remark = document.getElementById('custRemark').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('Please fill in your Name, Phone number, and Address.');
+        return;
+      }
+
+      const totals = computeTotals();
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }) + ', ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      const orderRecord = {
+        orderNumber: '#SP' + Math.floor(10000 + Math.random() * 90000),
+        orderDate: formattedDate,
+        estimatedDelivery:
+          selectedDeliverySpeed === 'Order for later'
+            ? `Scheduled (${document.getElementById('scheduledTimeInput').value})`
+            : selectedDeliveryEta,
+        customer: { name, phone, address, remark },
+        deliverySpeed: selectedDeliverySpeed,
+        paymentMethod: selectedPaymentMethod,
+        totals
+      };
+
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderRecord));
+      saveCart([]);
+      localStorage.removeItem(PROMO_STORAGE_KEY);
+      window.location.href = 'confirmation.html';
+    });
+
+    computeTotals();
+  </script>
+</body>
+</html>

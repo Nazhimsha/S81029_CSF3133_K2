@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .auth-split {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      padding: 2rem;
+      gap: 2.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Left Brand Column */
+    .auth-brand-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .auth-logo-link {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 1.25rem;
+      background: transparent;
+    }
+
+    .auth-full-logo {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .auth-banner-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .auth-back-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .auth-back-link:hover {
+      border-bottom-color: var(--primary);
+    }
+
+    /* Right Rounded Card */
+    .auth-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 34px;
+      padding: 2.85rem 3rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .auth-card h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      font-weight: 900;
+      text-align: center;
+      color: var(--espresso);
+      margin-bottom: 0.45rem;
+    }
+
+    .auth-sub-switch {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .auth-sub-switch a {
+      font-weight: 800;
+      color: var(--espresso);
+      text-decoration: underline;
+    }
+
+    .auth-sub-switch a:hover {
+      color: var(--primary);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pill-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.95rem 1.5rem;
+      font-size: 0.98rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: #FFFDF9;
+    }
+
+    .checkbox-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .check-row input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .check-row strong {
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      border-radius: var(--radius-pill);
+      padding: 1rem 1.5rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 0.65rem;
+    }
+
+    @media (max-width: 860px) {
+      .auth-split {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem;
+      }
+
+      .auth-logo-link {
+        max-width: 260px;
+      }
+
+      .auth-card {
+        padding: 2.25rem 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-split">
+    <!-- LEFT BRANDING COLUMN -->
+    <section class="auth-brand-side">
+      <a href="index.html" class="auth-logo-link" aria-label="SOBERPORT Home">
+        <img
+          src="assets/logo.png"
+          alt="SOBERPORT Logo"
+          class="auth-full-logo"
+          onerror="handleImgFallback(this, 'SOBERPORT')"
+        />
+      </a>
+      <div class="auth-banner-caption">Beach Vibe in a Cup • Stay Fresh, Stay Sober</div>
+      <a href="index.html" class="auth-back-link">← Back to Home</a>
+    </section>
+
+    <!-- RIGHT SIGN UP CARD -->
+    <section class="auth-card">
+      <h1>Create an account</h1>
+      <p class="auth-sub-switch">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+
+      <form class="auth-form" id="signupForm">
+        <input
+          type="text"
+          id="regUsername"
+          class="pill-input"
+          placeholder="Username"
+          required
+        />
+
+        <input
+          type="email"
+          id="regEmail"
+          class="pill-input"
+          placeholder="Email Address"
+          required
+        />
+
+        <input
+          type="password"
+          id="regPassword"
+          class="pill-input"
+          placeholder="Password"
+          required
+        />
+
+        <input
+          type="password"
+          id="regConfirmPassword"
+          class="pill-input"
+          placeholder="Confirm Password"
+          required
+        />
+
+        <div class="checkbox-stack">
+          <label class="check-row">
+            <input type="checkbox" id="regRemember" checked />
+            <span>Remember Me</span>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="regTerms" required />
+            <span>I agree to <strong>Terms of Service</strong> and <strong>Privacy Policy</strong></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn">Sign up</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const agreed = document.getElementById('regTerms').checked;
+
+      if (!username || !email || !password) {
+        showToast('Please complete all fields.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match. Please check again.');
+        return;
+      }
+
+      if (!agreed) {
+        showToast('Please agree to the Terms of Service and Privacy Policy.');
+        return;
+      }
+
+      let users = [];
+      try {
+        users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+      } catch (err) {}
+
+      users.push({ username, email });
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ username, email }));
+
+      showToast(`Account created! Welcome to SOBERPORT, ${username}!`);
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 850);
+    });
+  </script>
+</body>
+</html>

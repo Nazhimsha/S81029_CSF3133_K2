@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Carts | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ==================== CART HERO BANNER ==================== */
+    .cart-hero {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F7EBDD 100%);
+      border-bottom: 1.5px solid var(--border);
+      padding: 2.35rem 1.5rem;
+    }
+
+    .cart-hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cart-hero-copy h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.12;
+    }
+
+    .cart-hero-copy p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      font-weight: 500;
+    }
+
+    .promo-banner-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 0.95rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 390px;
+    }
+
+    .promo-banner-thumb {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .promo-banner-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-banner-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.3rem;
+    }
+
+    .promo-banner-info strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .promo-banner-info span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+
+    /* ==================== MAIN CART LAYOUT ==================== */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1px 0.85fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .cart-divider {
+      width: 1px;
+      height: 100%;
+      min-height: 420px;
+      background: var(--border);
+    }
+
+    /* Left Column: Selected Drinks */
+    .selected-drinks-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .selected-drinks-header {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.95rem 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .selected-drinks-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .selected-count-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .selected-drinks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Individual Selected Drink Card */
+    .cart-item-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 1.15rem 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-thumb {
+      width: 122px;
+      height: 94px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
+
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .cart-item-options {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .cart-item-price {
+      font-family: 'Fraunces', serif;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-top: 0.35rem;
+    }
+
+    /* Right Controls inside Card (- 1 + pill & Delete pill) */
+    .cart-item-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .cart-qty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(30, 22, 18, 0.05);
+    }
+
+    .cart-qty-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--espresso);
+      cursor: pointer;
+      padding: 0 0.2rem;
+      line-height: 1;
+      transition: color 0.15s ease;
+    }
+
+    .cart-qty-btn:hover {
+      color: var(--primary);
+    }
+
+    .cart-qty-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--espresso);
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .cart-remove-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--espresso);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cart-remove-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    /* Empty Cart State */
+    .empty-cart-box {
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: 24px;
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .empty-cart-box h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .empty-cart-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    /* Right Column: Stepper + Order Summary + Promo Code */
+    .cart-summary-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    /* 3-Step Checkout Stepper */
+    .checkout-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.65rem;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      z-index: 1;
+    }
+
+    .step-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-item.active .step-circle {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+    }
+
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .step-item.active .step-label {
+      color: var(--espresso);
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1.5px;
+      background: var(--border);
+      margin: 0 0.5rem 1.35rem;
+    }
+
+    /* Order Summary Box */
+    .summary-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .summary-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--espresso);
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .summary-row strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .summary-row.discount-row strong {
+      color: #1F7A4C;
+    }
+
+    .summary-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1.5px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .summary-total-row strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .proceed-btn {
+      width: 100%;
+      justify-content: center;
+      height: 52px;
+      font-size: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Promo Code Card */
+    .promo-code-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .promo-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .promo-input-row label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+
+    .promo-input-group {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      overflow: hidden;
+      padding-left: 0.85rem;
+    }
+
+    .promo-input-group input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--espresso);
+      outline: none;
+      padding: 0.5rem 0.4rem;
+    }
+
+    .promo-apply-btn {
+      background: var(--espresso);
+      color: #FFFDF9;
+      border: none;
+      padding: 0.55rem 1.05rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .promo-apply-btn:hover {
+      background: var(--primary);
+    }
+
+    .promo-feedback {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1F7A4C;
+      display: none;
+    }
+
+    .promo-feedback.error {
+      color: var(--primary);
+    }
+
+    @media (max-width: 920px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .cart-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cart-item-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cart-item-controls {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img
+          src="assets/logo.png"
+          alt="SOBERPORT Logo"
+          onerror="handleImgFallback(this, 'SP')"
+        />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="signup.html" class="nav-auth-btn register">Register</a>
+        <a href="cart.html" class="cart-btn" aria-label="View Cart">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CART HERO BANNER -->
+  <section class="cart-hero">
+    <div class="cart-hero-inner">
+      <div class="cart-hero-copy">
+        <h1>My Carts</h1>
+        <p>Vibin’ with sober. It’s da best ever.</p>
+      </div>
+
+      <div class="promo-banner-card">
+        <div class="promo-banner-thumb">
+          <img
+            src="assets/drinks/Sober Mocktail.jpeg"
+            alt="Summer Breeze Promo"
+            onerror="handleImgFallback(this, 'SP')"
+          />
+        </div>
+        <div class="promo-banner-info">
+          <span class="promo-banner-tag">PROMO CODES AVAILABLE</span>
+          <strong>Try SOBER10 or GANU5</strong>
+          <span>Apply your voucher before checkout</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CART CONTENT -->
+  <main class="container">
+    <div class="cart-layout">
+      <!-- LEFT COLUMN: SELECTED DRINKS -->
+      <section class="selected-drinks-col" aria-labelledby="selectedDrinksHeading">
+        <div class="selected-drinks-header">
+          <h2 id="selectedDrinksHeading">Selected Drinks</h2>
+          <span class="selected-count-label" id="selectedCountLabel">0 items</span>
+        </div>
+
+        <div class="selected-drinks-list" id="selectedDrinksList"></div>
+      </section>
+
+      <div class="cart-divider" aria-hidden="true"></div>
+
+      <!-- RIGHT COLUMN: PROGRESS STEPS + ORDER SUMMARY + PROMO CODE -->
+      <aside class="cart-summary-col">
+        <!-- 3-Step Indicator -->
+        <div class="checkout-steps" aria-label="Checkout Progress">
+          <div class="step-item active">
+            <span class="step-circle">1</span>
+            <span class="step-label">Cart</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <span class="step-circle">2</span>
+            <span class="step-label">Payment</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <span class="step-circle">3</span>
+            <span class="step-label">Confirmation</span>
+          </div>
+        </div>
+
+        <!-- Order Summary Card -->
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="summarySubtotal">RM 0.00</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <strong id="summaryDelivery">RM 0.00</strong>
+          </div>
+
+          <div class="summary-row discount-row">
+            <span>Discount</span>
+            <strong id="summaryDiscount">-RM 0.00</strong>
+          </div>
+
+          <div class="summary-total-row">
+            <span>Total</span>
+            <strong id="summaryTotal">RM 0.00</strong>
+          </div>
+
+          <button type="button" class="btn btn-primary proceed-btn" id="proceedPaymentBtn">
+            Proceed to Payment
+          </button>
+        </div>
+
+        <!-- Promo Code Box -->
+        <div class="promo-code-card">
+          <div class="promo-input-row">
+            <label for="promoInput">Promo Code</label>
+            <div class="promo-input-group">
+              <input
+                type="text"
+                id="promoInput"
+                placeholder="e.g. SOBER10"
+                autocomplete="off"
+              />
+              <button type="button" class="promo-apply-btn" id="applyPromoBtn">Apply</button>
+            </div>
+          </div>
+          <span class="promo-feedback" id="promoFeedback"></span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <a href="contact.html">Instagram</a>
+        <a href="contact.html">TikTok</a>
+        <a href="contact.html">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = typeof CART_STORAGE_KEY !== 'undefined' ? CART_STORAGE_KEY : 'soberport_cart_v2';
+      const PROMO_KEY = typeof PROMO_STORAGE_KEY !== 'undefined' ? PROMO_STORAGE_KEY : 'soberport_promo_v2';
+      const allDrinks =
+        typeof SOBERPORT_MENU !== 'undefined'
+          ? SOBERPORT_MENU
+          : typeof DRINKS !== 'undefined'
+          ? DRINKS
+          : [];
+
+      let activePromo = (localStorage.getItem(PROMO_KEY) || '').toUpperCase();
+
+      function readRawCart() {
+        const candidateKeys = [STORAGE_KEY, 'soberport_cart_v2', 'soberport_cart', 'cart'];
+        for (const key of candidateKeys) {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          } catch (e) {}
+        }
+        return [];
+      }
+
+      function normalizeItem(raw) {
+        const rawTitle = raw.menuName || raw.name || '';
+        const matchedDrink =
+          allDrinks.find(
+            (d) =>
+              (raw.id && d.id === raw.id) ||
+              (raw.drinkId && d.id === raw.drinkId) ||
+              (rawTitle && (d.menuName || d.name || '').toLowerCase() === String(rawTitle).toLowerCase())
+          ) || null;
+
+        const drinkName =
+          raw.menuName ||
+          raw.name ||
+          (matchedDrink && (matchedDrink.menuName || matchedDrink.name)) ||
+          'Classic Milk Tea';
+
+        const qty = Math.max(1, parseInt(raw.qty ?? raw.quantity ?? 1, 10) || 1);
+
+        let unitPrice = Number(raw.unitPrice ?? raw.price ?? raw.basePrice);
+        if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+          if (Number.isFinite(Number(raw.totalPrice)) && Number(raw.totalPrice) > 0) {
+            unitPrice = Number(raw.totalPrice) / qty;
+          } else if (matchedDrink && Number.isFinite(Number(matchedDrink.price))) {
+            unitPrice = Number(matchedDrink.price);
+          } else {
+            unitPrice = 9.90;
+          }
+        }
+
+        const rawToppings = raw.toppings ?? raw.addons;
+        let toppings = [];
+        if (Array.isArray(rawToppings)) {
+          toppings = rawToppings.filter(Boolean).map(String);
+        } else if (typeof rawToppings === 'string' && rawToppings.trim()) {
+          toppings = rawToppings.split(',').map((s) => s.trim()).filter(Boolean);
+        }
+
+        const drinkId = raw.id || raw.drinkId || (matchedDrink && matchedDrink.id) || 'classic-milk-tea';
+        const sugar = raw.sugar || raw.sugarLevel || 'Medium';
+        const signature = raw.signature || `${drinkId}|${sugar}|${toppings.slice().sort().join(',')}`;
+
+        return {
+          signature,
+          id: drinkId,
+          name: drinkName,
+          menuName: drinkName,
+          basePrice: Number((raw.basePrice ?? (matchedDrink && matchedDrink.price) ?? unitPrice).toFixed(2)),
+          unitPrice: Number(unitPrice.toFixed(2)),
+          price: Number(unitPrice.toFixed(2)),
+          image: raw.image || (matchedDrink && matchedDrink.image) || 'assets/drinks/classic-milk-tea.jpg',
+          fallbackGradient: raw.fallbackGradient || (matchedDrink && matchedDrink.fallbackGradient) || 'linear-gradient(135deg, #D14924, #E89D31)',
+          emoji: raw.emoji || (matchedDrink && matchedDrink.emoji) || '🥤',
+          sugar,
+          toppings,
+          addons: toppings,
+          qty,
+          quantity: qty
+        };
+      }
+
+      function saveCart(items) {
+        const normalized = items.map(normalizeItem);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+        if (STORAGE_KEY !== 'soberport_cart_v2') {
+          localStorage.setItem('soberport_cart_v2', JSON.stringify(normalized));
+        }
+
+        const totalUnits = normalized.reduce((sum, item) => sum + item.qty, 0);
+        const badge = document.getElementById('cartBadge');
+        if (badge) badge.textContent = totalUnits;
+        if (typeof updateCartBadges === 'function') updateCartBadges();
+      }
+
+      function computeDiscount(subtotal) {
+        if (subtotal <= 0) return 0;
+        if (activePromo === 'SOBER10') {
+          return Number((subtotal * 0.1).toFixed(2));
+        }
+        if (activePromo === 'GANU5') {
+          return Math.min(5.0, subtotal);
+        }
+        return 0;
+      }
+
+      function renderCartPage() {
+        const listEl = document.getElementById('selectedDrinksList');
+        const countLabelEl = document.getElementById('selectedCountLabel');
+        const subtotalEl = document.getElementById('summarySubtotal');
+        const deliveryEl = document.getElementById('summaryDelivery');
+        const discountEl = document.getElementById('summaryDiscount');
+        const totalEl = document.getElementById('summaryTotal');
+
+        const cart = readRawCart().map(normalizeItem);
+        const totalItemsCount = cart.reduce((sum, item) => sum + item.qty, 0);
+
+        countLabelEl.textContent = `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`;
+
+        const badge = document.getElementById('cartBadge');
+        if (badge) badge.textContent = totalItemsCount;
+
+        if (cart.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-cart-box">
+              <h3>Your cart is currently empty</h3>
+              <p>Looks like you haven’t added any beachside drinks yet. Explore our signature menu to get started!</p>
+              <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
+            </div>
+          `;
+          subtotalEl.textContent = 'RM 0.00';
+          deliveryEl.textContent = 'RM 0.00';
+          discountEl.textContent = '-RM 0.00';
+          totalEl.textContent = 'RM 0.00';
+          return;
+        }
+
+        listEl.innerHTML = cart
+          .map((item, idx) => {
+            const linePrice = (item.price * item.qty).toFixed(2);
+            const optionParts = [`Sugar ${item.sugar}`];
+            if (item.toppings.length > 0) {
+              optionParts.push(item.toppings.join(', '));
+            }
+
+            return `
+              <article class="cart-item-card" data-index="${idx}">
+                <div class="cart-item-left">
+                  <div class="cart-item-thumb">
+                    <img
+                      src="${item.image}"
+                      alt="${item.name}"
+                      onerror="if(typeof handleImgFallback==='function'){handleImgFallback(this, '${item.name.replace(/'/g, '')}');}"
+                    />
+                  </div>
+
+                  <div class="cart-item-details">
+                    <h3 class="cart-item-name">${item.name}</h3>
+                    <p class="cart-item-options">${optionParts.join(', ')}</p>
+                    <span class="cart-item-price">RM ${linePrice}</span>
+                  </div>
+                </div>
+
+                <div class="cart-item-controls">
+                  <div class="cart-qty-pill">
+                    <button type="button" class="cart-qty-btn" data-action="dec" data-index="${idx}" aria-label="Decrease quantity">−</button>
+                    <span class="cart-qty-num">${item.qty}</span>
+                    <button type="button" class="cart-qty-btn" data-action="inc" data-index="${idx}" aria-label="Increase quantity">+</button>
+                  </div>
+
+                  <button type="button" class="cart-remove-btn" data-action="remove" data-index="${idx}" aria-label="Remove ${item.name}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                      <path d="M10 11v6"></path>
+                      <path d="M14 11v6"></path>
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                    </svg>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const deliveryFee = 0.0;
+        const discount = computeDiscount(subtotal);
+        const grandTotal = Math.max(0, subtotal + deliveryFee - discount);
+
+        subtotalEl.textContent = `RM ${subtotal.toFixed(2)}`;
+        deliveryEl.textContent = `RM ${deliveryFee.toFixed(2)}`;
+        discountEl.textContent = `-RM ${discount.toFixed(2)}`;
+        totalEl.textContent = `RM ${grandTotal.toFixed(2)}`;
+      }
+
+      // Quantity & Delete Event Delegation
+      document.getElementById('selectedDrinksList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+
+        const index = parseInt(btn.dataset.index, 10);
+        const action = btn.dataset.action;
+        const cart = readRawCart().map(normalizeItem);
+
+        if (!cart[index]) return;
+
+        if (action === 'inc') {
+          cart[index].qty += 1;
+          cart[index].quantity = cart[index].qty;
+        } else if (action === 'dec') {
+          if (cart[index].qty > 1) {
+            cart[index].qty -= 1;
+            cart[index].quantity = cart[index].qty;
+          } else {
+            cart.splice(index, 1);
+          }
+        } else if (action === 'remove') {
+          cart.splice(index, 1);
+        }
+
+        saveCart(cart);
+        renderCartPage();
+      });
+
+      // Promo Code Application
+      const promoInput = document.getElementById('promoInput');
+      const promoFeedback = document.getElementById('promoFeedback');
+
+      if (activePromo) {
+        promoInput.value = activePromo;
+        promoFeedback.textContent =
+          activePromo === 'SOBER10'
+            ? 'Code SOBER10 applied (10% off)!'
+            : activePromo === 'GANU5'
+            ? 'Code GANU5 applied (RM 5.00 off)!'
+            : '';
+        if (promoFeedback.textContent) promoFeedback.style.display = 'block';
+      }
+
+      document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const code = promoInput.value.trim().toUpperCase();
+        promoFeedback.classList.remove('error');
+
+        if (code === 'SOBER10') {
+          activePromo = 'SOBER10';
+          localStorage.setItem(PROMO_KEY, activePromo);
+          promoFeedback.textContent = 'Code SOBER10 applied — 10% discount unlocked!';
+          promoFeedback.style.display = 'block';
+        } else if (code === 'GANU5') {
+          activePromo = 'GANU5';
+          localStorage.setItem(PROMO_KEY, activePromo);
+          promoFeedback.textContent = 'Code GANU5 applied — RM 5.00 discount unlocked!';
+          promoFeedback.style.display = 'block';
+        } else {
+          activePromo = '';
+          localStorage.removeItem(PROMO_KEY);
+          promoFeedback.textContent = 'Invalid promo code. Try SOBER10 or GANU5.';
+          promoFeedback.classList.add('error');
+          promoFeedback.style.display = 'block';
+        }
+
+        renderCartPage();
+      });
+
+      // Proceed to Payment
+      document.getElementById('proceedPaymentBtn').addEventListener('click', () => {
+        const cart = readRawCart().map(normalizeItem);
+        if (cart.length === 0) {
+          if (typeof showToast === 'function') {
+            showToast('Please add at least one drink to your cart first!');
+          } else {
+            alert('Please add at least one drink to your cart first!');
+          }
+          return;
+        }
+        saveCart(cart);
+        window.location.href = 'payment.html';
+      });
+
+      renderCartPage();
+    })();
+  </script>
+</body>
+</html>

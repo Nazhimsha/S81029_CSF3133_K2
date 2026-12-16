@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .auth-split {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      padding: 2rem;
+      gap: 2.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Left Brand Column */
+    .auth-brand-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .auth-logo-link {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 1.25rem;
+      background: transparent;
+    }
+
+    .auth-full-logo {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .auth-banner-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .auth-back-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .auth-back-link:hover {
+      border-bottom-color: var(--primary);
+    }
+
+    /* Right Rounded Card */
+    .auth-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 34px;
+      padding: 3.25rem 3rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .auth-card h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.5vw, 2.65rem);
+      font-weight: 900;
+      text-align: center;
+      color: var(--espresso);
+      letter-spacing: 0.02em;
+      margin-bottom: 2.15rem;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .pill-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: #FFFDF9;
+    }
+
+    .auth-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 0 0.5rem;
+      margin-top: -0.25rem;
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .remember-label input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .forgot-link {
+      font-weight: 800;
+      color: var(--espresso);
+      text-decoration: underline;
+    }
+
+    .forgot-link:hover {
+      color: var(--primary);
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      border-radius: var(--radius-pill);
+      padding: 1rem 1.5rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 0.75rem;
+    }
+
+    .auth-switch-text {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.85rem;
+    }
+
+    .auth-switch-text a {
+      font-weight: 800;
+      color: var(--espresso);
+      text-decoration: underline;
+    }
+
+    .auth-switch-text a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 860px) {
+      .auth-split {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem;
+      }
+
+      .auth-logo-link {
+        max-width: 260px;
+      }
+
+      .auth-card {
+        padding: 2.35rem 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-split">
+    <!-- LEFT BRANDING COLUMN -->
+    <section class="auth-brand-side">
+      <a href="index.html" class="auth-logo-link" aria-label="SOBERPORT Home">
+        <img
+          src="assets/logo.png"
+          alt="SOBERPORT Logo"
+          class="auth-full-logo"
+          onerror="handleImgFallback(this, 'SOBERPORT')"
+        />
+      </a>
+      <div class="auth-banner-caption">Beach Vibe in a Cup • Stay Fresh, Stay Sober</div>
+      <a href="index.html" class="auth-back-link">← Back to Home</a>
+    </section>
+
+    <!-- RIGHT LOG IN CARD -->
+    <section class="auth-card">
+      <h1>LOG IN</h1>
+
+      <form class="auth-form" id="loginForm">
+        <input
+          type="email"
+          id="loginEmail"
+          class="pill-input"
+          placeholder="Email Address"
+          required
+        />
+
+        <input
+          type="password"
+          id="loginPassword"
+          class="pill-input"
+          placeholder="Password"
+          required
+        />
+
+        <div class="auth-options-row">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Remember Me</span>
+          </label>
+          <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn">Log in</button>
+
+        <p class="auth-switch-text">
+          Don’t have an account? <a href="signup.html">Register</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      showToast(
+        email
+          ? `Password reset link sent to ${email}!`
+          : 'Enter your email address above first to reset your password.'
+      );
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (!email || !password) {
+        showToast('Please enter both Email Address and Password.');
+        return;
+      }
+
+      let users = [];
+      try {
+        users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+      } catch (err) {}
+
+      const matched = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+      const username = matched ? matched.username : email.split('@')[0];
+
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ username, email }));
+      showToast(`Welcome back, ${username}!`);
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 800);
+    });
+  </script>
+</body>
+</html>

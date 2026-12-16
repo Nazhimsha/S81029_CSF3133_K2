@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Reviews | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ==================== CUSTOMER REVIEWS VIEW ==================== */
+    .reviews-top-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .rating-overview-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 1.65rem 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      align-items: center;
+      gap: 2rem;
+      max-width: 760px;
+    }
+
+    .rating-score-col {
+      text-align: center;
+      border-right: 1.5px solid var(--border);
+      padding-right: 1.5rem;
+    }
+
+    .big-rating-num {
+      font-family: 'Fraunces', serif;
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--espresso);
+      margin-bottom: 0.45rem;
+    }
+
+    .big-rating-stars {
+      font-size: 1.45rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+
+    .rating-count-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rating-bars-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    }
+
+    .write-review-trigger {
+      padding: 1.05rem 2rem;
+      border-radius: 20px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Section Header + Sort Dropdown */
+    .reviews-feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .reviews-feed-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .sort-select {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--espresso);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Review Cards List */
+    .reviews-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.45rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 74px 1fr 156px;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .reviewer-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--espresso) 0%, var(--primary) 100%);
+      border: 2px solid var(--accent);
+      color: #FFFDF9;
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reviewer-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .reviewer-top strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .reviewer-top span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .review-card-stars {
+      color: var(--accent);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .review-card-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+
+    .helpful-pill {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .helpful-pill:hover,
+    .helpful-pill.voted {
+      color: var(--primary);
+    }
+
+    .review-card-photo {
+      height: 102px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .review-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==================== WRITE A REVIEW VIEW ==================== */
+    .write-review-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.85rem;
+    }
+
+    .write-review-card h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--espresso);
+      padding-bottom: 1rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.45rem;
+    }
+
+    .form-section-label {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .rating-sub-hint {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .star-picker {
+      display: inline-flex;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: #DDD0BC;
+      cursor: pointer;
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: var(--accent);
+      transform: scale(1.08);
+    }
+
+    .write-divider {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 1.25rem 0 1.45rem;
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      font-size: 0.96rem;
+      color: var(--text);
+      outline: none;
+      resize: vertical;
+      margin-bottom: 1.5rem;
+    }
+
+    .feedback-textarea:focus {
+      border-color: var(--primary);
+      background: #FFFDF9;
+    }
+
+    .upload-dropzone {
+      background: var(--bg);
+      border: 1.5px dashed var(--border);
+      border-radius: 18px;
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .upload-icon-box {
+      width: 78px;
+      height: 62px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .upload-text strong {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.15rem;
+    }
+
+    .upload-text span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .uploaded-previews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .uploaded-previews img {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .write-actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .write-actions-row .btn {
+      min-width: 195px;
+      padding: 0.95rem 1.75rem;
+      border-radius: 16px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.08rem;
+    }
+
+    .hidden-view {
+      display: none;
+    }
+
+    @media (max-width: 880px) {
+      .reviews-top-row {
+        grid-template-columns: 1fr;
+      }
+
+      .rating-overview-card {
+        grid-template-columns: 1fr;
+      }
+
+      .rating-score-col {
+        border-right: none;
+        border-bottom: 1.5px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 1.15rem;
+      }
+
+      .review-card {
+        grid-template-columns: 60px 1fr;
+      }
+
+      .review-card-photo {
+        grid-column: 1 / -1;
+        height: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Soberport Logo" onerror="handleImgFallback(this, 'SP')" />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="reviews.html" class="active">Reviews</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          🛒
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DYNAMIC PAGE BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1 id="reviewsBannerTitle">Customer Reviews</h1>
+        <p id="reviewsBannerSub">Real sips. Real stories.</p>
+      </div>
+
+      <div class="banner-showcase">
+        <img src="assets/drinks/strawberries-crumble.jpg" alt="Customer Favourite" onerror="handleImgFallback(this, '4.8 STAR RATED')" />
+        <div>
+          <span class="banner-showcase-tag">Verified Sippers</span>
+          <strong>2,500+ Happy Cups Served</strong>
+          <span>Rated 4.8 / 5.0 across Kuala Terengganu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- VIEW 1: CUSTOMER REVIEWS FEED -->
+    <div id="reviewsListView">
+      <div class="reviews-top-row">
+        <div class="rating-overview-card">
+          <div class="rating-score-col">
+            <div class="big-rating-num">4.8</div>
+            <div class="big-rating-stars">★★★★★</div>
+            <div class="rating-count-label">(2.5k reviews)</div>
+          </div>
+
+          <div class="rating-bars-col">
+            <div class="bar-row">
+              <span>5 Stars</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>4 Stars</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 34%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>3 Stars</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 14%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>2 Stars</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 6%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>1 Star</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 2%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary write-review-trigger" id="openWriteReviewBtn">
+          Write a Review
+        </button>
+      </div>
+
+      <div class="reviews-feed-header">
+        <h2>What Our Customer Say</h2>
+        <select id="reviewSortSelect" class="sort-select" aria-label="Sort reviews">
+          <option value="recent">Most Recent</option>
+          <option value="highest">Highest Rated</option>
+          <option value="helpful">Most Helpful</option>
+        </select>
+      </div>
+
+      <div class="reviews-stack" id="reviewsStack"></div>
+    </div>
+
+    <!-- VIEW 2: WRITE A REVIEW -->
+    <div id="writeReviewView" class="hidden-view">
+      <div class="write-review-card">
+        <h2>Your Review</h2>
+
+        <label class="form-section-label">Rating :</label>
+        <div class="rating-sub-hint" id="ratingLabelHint">Select a rating</div>
+        <div class="star-picker" id="starPicker">
+          <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+        </div>
+
+        <hr class="write-divider" />
+
+        <label for="reviewFeedbackInput" class="form-section-label">Your Feedback :</label>
+        <textarea
+          id="reviewFeedbackInput"
+          class="feedback-textarea"
+          placeholder="Tell us about your experience.."
+        ></textarea>
+
+        <label class="form-section-label">Add Photos (optional)</label>
+        <label for="reviewPhotoInput" class="upload-dropzone">
+          <div class="upload-icon-box">🖼️</div>
+          <div class="upload-text">
+            <strong>Click to upload photos</strong>
+            <span>(Max 5 photos, JPG/PNG)</span>
+          </div>
+          <input type="file" id="reviewPhotoInput" accept="image/jpeg,image/png" multiple hidden />
+        </label>
+
+        <div class="uploaded-previews" id="uploadedPreviews"></div>
+      </div>
+
+      <div class="write-actions-row">
+        <button type="button" class="btn btn-outline" id="cancelReviewBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submitReviewBtn">Submit Review</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/soberport_official" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+        <a href="contact.html">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const DEFAULT_REVIEWS = [
+      {
+        id: 'rev-1',
+        name: 'Nadine Adelia',
+        initials: 'NA',
+        timeAgo: '2 days ago',
+        timestamp: 3,
+        rating: 5,
+        comment: 'Loved the drink! Super refreshing and will order again!',
+        helpful: 18,
+        photo: 'assets/drinks/Review 1.jpeg'
+      },
+      {
+        id: 'rev-2',
+        name: 'Nazhim_Jaybee',
+        initials: 'NJ',
+        timeAgo: '4 days ago',
+        timestamp: 2,
+        rating: 5,
+        comment: 'Coffee Latte and Matcha Horlick! never miss. Proper beach vibe in a cup!',
+        helpful: 24,
+        photo: 'assets/drinks/Review 2.jpeg'
+      
+      },
+      {
+        id: 'rev-3',
+        name: 'Farih & Crew',
+        initials: 'FC',
+        timeAgo: '1 week ago',
+        timestamp: 1,
+        rating: 5,
+        comment: 'Signature Sparkling with the cream cap is next level. Fast delivery too!',
+        helpful: 15,
+        photo: 'assets/drinks/Review 3.jpeg'
+      }
+    
+    ];
+
+    function getAllReviews() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || 'null');
+        if (stored && Array.isArray(stored) && stored.length > 0) return stored;
+      } catch (e) {}
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(DEFAULT_REVIEWS));
+      return DEFAULT_REVIEWS;
+    }
+
+    function renderReviewsList() {
+      const sortMode = document.getElementById('reviewSortSelect').value;
+      const reviews = getAllReviews().slice();
+
+      if (sortMode === 'highest') {
+        reviews.sort((a, b) => b.rating - a.rating);
+      } else if (sortMode === 'helpful') {
+        reviews.sort((a, b) => b.helpful - a.helpful);
+      } else {
+        reviews.sort((a, b) => b.timestamp - a.timestamp);
+      }
+
+      const stack = document.getElementById('reviewsStack');
+      stack.innerHTML = reviews
+        .map((rev) => {
+          const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+          return `
+            <article class="review-card">
+              <div class="reviewer-avatar">${rev.initials}</div>
+              <div>
+                <div class="reviewer-top">
+                  <strong>${rev.name}</strong>
+                  <span>${rev.timeAgo}</span>
+                </div>
+                <div class="review-card-stars">${stars}</div>
+                <p class="review-card-text">${rev.comment}</p>
+                <button type="button" class="helpful-pill ${rev.voted ? 'voted' : ''}" onclick="toggleHelpful('${rev.id}')">
+                  Helpful (${rev.helpful})
+                </button>
+              </div>
+              <div class="review-card-photo">
+                <img src="${rev.photo}" alt="Customer Drink Photo" onerror="handleImgFallback(this, 'SOBERPORT SIP')" />
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleHelpful(id) {
+      const reviews = getAllReviews();
+      const target = reviews.find((r) => r.id === id);
+      if (!target) return;
+      target.voted = !target.voted;
+      target.helpful += target.voted ? 1 : -1;
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+      renderReviewsList();
+    }
+
+    /* Toggle between Customer Reviews & Write a Review */
+    function switchToWriteView() {
+      document.getElementById('reviewsListView').classList.add('hidden-view');
+      document.getElementById('writeReviewView').classList.remove('hidden-view');
+      document.getElementById('reviewsBannerTitle').textContent = 'Write a Review';
+      document.getElementById('reviewsBannerSub').textContent = 'Share your experience with us!';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToListView() {
+      document.getElementById('writeReviewView').classList.add('hidden-view');
+      document.getElementById('reviewsListView').classList.remove('hidden-view');
+      document.getElementById('reviewsBannerTitle').textContent = 'Customer Reviews';
+      document.getElementById('reviewsBannerSub').textContent = 'Real sips. Real stories.';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('openWriteReviewBtn').addEventListener('click', switchToWriteView);
+    document.getElementById('cancelReviewBtn').addEventListener('click', switchToListView);
+    document.getElementById('reviewSortSelect').addEventListener('change', renderReviewsList);
+
+    /* Interactive 5-Star Picker */
+    let selectedRating = 0;
+    const RATING_TEXTS = {
+      1: '1 Star — Needs improvement',
+      2: '2 Stars — Fair',
+      3: '3 Stars — Good sip',
+      4: '4 Stars — Really refreshing!',
+      5: '5 Stars — Absolute fever!'
+    };
+
+    document.querySelectorAll('.star-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedRating = parseInt(btn.dataset.star, 10);
+        document.getElementById('ratingLabelHint').textContent = RATING_TEXTS[selectedRating];
+        document.querySelectorAll('.star-btn').forEach((s) => {
+          s.classList.toggle('active', parseInt(s.dataset.star, 10) <= selectedRating);
+        });
+      });
+    });
+
+    /* Photo Upload Preview (Max 5) */
+    let uploadedPhotoDataUrls = [];
+    document.getElementById('reviewPhotoInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 5);
+      uploadedPhotoDataUrls = [];
+      const previewContainer = document.getElementById('uploadedPreviews');
+      previewContainer.innerHTML = '';
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          uploadedPhotoDataUrls.push(ev.target.result);
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.alt = 'Uploaded review preview';
+          previewContainer.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    /* Submit Review */
+    document.getElementById('submitReviewBtn').addEventListener('click', () => {
+      const feedback = document.getElementById('reviewFeedbackInput').value.trim();
+      if (selectedRating === 0) {
+        showToast('Please select a star rating first!');
+        return;
+      }
+      if (!feedback) {
+        showToast('Please share a quick note in Your Feedback.');
+        return;
+      }
+
+      let authorName = 'Nadine Adelia';
+      try {
+        const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+        if (currentUser && currentUser.username) authorName = currentUser.username;
+      } catch (e) {}
+
+      const initials = authorName
+        .split(/\s+/)
+        .map((p) => p[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2) || 'SP';
+
+      const reviews = getAllReviews();
+      reviews.unshift({
+        id: 'rev-' + Date.now(),
+        name: authorName,
+        initials,
+        timeAgo: 'Just now',
+        timestamp: Date.now(),
+        rating: selectedRating,
+        comment: feedback,
+        helpful: 1,
+        photo: uploadedPhotoDataUrls[0] || 'assets/drinks/summer-breeze.jpg'
+      });
+
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+
+      // Reset form
+      selectedRating = 0;
+      document.getElementById('ratingLabelHint').textContent = 'Select a rating';
+      document.querySelectorAll('.star-btn').forEach((s) => s.classList.remove('active'));
+      document.getElementById('reviewFeedbackInput').value = '';
+      document.getElementById('uploadedPreviews').innerHTML = '';
+      uploadedPhotoDataUrls = [];
+
+      renderReviewsList();
+      switchToListView();
+      showToast('Thank you! Your review has been posted.');
+    });
+
+    renderReviewsList();
+  </script>
+</body>
+</html>

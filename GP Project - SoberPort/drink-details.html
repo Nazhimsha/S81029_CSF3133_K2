@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drink Details | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    /* Left Media Column */
+    .detail-media {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .detail-main-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-main-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Right Customization Column */
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .detail-title-bar {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.15rem 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .detail-title-bar h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .detail-price {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .detail-desc {
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.65;
+      padding: 0 0.25rem;
+    }
+
+    /* Sugar Level Row */
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.25rem;
+    }
+
+    .option-label {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--espresso);
+      min-width: 135px;
+    }
+
+    .sugar-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sugar-btn {
+      padding: 0.55rem 1.35rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--espresso);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sugar-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .sugar-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(209, 73, 36, 0.22);
+    }
+
+    /* Add-on Toppings Section */
+    .toppings-row {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .toppings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .topping-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--espresso);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .topping-item:hover {
+      border-color: var(--primary);
+    }
+
+    .topping-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+    }
+
+    .topping-price {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Quantity & Action Buttons */
+    .detail-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .qty-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .qty-box span.qty-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .qty-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--espresso);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .qty-circle:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .qty-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--espresso);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .detail-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-cta-group .btn {
+      min-width: 168px;
+      height: 48px;
+      justify-content: center;
+    }
+
+    /* ==================== WHAT OUR CUSTOMER SAY (WIREFRAME WIDE CARD) ==================== */
+    .customer-say-section {
+      margin-top: 3.5rem;
+      padding-top: 2.25rem;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .customer-say-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 1.25rem;
+    }
+
+    .wide-review-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 1.65rem 2.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .wide-review-left {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wide-review-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      color: var(--espresso);
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wide-review-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .wide-review-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .wide-review-author {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .wide-review-time {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .wide-review-stars {
+      color: var(--accent);
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+    }
+
+    .wide-review-text {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    .helpful-btn {
+      align-self: flex-start;
+      margin-top: 0.35rem;
+      background: transparent;
+      border: none;
+      padding: 0.15rem 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .helpful-btn:hover,
+    .helpful-btn.voted {
+      color: var(--primary);
+    }
+
+    .wide-review-thumb {
+      width: 175px;
+      height: 108px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .wide-review-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 860px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .toppings-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .wide-review-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.4rem;
+      }
+
+      .wide-review-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .wide-review-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 1.1rem;
+      }
+
+      .wide-review-thumb {
+        width: 100%;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img
+          src="assets/logo.png"
+          alt="SOBERPORT Logo"
+          onerror="handleImgFallback(this, 'SP')"
+        />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html" class="active">Our Menu</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="signup.html" class="nav-auth-btn register">Register</a>
+        <a href="cart.html" class="cart-btn" aria-label="View Cart">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DETAIL CONTENT -->
+  <main class="container">
+    <div class="detail-grid">
+      <!-- LEFT COLUMN: MAIN DRINK IMAGE -->
+      <section class="detail-media">
+        <div class="detail-main-card">
+          <img
+            id="detailMainImg"
+            src="assets/drinks/classic-milk-tea.jpg"
+            alt="Drink Photo"
+          />
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: CUSTOMIZATION & ADD TO CART -->
+      <section class="detail-info">
+        <div class="detail-title-bar">
+          <h1 id="detailName">Classic Milk Tea</h1>
+          <span class="detail-price" id="detailPrice">RM 9.90</span>
+        </div>
+
+        <p class="detail-desc" id="detailDesc">
+          Smooth aromatic black milk tea brewed fresh daily and served with chewy brown sugar pearls.
+        </p>
+
+        <!-- Sugar Level -->
+        <div class="option-row">
+          <span class="option-label">Sugar Level</span>
+          <div class="sugar-pills" id="sugarPills">
+            <button type="button" class="sugar-btn" data-sugar="Low">Low</button>
+            <button type="button" class="sugar-btn active" data-sugar="Medium">Medium</button>
+            <button type="button" class="sugar-btn" data-sugar="High">High</button>
+          </div>
+        </div>
+
+        <!-- Add-on Toppings -->
+        <div class="toppings-row">
+          <span class="option-label">Add-on Toppings</span>
+          <div class="toppings-list" id="toppingsList">
+            <div class="topping-item" data-name="Extra Espresso Shot" data-price="1.00">
+              <span>Extra Espresso Shot</span>
+              <span class="topping-price">+RM1</span>
+            </div>
+            <div class="topping-item" data-name="Brown Sugar Pearls" data-price="1.00">
+              <span>Brown Sugar Pearls</span>
+              <span class="topping-price">+RM1</span>
+            </div>
+            <div class="topping-item" data-name="Buttercream Foam Cap" data-price="1.50">
+              <span>Buttercream Foam Cap</span>
+              <span class="topping-price">+RM1.50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantity & CTAs -->
+        <div class="detail-bottom-bar">
+          <div class="qty-box">
+            <span class="qty-title">Quantity</span>
+            <div class="qty-controls">
+              <button type="button" class="qty-circle" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button type="button" class="qty-circle" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="detail-cta-group">
+            <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+            <a href="cart.html" class="btn btn-primary">View Cart</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- WHAT OUR CUSTOMER SAY -->
+    <section class="customer-say-section" aria-labelledby="customerSayHeading">
+      <h2 class="customer-say-title" id="customerSayHeading">What Our Customer Say</h2>
+
+      <article class="wide-review-card">
+        <div class="wide-review-left">
+          <div class="wide-review-avatar" aria-hidden="true">NJ</div>
+
+          <div class="wide-review-body">
+            <div class="wide-review-meta">
+              <strong class="wide-review-author">Nazhim_Jaybee</strong>
+              <span class="wide-review-time">2 days ago</span>
+            </div>
+
+            <div class="wide-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+
+            <p class="wide-review-text">Loved the drink! Super refreshing and will order again!</p>
+
+            <button type="button" class="helpful-btn" id="helpfulBtn">
+              Helpful (<span id="helpfulCount">18</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="wide-review-thumb">
+          <img
+            id="reviewDrinkThumb"
+            src="assets/drinks/classic-milk-tea.jpg"
+            alt="Customer Drink Photo"
+          />
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <a href="contact.html">Instagram</a>
+        <a href="contact.html">TikTok</a>
+        <a href="contact.html">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const drinkId = params.get('id') || 'classic-milk-tea';
+
+      const allDrinks =
+        typeof SOBERPORT_MENU !== 'undefined'
+          ? SOBERPORT_MENU
+          : typeof DRINKS !== 'undefined'
+          ? DRINKS
+          : [];
+
+      const currentDrink = allDrinks.find((d) => d.id === drinkId) || allDrinks[0] || {
+        id: 'classic-milk-tea',
+        menuName: 'Classic Milk Tea',
+        price: 9.90,
+        image: 'assets/drinks/classic-milk-tea.jpg',
+        description: 'Smooth aromatic black milk tea brewed fresh daily and served with chewy brown sugar pearls.'
+      };
+
+      const drinkTitle = currentDrink.menuName || currentDrink.name || 'Classic Milk Tea';
+
+      let selectedSugar = 'Medium';
+      let selectedToppings = [];
+      let quantity = 1;
+
+      const mainImg = document.getElementById('detailMainImg');
+      const reviewThumb = document.getElementById('reviewDrinkThumb');
+      const nameEl = document.getElementById('detailName');
+      const priceEl = document.getElementById('detailPrice');
+      const descEl = document.getElementById('detailDesc');
+      const qtyValueEl = document.getElementById('qtyValue');
+
+      mainImg.src = currentDrink.image;
+      mainImg.alt = drinkTitle;
+      mainImg.onerror = function () {
+        if (typeof handleImgFallback === 'function') {
+          handleImgFallback(this, drinkTitle.toUpperCase());
+        }
+      };
+
+      reviewThumb.src = currentDrink.image;
+      reviewThumb.alt = drinkTitle + ' Customer Photo';
+      reviewThumb.onerror = function () {
+        if (typeof handleImgFallback === 'function') {
+          handleImgFallback(this, drinkTitle.toUpperCase());
+        }
+      };
+
+      nameEl.textContent = drinkTitle;
+      descEl.textContent = currentDrink.description;
+
+      function updateDisplayedPrice() {
+        const toppingsExtra = selectedToppings.reduce((sum, t) => sum + t.price, 0);
+        const unitTotal = currentDrink.price + toppingsExtra;
+        priceEl.textContent = `RM ${unitTotal.toFixed(2)}`;
+      }
+
+      updateDisplayedPrice();
+
+      // Sugar Level Selection
+      document.querySelectorAll('.sugar-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sugar-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSugar = btn.dataset.sugar;
+        });
+      });
+
+      // Toppings Multi-Select
+      document.querySelectorAll('.topping-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          item.classList.toggle('selected');
+          const tName = item.dataset.name;
+          const tPrice = parseFloat(item.dataset.price);
+
+          if (item.classList.contains('selected')) {
+            selectedToppings.push({ name: tName, price: tPrice });
+          } else {
+            selectedToppings = selectedToppings.filter((t) => t.name !== tName);
+          }
+          updateDisplayedPrice();
+        });
+      });
+
+      // Quantity Controls
+      document.getElementById('qtyMinus').addEventListener('click', () => {
+        if (quantity > 1) {
+          quantity--;
+          qtyValueEl.textContent = quantity;
+        }
+      });
+
+      document.getElementById('qtyPlus').addEventListener('click', () => {
+        quantity++;
+        qtyValueEl.textContent = quantity;
+      });
+
+      // Helpful Counter Toggle
+      const helpfulBtn = document.getElementById('helpfulBtn');
+      const helpfulCountEl = document.getElementById('helpfulCount');
+      let helpfulVoted = false;
+
+      helpfulBtn.addEventListener('click', () => {
+        helpfulVoted = !helpfulVoted;
+        helpfulBtn.classList.toggle('voted', helpfulVoted);
+        helpfulCountEl.textContent = helpfulVoted ? '19' : '18';
+      });
+
+      // Add to Cart (synced with js/app.js)
+      document.getElementById('addToCartBtn').addEventListener('click', () => {
+        const toppingsExtra = selectedToppings.reduce((sum, t) => sum + t.price, 0);
+        const finalUnitPrice = Number((currentDrink.price + toppingsExtra).toFixed(2));
+        const toppingNames = selectedToppings.map((t) => t.name);
+
+        if (typeof addItemToCart === 'function') {
+          addItemToCart({
+            id: currentDrink.id,
+            menuName: drinkTitle,
+            basePrice: currentDrink.price,
+            unitPrice: finalUnitPrice,
+            sugar: selectedSugar,
+            addons: toppingNames,
+            qty: quantity,
+            image: currentDrink.image,
+            fallbackGradient: currentDrink.fallbackGradient,
+            emoji: currentDrink.emoji
+          });
+          if (typeof showToast === 'function') {
+            showToast(`Added ${drinkTitle} to your cart!`);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

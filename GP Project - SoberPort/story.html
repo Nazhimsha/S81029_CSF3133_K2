@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .story-banner-frame {
+      max-width: 1220px;
+      margin: 1.75rem auto 0;
+      height: 270px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      background: var(--espresso);
+    }
+
+    .story-banner-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sparked at a Coffee Table */
+    .sparked-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .sparked-copy h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 1rem;
+    }
+
+    .sparked-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    .sparked-copy strong {
+      color: var(--espresso);
+    }
+
+    .sparked-photo {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+    }
+
+    .sparked-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section Divider Blocks */
+    .story-section {
+      border-top: 1.5px solid var(--border);
+      padding-top: 2.85rem;
+      margin-bottom: 3rem;
+    }
+
+    .story-section-head {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .story-section-head h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .story-section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* 4-Column Journey & Milestones */
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .milestone-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .milestone-badge {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.85rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.85rem;
+    }
+
+    .milestone-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.45rem;
+    }
+
+    .milestone-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 3-Column The Sober Port Difference */
+    .difference-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .diff-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 1.65rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .diff-icon-box {
+      width: 64px;
+      height: 52px;
+      margin: 0 auto 1rem;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .diff-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.45rem;
+    }
+
+    .diff-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Explore Menu Strip */
+    .story-cta-strip {
+      background: linear-gradient(135deg, var(--espresso) 0%, #362319 100%);
+      color: #FFFDF9;
+      border-radius: 24px;
+      border: 2px solid var(--accent);
+      padding: 2.35rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .story-cta-strip h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 0.4rem;
+    }
+
+    .story-cta-strip p {
+      color: #EADBC5;
+      font-size: 0.96rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 960px) {
+      .sparked-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .milestones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .difference-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .milestones-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Soberport Logo" onerror="handleImgFallback(this, 'SP')" />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a href="story.html" class="active">Our Story</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="signup.html" class="nav-auth-btn register">Register</a>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          🛒
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CENTERED HERO -->
+  <section class="centered-banner">
+    <span class="kicker">Est. by Five Founders</span>
+    <h1>OUR STORY</h1>
+    <p>
+      A refreshing journey born from resilience, creativity and five close friends on a mission to redefine street-side refreshment.
+    </p>
+
+    <div class="story-banner-frame">
+      <img src="assets/Banner.jpeg" alt="Soberport Founders & Pop-up Journey" onerror="handleImgFallback(this, 'OUR SOBERPORT JOURNEY')" />
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- SPARKED AT A COFFEE TABLE -->
+    <section class="sparked-grid">
+      <div class="sparked-copy">
+        <h2>Sparked at a Coffee Table</h2>
+        <p>
+          Sober Port is the brainchild of five close friends — <strong>Farih, Luffi, Haziq, Seh,</strong> and <strong>Syahir</strong>. The idea was born in a Kuala Lumpur café during a regroup session after a business setback. What started as an encouraging conversation over coffee transformed into a bold entrepreneurial vision.
+        </p>
+        <p>
+          The word <strong>"Sober"</strong> represents two ideals: a crisp, refreshing taste sensation, and a clear state of mind where original ideas thrive. Sober Port was created as a creative harbour for craft mocktails that spark joy and connection.
+        </p>
+      </div>
+
+      <div class="sparked-photo">
+        <img src="assets/Our Story.jpeg" alt="Sparked at a Coffee Table" onerror="handleImgFallback(this, 'SPARKED AT A COFFEE TABLE')" />
+      </div>
+    </section>
+
+    <!-- OUR JOURNEY & MILESTONES -->
+    <section class="story-section">
+      <div class="story-section-head">
+        <h2>Our Journey &amp; Milestones</h2>
+        <p>From holding down canopy tents in severe rain to leading regional bazaars.</p>
+      </div>
+
+      <div class="milestones-grid">
+        <article class="milestone-card">
+          <span class="milestone-badge">KL</span>
+          <h3>The Coffee Idea</h3>
+          <p>5 founders turned a business setback into the concept of Sober Port.</p>
+        </article>
+
+        <article class="milestone-card">
+          <span class="milestone-badge">STALL</span>
+          <h3>Braving the Storms</h3>
+          <p>Started with a single pop-up canopy, surviving severe downpours and tough sales days.</p>
+        </article>
+
+        <article class="milestone-card">
+          <span class="milestone-badge">2025</span>
+          <h3>Merdeka Neon Market</h3>
+          <p>Made a splash at Paya Bunga Square, launching our iconic "Drunk word, Sober talk" tee.</p>
+        </article>
+
+        <article class="milestone-card">
+          <span class="milestone-badge">FUTURE</span>
+          <h3>Next-Gen Café</h3>
+          <p>Aiming to scale into a recognized Malaysian beverage powerhouse.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THE SOBER PORT DIFFERENCE -->
+    <section class="story-section">
+      <div class="story-section-head">
+        <h2>The Sober Port Difference</h2>
+        <p>Combining unique flavors with genuine street-side hospitality.</p>
+      </div>
+
+      <div class="difference-grid">
+        <article class="diff-card">
+          <div class="diff-icon-box">✨</div>
+          <h3>Signature "Dirty Sparkling"</h3>
+          <p>Our exclusive twist — pairing fizzy, fruit-infused sparkling mocktails with a rich cream cap.</p>
+        </article>
+
+        <article class="diff-card">
+          <div class="diff-icon-box">🌴</div>
+          <h3>Good Vibes &amp; Memories</h3>
+          <p>We don't just sell drinks; we share smiles, conversations, and positive energy with every cup.</p>
+        </article>
+
+        <article class="diff-card">
+          <div class="diff-icon-box">🔥</div>
+          <h3>Relentless Grit</h3>
+          <p>Built on resilience, learning from every challenge to bring high-quality alcohol-free options to all.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA STRIP -->
+    <section class="story-cta-strip">
+      <h2>The Sober Port Difference</h2>
+      <p>Experience our signature Dirty Sparkling series and refresh your day.</p>
+      <a href="menu.html" class="btn btn-accent">EXPLORE OUR MENU</a>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/soberport_official" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+        <a href="contact.html">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

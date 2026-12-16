@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | SOBERPORT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.75rem;
+      align-items: center;
+      margin-bottom: 3.25rem;
+    }
+
+    .cafe-photo-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+    }
+
+    .cafe-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .get-in-touch h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1.5px solid #E89D31;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #E89D31;
+      color: var(--espresso);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Find Us Here Map Section */
+    .map-section h2 {
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 1.35rem;
+    }
+
+    .map-frame-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .map-frame-box iframe {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      display: block;
+    }
+
+    .map-pin-bar {
+      background: var(--espresso);
+      color: #FFFDF9;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .map-pin-bar a {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 880px) {
+      .contact-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Soberport Logo" onerror="handleImgFallback(this, 'SP')" />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html" class="active">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="nav-auth-btn">Login</a>
+        <a href="signup.html" class="nav-auth-btn register">Register</a>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          🛒
+          <span class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CENTERED HEADER -->
+  <section class="centered-banner">
+    <span class="kicker">Pantai Batu Burok • Kuala Terengganu</span>
+    <h1>CONTACT US</h1>
+    <p>We would love to hear from you!</p>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- 2-COLUMN CAFE PHOTO + GET IN TOUCH -->
+    <section class="contact-top-grid">
+      <div class="cafe-photo-card">
+        <img src="assets/Banner Get Contact.jpeg" alt="Soberport Café Booth" onerror="handleImgFallback(this, 'SOBERPORT CAFÉ')" />
+      </div>
+
+      <div class="get-in-touch">
+        <h2>GET IN TOUCH</h2>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Phone Number</strong>
+              <span>+60 11-2845 9012 (WhatsApp &amp; Call)</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <strong>Email Address</strong>
+              <span>hello@soberport.my</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Our Location</strong>
+              <span>Persiaran Pantai Batu Burok, 20400 Kuala Terengganu, Terengganu</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div>
+              <strong>Opening Hours</strong>
+              <span>Daily: 3:00 PM – 12:00 AM (Weekend Pop-Up till 1:00 AM)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIND US HERE MAP -->
+    <section class="map-section">
+      <h2>FIND US HERE</h2>
+      <div class="map-frame-box">
+        <iframe
+          title="Soberport Location Map - Pantai Batu Burok, Kuala Terengganu"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=103.1360%2C5.3080%2C103.1620%2C5.3260&amp;layer=mapnik&amp;marker=5.3175%2C103.1495"
+          loading="lazy"
+        ></iframe>
+        <div class="map-pin-bar">
+          <span>📍 SOBERPORT Pop-Up Harbour — Pantai Batu Burok, Kuala Terengganu</span>
+          <a href="https://maps.google.com/?q=Pantai+Batu+Burok+Kuala+Terengganu" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/soberport_official" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+        <a href="contact.html">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
