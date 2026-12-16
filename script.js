@@ -204,7 +204,7 @@ function renderArchive() {
   const gpLogoHtml = `
     <div class="gp-logo-slot">
       <a class="gp-logo-link" href="${GP_PROJECT.path}" data-path="${GP_PROJECT.path}" target="_blank" rel="noopener" aria-label="View ${GP_PROJECT.title} Group Project">
-        <span class="gp-top-label">Group Project</span>
+        <span class="gp-top-label">GROUP PROJECT</span>
         <img
           class="gp-logo-img"
           src="${GP_PROJECT.logo}"
