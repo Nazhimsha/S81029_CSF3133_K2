@@ -203,7 +203,8 @@ function renderArchive() {
 
   const gpLogoHtml = `
     <div class="gp-logo-slot">
-      <a class="gp-logo-link exercise-link" href="${GP_PROJECT.path}" data-path="${GP_PROJECT.path}" target="_blank" rel="noopener" aria-label="View ${GP_PROJECT.title} Project">
+      <a class="gp-logo-link" href="${GP_PROJECT.path}" data-path="${GP_PROJECT.path}" target="_blank" rel="noopener" aria-label="View ${GP_PROJECT.title} Group Project">
+        <span class="gp-top-label">Group Project</span>
         <img
           class="gp-logo-img"
           src="${GP_PROJECT.logo}"
@@ -241,7 +242,7 @@ function attachInteractions() {
   });
 
   // Mark clicked files as reviewed
-  document.querySelectorAll(".exercise-link").forEach((link) => {
+  document.querySelectorAll(".exercise-link, .gp-logo-link").forEach((link) => {
     link.addEventListener("click", () => {
       const reviewed = getReviewedSet();
       reviewed.add(link.dataset.path);
