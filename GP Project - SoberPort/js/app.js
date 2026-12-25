@@ -91,6 +91,42 @@ function handleImgFallback(imgEl, labelText = 'SOBERPORT') {
   imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
+function enforceRoleAccess() {
+  try {
+    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const user = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+    const role = user && user.role ? user.role : 'customer';
+
+    if (page === 'admin.html') {
+      if (!user || role !== 'admin') {
+        window.location.replace(user && role === 'rider' ? 'rider.html' : 'login.html');
+      }
+      return;
+    }
+
+    if (page === 'rider.html') {
+      if (!user || role !== 'rider') {
+        window.location.replace(user && role === 'admin' ? 'admin.html' : 'login.html');
+      }
+      return;
+    }
+
+    // Admin and Rider sessions may only access their own portal (never storefront or each other's portal)
+    if (page !== 'login.html') {
+      if (user && role === 'admin') {
+        window.location.replace('admin.html');
+        return;
+      }
+      if (user && role === 'rider') {
+        window.location.replace('rider.html');
+        return;
+      }
+    }
+  } catch (e) {}
+}
+
+enforceRoleAccess();
+
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadges();
 });
