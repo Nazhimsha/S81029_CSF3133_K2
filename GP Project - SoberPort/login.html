@@ -259,15 +259,84 @@
         return;
       }
 
+      const emailLower = email.toLowerCase();
+
+      // Cafe Administrator Login
+      if (emailLower === 'farih@soberport.my') {
+        if (password !== 'farih') {
+          showToast('Invalid password for Admin account.');
+          return;
+        }
+        localStorage.setItem(
+          CURRENT_USER_KEY,
+          JSON.stringify({
+            username: 'Farih Irfan',
+            email: 'farih@soberport.my',
+            role: 'admin',
+            adminID: 'ADM-01'
+          })
+        );
+        localStorage.setItem('soberport_active_admin_v1', 'ADM-01');
+        showToast('Welcome back, Admin Farih!');
+        setTimeout(() => {
+          window.location.href = 'admin.html';
+        }, 800);
+        return;
+      }
+
+      // Delivery Rider Login
+      if (emailLower === 'nazhim@soberport.my') {
+        if (password !== 'nazhim') {
+          showToast('Invalid password for Rider account.');
+          return;
+        }
+        localStorage.setItem(
+          CURRENT_USER_KEY,
+          JSON.stringify({
+            username: 'Nazhim',
+            email: 'nazhim@soberport.my',
+            role: 'rider',
+            riderID: 'RD-01'
+          })
+        );
+        localStorage.setItem('soberport_active_rider_v1', 'RD-01');
+        showToast('Welcome back, Rider Nazhim!');
+        setTimeout(() => {
+          window.location.href = 'rider.html';
+        }, 800);
+        return;
+      }
+
+      // Customer / User Login
+      if (emailLower === 'user@ggmail.com') {
+        if (password !== 'user') {
+          showToast('Invalid password for User account.');
+          return;
+        }
+        localStorage.setItem(
+          CURRENT_USER_KEY,
+          JSON.stringify({
+            username: 'User',
+            email: 'user@ggmail.com',
+            role: 'customer'
+          })
+        );
+        showToast('Welcome back, User!');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 800);
+        return;
+      }
+
       let users = [];
       try {
         users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
       } catch (err) {}
 
-      const matched = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+      const matched = users.find((u) => u.email.toLowerCase() === emailLower);
       const username = matched ? matched.username : email.split('@')[0];
 
-      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ username, email }));
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ username, email, role: 'customer' }));
       showToast(`Welcome back, ${username}!`);
       setTimeout(() => {
         window.location.href = 'index.html';
