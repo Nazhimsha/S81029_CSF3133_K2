@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Portal | SOBERPORT</title>
+  <script>
+    (function () {
+      try {
+        const u = JSON.parse(localStorage.getItem('soberport_current_user_v2') || 'null');
+        if (!u || u.role !== 'rider') {
+          window.location.replace(u && u.role === 'admin' ? 'admin.html' : 'login.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ==================== NAVBAR CONTROLS ==================== */
+    .rider-select-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.44rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--espresso);
+      outline: none;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .rider-select-pill:focus,
+    .rider-select-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .duty-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .duty-toggle-btn.on-duty {
+      background: rgba(31, 122, 110, 0.14);
+      border-color: rgba(31, 122, 110, 0.4);
+      color: var(--teal);
+    }
+
+    .duty-toggle-btn.off-duty {
+      background: rgba(169, 53, 21, 0.12);
+      border-color: rgba(169, 53, 21, 0.4);
+      color: var(--primary-dark);
+    }
+
+    .duty-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ==================== RIDER KPI STRIP ==================== */
+    .rider-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .rider-kpi-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .rider-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .rider-kpi-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .rider-kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .rider-kpi-val {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .rider-kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rider-kpi-sub strong {
+      color: var(--primary);
+    }
+
+    /* ==================== MAIN MASTER-DETAIL WORKSPACE ==================== */
+    .rider-workspace {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Left Column: Assigned Orders Queue */
+    .queue-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .queue-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+
+    .queue-panel-head h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .scope-toggle-wrap {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.2rem;
+      margin-bottom: 0.85rem;
+      width: 100%;
+    }
+
+    .scope-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      padding: 0.42rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .scope-btn.active {
+      background: var(--espresso);
+      color: #FFFDF9;
+    }
+
+    .queue-filters {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .q-filter-btn {
+      padding: 0.36rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .q-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 760px;
+      overflow-y: auto;
+      padding-right: 0.15rem;
+    }
+
+    .task-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .task-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .task-card.selected {
+      background: var(--surface);
+      border-color: var(--espresso);
+      box-shadow: 0 0 0 2px var(--espresso), var(--shadow);
+    }
+
+    .task-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .task-order-id {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .task-customer {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .task-address {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.55rem;
+    }
+
+    .task-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Status Badges */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.68rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-ready {
+      background: var(--accent-soft);
+      color: #8C4A0B;
+      border-color: var(--accent);
+    }
+
+    .status-enroute {
+      background: rgba(209, 73, 36, 0.14);
+      color: var(--primary-dark);
+      border-color: rgba(209, 73, 36, 0.4);
+    }
+
+    .status-delivered {
+      background: rgba(31, 122, 110, 0.14);
+      color: var(--teal);
+      border-color: rgba(31, 122, 110, 0.35);
+    }
+
+    .status-cod {
+      background: var(--espresso);
+      color: var(--accent);
+      border-color: var(--espresso);
+    }
+
+    .status-paid {
+      background: rgba(31, 122, 110, 0.12);
+      color: var(--teal);
+      border-color: rgba(31, 122, 110, 0.32);
+    }
+
+    .speed-tag {
+      background: var(--surface-alt);
+      color: var(--espresso);
+      border: 1px solid var(--border);
+      padding: 0.14rem 0.52rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    /* ==================== RIGHT COLUMN: DELIVERY DETAILS & STATUS UPDATE ==================== */
+    .detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.45rem 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.2rem;
+    }
+
+    .detail-top-bar h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+
+    .detail-sub-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* 4-Stage Visual Progress Tracker (matches confirmation.html) */
+    .rider-progress-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      text-align: center;
+      margin: 0.5rem 0 1.4rem;
+    }
+
+    .rider-progress-track::before {
+      content: '';
+      position: absolute;
+      top: 21px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 3px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .rp-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0 0.35rem;
+    }
+
+    .rp-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 2.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+
+    .rp-step.done .rp-dot {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+    }
+
+    .rp-step.current .rp-dot {
+      background: var(--primary);
+      border-color: var(--accent);
+      color: #FFFDF9;
+      box-shadow: 0 0 0 5px rgba(209, 73, 36, 0.16);
+    }
+
+    .rp-step.complete-done .rp-dot {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFDF9;
+    }
+
+    .rp-step label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .rp-step.done label,
+    .rp-step.current label,
+    .rp-step.complete-done label {
+      color: var(--espresso);
+    }
+
+    .rp-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 1em;
+    }
+
+    /* Status Action Box */
+    .status-action-panel {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface-alt) 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .status-action-panel h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .status-action-panel p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.95rem;
+    }
+
+    .cod-alert-box {
+      background: var(--espresso);
+      color: #FFFDF9;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cod-alert-box strong {
+      color: var(--accent);
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+    }
+
+    .cod-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cod-check-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+
+    .handover-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .handover-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .handover-input:focus {
+      border-color: var(--primary);
+    }
+
+    .preset-chips {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.28rem 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .action-buttons-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFDF9;
+      border-color: var(--teal);
+      box-shadow: 0 6px 18px rgba(31, 122, 110, 0.25);
+    }
+
+    .btn-teal:hover {
+      background: #176056;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    .delivered-banner {
+      background: rgba(31, 122, 110, 0.12);
+      border: 1.5px solid rgba(31, 122, 110, 0.4);
+      border-radius: 16px;
+      padding: 1.05rem 1.2rem;
+      color: var(--teal);
+    }
+
+    .delivered-banner strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Customer & Address Info Grid */
+    .info-two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.25rem;
+    }
+
+    .section-subtitle {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--espresso);
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .customer-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cd-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.78rem 0.95rem;
+    }
+
+    .cd-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--espresso);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cd-item small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .cd-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--espresso);
+      line-height: 1.4;
+    }
+
+    .remark-callout {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .remark-callout small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .remark-callout p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .contact-quick-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.9rem;
+    }
+
+    /* Packaging Checklist */
+    .checklist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .check-drink-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .check-drink-row.checked {
+      background: rgba(31, 122, 110, 0.08);
+      border-color: rgba(31, 122, 110, 0.4);
+    }
+
+    .check-drink-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .check-drink-left input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .check-drink-left img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .check-drink-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--espresso);
+    }
+
+    .check-drink-mods {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .payment-summary-strip {
+      margin-top: 0.95rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .payment-summary-strip strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    /* Route Map Preview */
+    .route-map-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .route-map-frame iframe {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      display: block;
+    }
+
+    .route-strip {
+      background: var(--espresso);
+      color: #FFFDF9;
+      padding: 0.75rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .route-strip a {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* ==================== DELIVERY HISTORY TABLE ==================== */
+    .history-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.45rem 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .sober-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .sober-table th {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 0.72rem 0.75rem;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+
+    .sober-table td {
+      padding: 0.82rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .sober-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      background: var(--bg);
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1080px) {
+      .rider-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .rider-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .task-list {
+        max-height: 360px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .info-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .rider-progress-track {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .rider-progress-track::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .rider-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="rider.html" class="brand">
+        <img src="assets/logo.png" alt="Soberport Logo" onerror="handleImgFallback(this, 'SP')" />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links" id="riderTopNav">
+        <li><a href="#assignedOrdersSection" class="active">Assigned Orders</a></li>
+        <li><a href="#deliveryDetailPanel">Delivery Details</a></li>
+        <li><a href="#shiftLogSection">Shift Log</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="rider-select-pill" id="activeRiderPill" style="cursor:default;">🛵 Nazhim (RD-01)</div>
+        <button type="button" id="dutyToggleBtn" class="duty-toggle-btn on-duty">
+          <span class="duty-dot"></span>
+          <span id="dutyToggleText">On Duty</span>
+        </button>
+        <button type="button" class="nav-auth-btn" id="riderLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPLIT PAGE BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1>Delivery Rider Portal</h1>
+        <p>View assigned deliveries, inspect customer addresses &amp; remarks, and update live delivery statuses.</p>
+      </div>
+
+      <div class="banner-showcase">
+        <div
+          style="width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,var(--espresso),var(--primary));border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;"
+        >
+          🛵
+        </div>
+        <div>
+          <span class="banner-showcase-tag" id="bannerRiderTag">RD-01 • ON DUTY</span>
+          <strong id="bannerRiderName">Nazhim</strong>
+          <span id="bannerRiderVehicle">TAF 4821 • Yamaha Y15ZR • +60 11-2345 6789</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- KPI METRIC STRIP -->
+    <section class="rider-kpi-grid" id="riderKpis"></section>
+
+    <!-- MASTER-DETAIL DELIVERY WORKSPACE -->
+    <section class="rider-workspace" id="assignedOrdersSection">
+      <!-- LEFT: VIEW ASSIGNED ORDERS -->
+      <aside class="queue-panel" aria-label="Assigned Delivery Orders">
+        <div class="queue-panel-head">
+          <h2>Assigned Orders</h2>
+          <span class="speed-tag" id="queueCountTag">0 tasks</span>
+        </div>
+
+        <div class="scope-toggle-wrap">
+          <button type="button" class="scope-btn active" data-scope="mine">My Assigned</button>
+          <button type="button" class="scope-btn" data-scope="all">All Dispatches</button>
+        </div>
+
+        <div class="queue-filters" id="queueStatusFilters">
+          <button type="button" class="q-filter-btn active" data-qstatus="Active">Active</button>
+          <button type="button" class="q-filter-btn" data-qstatus="Ready">Ready for Pickup</button>
+          <button type="button" class="q-filter-btn" data-qstatus="Out for Delivery">Out for Delivery</button>
+          <button type="button" class="q-filter-btn" data-qstatus="Delivered">Delivered</button>
+        </div>
+
+        <div class="task-list" id="taskListContainer"></div>
+      </aside>
+
+      <!-- RIGHT: VIEW DELIVERY DETAILS & UPDATE STATUS -->
+      <div class="detail-stack" id="deliveryDetailPanel"></div>
+    </section>
+
+    <!-- BOTTOM: COMPLETED DELIVERIES & SHIFT LOG -->
+    <section class="history-card" id="shiftLogSection">
+      <div class="section-subtitle">
+        <span>Completed Deliveries &amp; Shift Log</span>
+        <span class="speed-tag" id="shiftCompletedBadge">Rider Log</span>
+      </div>
+      <div class="table-wrap">
+        <table class="sober-table">
+          <thead>
+            <tr>
+              <th>Delivery ID</th>
+              <th>Order &amp; Customer</th>
+              <th>Drop-off Area</th>
+              <th>Payment</th>
+              <th>Delivery Fee</th>
+              <th>Completed &amp; Handover Note</th>
+            </tr>
+          </thead>
+          <tbody id="deliveryHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <span style="font-size:0.86rem;font-weight:700;color:#D7C6B0;">Delivery Rider Portal • Restricted Access</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/portal-store.js"></script>
+  <script>
+    let queueScope = 'mine';
+    let queueFilter = 'Active';
+    let selectedOrderNumber = '';
+    const packedChecks = {};
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function deliveryBadgeClass(orderStatus) {
+      if (orderStatus === 'Delivered') return 'status-delivered';
+      if (orderStatus === 'Out for Delivery') return 'status-enroute';
+      return 'status-ready';
+    }
+
+    function deliveryBadgeLabel(order) {
+      if (order.orderStatus === 'Delivered') return 'Delivered';
+      if (order.orderStatus === 'Out for Delivery') return 'Out for Delivery';
+      if (order.delivery.assignedRiderID) return 'Ready for Pickup';
+      return 'Awaiting Pickup';
+    }
+
+    /* ==================== RIDER PROFILE & BANNER ==================== */
+    function renderRiderProfileHeader() {
+      const active = PortalStore.getActiveRider();
+
+      document.getElementById('activeRiderPill').textContent = `🛵 ${active.riderName} (${active.riderID})`;
+
+      const dutyBtn = document.getElementById('dutyToggleBtn');
+      dutyBtn.classList.toggle('on-duty', active.onDuty);
+      dutyBtn.classList.toggle('off-duty', !active.onDuty);
+      document.getElementById('dutyToggleText').textContent = active.onDuty ? `On Duty (${active.status})` : 'Off Duty';
+
+      document.getElementById('bannerRiderTag').textContent = `${active.riderID} • ${active.onDuty ? active.status.toUpperCase() : 'OFF DUTY'}`;
+      document.getElementById('bannerRiderName').textContent = active.riderName;
+      document.getElementById('bannerRiderVehicle').textContent = `${active.vehicleNumber} • ${active.vehicleModel} • ${active.phoneNumber}`;
+    }
+
+    /* ==================== KPI METRICS ==================== */
+    function renderRiderKpis() {
+      const rider = PortalStore.getActiveRider();
+      const orders = PortalStore.getOrders();
+      const myOrders = orders.filter((o) => o.delivery.assignedRiderID === rider.riderID);
+
+      const readyCount = myOrders.filter(
+        (o) => o.orderStatus === 'Order Confirmed' || o.orderStatus === 'Preparing Your Order'
+      ).length;
+      const enrouteCount = myOrders.filter((o) => o.orderStatus === 'Out for Delivery').length;
+      const deliveredOrders = myOrders.filter((o) => o.orderStatus === 'Delivered');
+
+      const codPendingTotal = myOrders
+        .filter((o) => o.payment.paymentStatus === 'COD Pending' && o.orderStatus !== 'Delivered')
+        .reduce((sum, o) => sum + Number(o.payment.amount || 0), 0);
+
+      const feesEarned = deliveredOrders.reduce((sum, o) => sum + Number(o.delivery.deliveryFee || 0), 0);
+
+      document.getElementById('riderKpis').innerHTML = `
+        <article class="rider-kpi-card">
+          <div class="rider-kpi-top">
+            <span class="rider-kpi-label">Ready for Pickup</span>
+            <span class="rider-kpi-icon">🥤</span>
+          </div>
+          <div class="rider-kpi-val">${readyCount}</div>
+          <div class="rider-kpi-sub">Waiting at Pantai Batu Burok booth</div>
+        </article>
+
+        <article class="rider-kpi-card">
+          <div class="rider-kpi-top">
+            <span class="rider-kpi-label">Out for Delivery</span>
+            <span class="rider-kpi-icon">🛵</span>
+          </div>
+          <div class="rider-kpi-val">${enrouteCount}</div>
+          <div class="rider-kpi-sub">Active drop-off(s) on the road</div>
+        </article>
+
+        <article class="rider-kpi-card">
+          <div class="rider-kpi-top">
+            <span class="rider-kpi-label">Delivered Today</span>
+            <span class="rider-kpi-icon">✅</span>
+          </div>
+          <div class="rider-kpi-val">${deliveredOrders.length}</div>
+          <div class="rider-kpi-sub">Delivery fees earned: <strong>${formatRM(feesEarned)}</strong></div>
+        </article>
+
+        <article class="rider-kpi-card">
+          <div class="rider-kpi-top">
+            <span class="rider-kpi-label">COD to Collect</span>
+            <span class="rider-kpi-icon">💵</span>
+          </div>
+          <div class="rider-kpi-val">${formatRM(codPendingTotal)}</div>
+          <div class="rider-kpi-sub">${codPendingTotal > 0 ? '<strong>Collect exact cash at doorstep</strong>' : 'No pending COD collection'}</div>
+        </article>
+      `;
+    }
+
+    /* ==================== LEFT QUEUE: VIEW ASSIGNED ORDERS ==================== */
+    function getFilteredQueue() {
+      const rider = PortalStore.getActiveRider();
+      const orders = PortalStore.getOrders();
+
+      return orders.filter((o) => {
+        const matchScope =
+          queueScope === 'all' || o.delivery.assignedRiderID === rider.riderID;
+
+        if (!matchScope) return false;
+
+        if (queueFilter === 'Active') return o.orderStatus !== 'Delivered';
+        if (queueFilter === 'Ready') {
+          return o.orderStatus === 'Order Confirmed' || o.orderStatus === 'Preparing Your Order';
+        }
+        if (queueFilter === 'Out for Delivery') return o.orderStatus === 'Out for Delivery';
+        if (queueFilter === 'Delivered') return o.orderStatus === 'Delivered';
+        return true;
+      });
+    }
+
+    function renderAssignedQueue() {
+      const list = getFilteredQueue();
+      const riders = PortalStore.getRiders();
+      document.getElementById('queueCountTag').textContent = `${list.length} task${list.length === 1 ? '' : 's'}`;
+
+      if (list.length > 0 && !list.some((o) => o.orderNumber === selectedOrderNumber)) {
+        selectedOrderNumber = list[0].orderNumber;
+      }
+
+      const container = document.getElementById('taskListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            No deliveries in this queue right now.<br/>
+            <span style="font-size:0.8rem;">Switch to <strong>All Dispatches</strong> or dispatch a new order from the Admin Portal.</span>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((o) => {
+          const isSelected = o.orderNumber === selectedOrderNumber;
+          const isCOD = o.payment.paymentMethod.toLowerCase().includes('cash');
+          const cupCount = (o.items || []).reduce((s, it) => s + (it.qty || 1), 0);
+          const assigned = riders.find((r) => r.riderID === o.delivery.assignedRiderID);
+
+          return `
+            <button type="button" class="task-card ${isSelected ? 'selected' : ''}" onclick="selectDeliveryOrder('${escapeHtml(o.orderNumber)}')">
+              <div class="task-card-top">
+                <span class="task-order-id">${escapeHtml(o.orderNumber)} <small style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.74rem;color:var(--muted);font-weight:700;">(${escapeHtml(o.delivery.deliveryID)})</small></span>
+                <span class="status-pill ${deliveryBadgeClass(o.orderStatus)}">${escapeHtml(deliveryBadgeLabel(o))}</span>
+              </div>
+
+              <div class="task-customer">${escapeHtml(o.customer.name)}</div>
+              <div class="task-address">📍 ${escapeHtml(o.customer.address)}</div>
+
+              <div class="task-card-foot">
+                <span>🥤 ${cupCount} cup${cupCount === 1 ? '' : 's'} • <span class="speed-tag">${escapeHtml(o.delivery.deliveryOption)}</span></span>
+                ${
+                  isCOD
+                    ? `<span class="status-pill status-cod">COD ${formatRM(o.payment.amount)}</span>`
+                    : `<span style="color:var(--teal);">${assigned ? escapeHtml(assigned.riderID) : 'Unassigned'} • Paid</span>`
+                }
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectDeliveryOrder(orderNumber) {
+      selectedOrderNumber = orderNumber;
+      renderAssignedQueue();
+      renderDeliveryDetail();
+    }
+
+    /* ==================== RIGHT DETAIL PANEL: DELIVERY DETAILS & STATUS UPDATE ==================== */
+    function renderDeliveryDetail() {
+      const container = document.getElementById('deliveryDetailPanel');
+      const orders = PortalStore.getOrders();
+      const riders = PortalStore.getRiders();
+      const activeRider = PortalStore.getActiveRider();
+      const order = orders.find((o) => o.orderNumber === selectedOrderNumber);
+
+      if (!order) {
+        container.innerHTML = `
+          <div class="detail-card">
+            <div class="empty-state">
+              Select an assigned order from the left panel to view customer delivery details, remarks, and update delivery status.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const stageIdx = ORDER_STATUS_STAGES.indexOf(order.orderStatus);
+      const isCOD = order.payment.paymentMethod.toLowerCase().includes('cash');
+      const isCODPending = order.payment.paymentStatus === 'COD Pending';
+      const assignedRider = riders.find((r) => r.riderID === order.delivery.assignedRiderID);
+      const isAssignedToMe = order.delivery.assignedRiderID === activeRider.riderID;
+
+      const stageTime = (stageName) => {
+        const hit = (order.timeline || []).slice().reverse().find((t) => t.stage === stageName);
+        return hit ? hit.time : '';
+      };
+
+      const trackerHtml = ORDER_STATUS_STAGES.map((stage, idx) => {
+        let cls = '';
+        let dot = idx + 1;
+        if (order.orderStatus === 'Delivered') {
+          cls = idx === 3 ? 'complete-done' : 'done';
+          dot = '✓';
+        } else if (idx < stageIdx) {
+          cls = 'done';
+          dot = '✓';
+        } else if (idx === stageIdx) {
+          cls = 'current';
+          dot = idx === 2 ? '🛵' : '●';
+        }
+        return `
+          <div class="rp-step ${cls}">
+            <div class="rp-dot">${dot}</div>
+            <label>${stage}</label>
+            <div class="rp-time">${escapeHtml(stageTime(stage))}</div>
+          </div>
+        `;
+      }).join('');
+
+      const cleanPhone = (order.customer.phone || '').replace(/[^0-9+]/g, '');
+      const waPhone = cleanPhone.replace(/^\+/, '');
+      const mapQuery = encodeURIComponent(order.customer.address || 'Kuala Terengganu');
+
+      const itemsChecklistHtml = (order.items || [])
+        .map((item, idx) => {
+          const checkKey = `${order.orderNumber}-${idx}`;
+          const isChecked = order.orderStatus === 'Out for Delivery' || order.orderStatus === 'Delivered' || Boolean(packedChecks[checkKey]);
+          return `
+            <label class="check-drink-row ${isChecked ? 'checked' : ''}">
+              <div class="check-drink-left">
+                <input
+                  type="checkbox"
+                  ${isChecked ? 'checked' : ''}
+                  onchange="togglePackCheck('${escapeHtml(checkKey)}', this.checked)"
+                />
+                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.menuName)}" onerror="handleImgFallback(this, 'CUP')" />
+                <div>
+                  <div class="check-drink-title">${item.qty}× ${escapeHtml(item.menuName)}</div>
+                  <div class="check-drink-mods">
+                    Sugar: ${escapeHtml(item.sugar || 'Medium')} • ${escapeHtml(item.ice || 'Normal Ice')}${item.addons && item.addons.length ? ' • +' + escapeHtml(item.addons.join(', ')) : ''}
+                  </div>
+                </div>
+              </div>
+              <span style="font-family:'Fraunces',serif;font-weight:900;color:var(--espresso);font-size:0.9rem;">${formatRM((item.unitPrice || 0) * (item.qty || 1))}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      let statusControlHtml = '';
+      if (order.orderStatus === 'Delivered') {
+        statusControlHtml = `
+          <div class="delivered-banner">
+            <strong>✓ Delivery Completed — ${escapeHtml(order.delivery.updatedAt)}</strong>
+            <div>Handover note: ${escapeHtml(order.delivery.handoverNote || 'Delivered cleanly to customer.')}</div>
+            ${isCOD ? `<div style="margin-top:0.25rem;font-weight:700;">💵 COD Payment Collected: ${formatRM(order.payment.amount)}</div>` : ''}
+          </div>
+        `;
+      } else if (order.orderStatus === 'Out for Delivery') {
+        statusControlHtml = `
+          <div class="status-action-panel">
+            <h3>Update Delivery Status — Complete Drop-off</h3>
+            <p>You are currently <strong>Out for Delivery</strong> to ${escapeHtml(order.customer.name)}. Confirm doorstep handover below to update the customer's live tracking screen.</p>
+
+            ${
+              isCODPending
+                ? `
+                  <div class="cod-alert-box">
+                    <div>
+                      <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;">Cash on Delivery Required</div>
+                      <strong>Collect ${formatRM(order.payment.amount)} Cash</strong>
+                    </div>
+                    <label class="cod-check-label">
+                      <input type="checkbox" id="codCollectedCheckbox" />
+                      <span>I have collected exact cash</span>
+                    </label>
+                  </div>
+                `
+                : ''
+            }
+
+            <div class="handover-input-row">
+              <input
+                type="text"
+                id="handoverNoteInput"
+                class="handover-input"
+                placeholder="Optional handover note (e.g. Handed directly to customer at guardhouse)..."
+              />
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" onclick="fillHandoverNote('Handed directly to customer, sealed & cold.')">Handed to customer</button>
+                <button type="button" class="preset-chip" onclick="fillHandoverNote('Left at UMT guardhouse as requested.')">Left at guardhouse</button>
+                <button type="button" class="preset-chip" onclick="fillHandoverNote('Passed to front desk receptionist.')">Left at reception</button>
+              </div>
+            </div>
+
+            <div class="action-buttons-row">
+              <button type="button" class="btn btn-teal" onclick="handleMarkDelivered('${escapeHtml(order.orderNumber)}', ${isCODPending})">
+                ✓ Mark as Delivered
+              </button>
+              <a href="tel:${escapeHtml(cleanPhone)}" class="btn btn-outline btn-sm">📞 Call Customer</a>
+            </div>
+          </div>
+        `;
+      } else {
+        statusControlHtml = `
+          <div class="status-action-panel">
+            <h3>Update Delivery Status — Pickup &amp; Dispatch</h3>
+            <p>
+              Verify all drinks are sealed and cup count matches the checklist below before marking this order
+              <strong>Out for Delivery</strong>.
+            </p>
+            ${
+              !isAssignedToMe
+                ? `<p style="color:var(--primary-dark);font-weight:700;">Note: Currently ${assignedRider ? `assigned to ${escapeHtml(assignedRider.riderName)} (${assignedRider.riderID})` : 'unassigned'}. Starting delivery will assign it to <strong>${escapeHtml(activeRider.riderName)} (${activeRider.riderID})</strong>.</p>`
+                : ''
+            }
+            <div class="action-buttons-row">
+              <button type="button" class="btn btn-primary" onclick="handleMarkOutForDelivery('${escapeHtml(order.orderNumber)}')">
+                🛵 Confirm Pickup &amp; Mark Out for Delivery
+              </button>
+              ${
+                !order.delivery.assignedRiderID
+                  ? `<button type="button" class="btn btn-dark btn-sm" onclick="handleClaimOrder('${escapeHtml(order.orderNumber)}')">Claim Assignment</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <!-- CARD 1: HEADER, 4-STAGE PROGRESS & STATUS UPDATE CONTROLS -->
+        <article class="detail-card">
+          <div class="detail-top-bar">
+            <div>
+              <h2>Order ${escapeHtml(order.orderNumber)}</h2>
+              <div class="detail-sub-meta">
+                ${escapeHtml(order.delivery.deliveryID)} • ${escapeHtml(order.delivery.deliveryOption)} (${escapeHtml(order.delivery.scheduleTime)}) • Est. ${escapeHtml(order.estimatedDelivery)}
+              </div>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <span class="status-pill ${deliveryBadgeClass(order.orderStatus)}">${escapeHtml(order.orderStatus)}</span>
+              <span class="status-pill ${isCOD ? 'status-cod' : 'status-paid'}">${escapeHtml(order.payment.paymentMethod)} • ${escapeHtml(order.payment.paymentStatus)}</span>
+            </div>
+          </div>
+
+          <div class="rider-progress-track">${trackerHtml}</div>
+
+          ${statusControlHtml}
+        </article>
+
+        <!-- CARD 2: DELIVERY DETAILS & DRINK PACKAGING CHECKLIST -->
+        <article class="detail-card">
+          <div class="info-two-col">
+            <div>
+              <h3 class="section-subtitle">
+                <span>Customer &amp; Drop-off Details</span>
+                <span class="speed-tag">${escapeHtml(order.delivery.distanceKm || '5.2 km')}</span>
+              </h3>
+
+              <div class="customer-detail-list">
+                <div class="cd-item">
+                  <div class="cd-icon">👤</div>
+                  <div>
+                    <small>Recipient Name</small>
+                    <strong>${escapeHtml(order.customer.name)}</strong>
+                  </div>
+                </div>
+
+                <div class="cd-item">
+                  <div class="cd-icon">📞</div>
+                  <div>
+                    <small>Phone Number</small>
+                    <strong>${escapeHtml(order.customer.phone)}</strong>
+                  </div>
+                </div>
+
+                <div class="cd-item">
+                  <div class="cd-icon">📍</div>
+                  <div>
+                    <small>Delivery Address</small>
+                    <strong>${escapeHtml(order.customer.address)}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="remark-callout">
+                <small>📝 Customer Remarks</small>
+                <p>${escapeHtml(order.customer.remark || 'No special delivery instructions provided.')}</p>
+              </div>
+
+              <div class="contact-quick-row">
+                <a href="tel:${escapeHtml(cleanPhone)}" class="btn btn-dark btn-sm">📞 Call</a>
+                <a href="https://wa.me/${escapeHtml(waPhone)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp</a>
+                <a href="https://maps.google.com/?q=${mapQuery}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">🗺️ Navigate Maps</a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="section-subtitle">
+                <span>Drink Packaging Checklist</span>
+                <span class="speed-tag">${(order.items || []).reduce((s, i) => s + (i.qty || 1), 0)} cups</span>
+              </h3>
+
+              <div class="checklist-stack">${itemsChecklistHtml}</div>
+
+              <div class="payment-summary-strip">
+                <div>
+                  <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--muted);">Order Total (${escapeHtml(order.payment.paymentMethod)})</div>
+                  <div style="font-size:0.8rem;color:var(--muted);">Delivery Fee: ${formatRM(order.delivery.deliveryFee)}</div>
+                </div>
+                <strong>${formatRM(order.totals.grandTotal)}</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: ROUTE MAP PREVIEW -->
+        <article class="detail-card">
+          <h3 class="section-subtitle">
+            <span>Pickup &amp; Delivery Route Overview</span>
+            <span style="font-size:0.78rem;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;">Pantai Batu Burok → Kuala Terengganu / Kuala Nerus</span>
+          </h3>
+          <div class="route-map-frame">
+            <iframe
+              title="Soberport Delivery Route Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=103.0800%2C5.3000%2C103.1700%2C5.4200&amp;layer=mapnik&amp;marker=5.3175%2C103.1495"
+              loading="lazy"
+            ></iframe>
+            <div class="route-strip">
+              <span>📍 Pickup: SOBERPORT Booth, Pantai Batu Burok → Drop-off: ${escapeHtml(order.customer.address)}</span>
+              <a href="https://www.google.com/maps/dir/Pantai+Batu+Burok+Kuala+Terengganu/${mapQuery}" target="_blank" rel="noopener">Start Turn-by-Turn Navigation →</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function togglePackCheck(key, checked) {
+      packedChecks[key] = checked;
+      renderDeliveryDetail();
+    }
+
+    function fillHandoverNote(text) {
+      const input = document.getElementById('handoverNoteInput');
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function handleClaimOrder(orderNumber) {
+      const rider = PortalStore.getActiveRider();
+      PortalStore.arrangeDelivery(orderNumber, rider.riderID);
+      showToast(`Assigned ${orderNumber} to ${rider.riderName} (${rider.riderID}).`);
+      renderAll();
+    }
+
+    function handleMarkOutForDelivery(orderNumber) {
+      const rider = PortalStore.getActiveRider();
+      if (!rider.onDuty) {
+        showToast('Switch your shift status to On Duty before starting a delivery.');
+        return;
+      }
+      PortalStore.updateDeliveryStatus(orderNumber, 'Out for Delivery', '', false);
+      showToast(`${orderNumber} is now Out for Delivery! Customer tracker updated.`);
+      renderAll();
+    }
+
+    function handleMarkDelivered(orderNumber, requiresCodConfirm) {
+      if (requiresCodConfirm) {
+        const codBox = document.getElementById('codCollectedCheckbox');
+        if (codBox && !codBox.checked) {
+          showToast('Please confirm you have collected the Cash on Delivery payment first.');
+          return;
+        }
+      }
+      const note = (document.getElementById('handoverNoteInput')?.value || '').trim() || 'Delivered safely to customer.';
+      PortalStore.updateDeliveryStatus(orderNumber, 'Delivered', note, requiresCodConfirm);
+      showToast(`🎉 ${orderNumber} marked as Delivered!`);
+      renderAll();
+    }
+
+    /* ==================== COMPLETED DELIVERIES HISTORY ==================== */
+    function renderDeliveryHistory() {
+      const rider = PortalStore.getActiveRider();
+      const orders = PortalStore.getOrders();
+      const completed = orders.filter(
+        (o) => o.orderStatus === 'Delivered' && (queueScope === 'all' || o.delivery.assignedRiderID === rider.riderID)
+      );
+
+      const tbody = document.getElementById('deliveryHistoryBody');
+      if (completed.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No completed deliveries logged yet for this view.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = completed
+        .map(
+          (o) => `
+          <tr>
+            <td><strong>${escapeHtml(o.delivery.deliveryID)}</strong><br/><small style="color:var(--muted);">${escapeHtml(o.delivery.deliveryOption)}</small></td>
+            <td><strong style="font-family:'Fraunces',serif;">${escapeHtml(o.orderNumber)}</strong><br/><small style="color:var(--muted);">${escapeHtml(o.customer.name)}</small></td>
+            <td style="max-width:240px;">${escapeHtml(o.customer.address)}</td>
+            <td><span class="status-pill status-paid">${escapeHtml(o.payment.paymentMethod)} (${escapeHtml(o.payment.paymentStatus)})</span></td>
+            <td style="font-family:'Fraunces',serif;font-weight:900;color:var(--teal);">${formatRM(o.delivery.deliveryFee)}</td>
+            <td>
+              <strong>${escapeHtml(o.delivery.updatedAt)}</strong><br/>
+              <small style="color:var(--muted);">${escapeHtml(o.delivery.handoverNote || 'Delivered')}</small>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    /* ==================== EVENTS & SYNC ==================== */
+    document.getElementById('dutyToggleBtn').addEventListener('click', () => {
+      const rider = PortalStore.getActiveRider();
+      const updated = PortalStore.toggleRiderDuty(rider.riderID);
+      if (updated) {
+        showToast(`${updated.riderName} is now ${updated.onDuty ? 'On Duty' : 'Off Duty'}.`);
+        renderAll();
+      }
+    });
+
+    document.getElementById('riderLogoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      showToast('Logged out of Rider Portal.');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 500);
+    });
+
+    document.querySelectorAll('.scope-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scope-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        queueScope = btn.dataset.scope;
+        selectedOrderNumber = '';
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#queueStatusFilters .q-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#queueStatusFilters .q-filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        queueFilter = btn.dataset.qstatus;
+        selectedOrderNumber = '';
+        renderAll();
+      });
+    });
+
+    /* Real-time sync when Admin dispatches an order or Customer places an order */
+    window.addEventListener('storage', () => {
+      enforceRoleAccess();
+      PortalStore.syncLatestCustomerCheckout();
+      renderAll();
+    });
+
+    function renderAll() {
+      renderRiderProfileHeader();
+      renderRiderKpis();
+      renderAssignedQueue();
+      renderDeliveryDetail();
+      renderDeliveryHistory();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

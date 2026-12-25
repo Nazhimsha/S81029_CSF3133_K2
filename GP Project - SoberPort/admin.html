@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | SOBERPORT</title>
+  <script>
+    (function () {
+      try {
+        const u = JSON.parse(localStorage.getItem('soberport_current_user_v2') || 'null');
+        if (!u || u.role !== 'admin') {
+          window.location.replace(u && u.role === 'rider' ? 'rider.html' : 'login.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ==================== ADMIN PORTAL LAYOUT ==================== */
+    .portal-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--espresso);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .portal-role-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .portal-role-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    .reset-demo-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-demo-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Workspace Grid (matches menu.html sidebar + panel geometry) */
+    .admin-workspace {
+      display: grid;
+      grid-template-columns: 255px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .admin-sidebar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 92px;
+    }
+
+    .admin-sidebar-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .admin-sidebar-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .admin-sidebar-heading {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-sidebar-heading small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .admin-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .admin-tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.68rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .admin-tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(30, 22, 18, 0.18);
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(110, 93, 82, 0.14);
+      color: var(--espresso);
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .tab-badge.alert {
+      background: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .admin-tab-btn.active .tab-badge {
+      background: rgba(255, 253, 249, 0.22);
+      color: #FFFDF9;
+    }
+
+    .admin-tab-btn.active .tab-badge.alert {
+      background: var(--accent);
+      color: var(--espresso);
+    }
+
+    .sidebar-shortcut-card {
+      margin-top: 1.15rem;
+      padding: 0.95rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--espresso) 0%, #362319 100%);
+      border: 1.5px solid var(--accent);
+      color: #FFFDF9;
+    }
+
+    .sidebar-shortcut-card strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar-shortcut-card p {
+      font-size: 0.78rem;
+      color: #EADBC5;
+      margin-bottom: 0.75rem;
+      line-height: 1.45;
+    }
+
+    .sidebar-shortcut-card .btn {
+      width: 100%;
+      padding: 0.52rem 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    /* Main Panel */
+    .admin-main {
+      border-left: 1.5px solid var(--border);
+      padding-left: 1.75rem;
+      min-width: 0;
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .panel-header-bar {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.45rem;
+    }
+
+    .panel-header-bar h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .panel-header-bar p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* ==================== KPI METRIC CARDS ==================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .kpi-value {
+      font-family: 'Fraunces', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-sub strong {
+      color: var(--primary);
+    }
+
+    /* ==================== SHARED CARDS, TABLES & PILLS ==================== */
+    .surface-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 1.35rem 1.45rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.45rem;
+    }
+
+    .surface-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.8rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .surface-card-head h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .overview-two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    /* Status Badges */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-confirmed {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border-color: var(--accent);
+    }
+
+    .status-preparing {
+      background: #FFF1D6;
+      color: #8C500A;
+      border-color: #E89D31;
+    }
+
+    .status-delivery {
+      background: rgba(209, 73, 36, 0.13);
+      color: var(--primary-dark);
+      border-color: rgba(209, 73, 36, 0.4);
+    }
+
+    .status-delivered,
+    .status-verified,
+    .status-approved,
+    .status-instock,
+    .status-active {
+      background: rgba(31, 122, 110, 0.13);
+      color: var(--teal);
+      border-color: rgba(31, 122, 110, 0.35);
+    }
+
+    .status-pending {
+      background: var(--accent-soft);
+      color: #8C4A0B;
+      border-color: var(--accent);
+    }
+
+    .status-rejected,
+    .status-denied,
+    .status-outstock,
+    .status-suspended {
+      background: rgba(169, 53, 21, 0.12);
+      color: var(--primary-dark);
+      border-color: rgba(169, 53, 21, 0.35);
+    }
+
+    .status-cod {
+      background: var(--espresso);
+      color: var(--accent);
+      border-color: var(--espresso);
+    }
+
+    /* Filter Toolbar */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-pill.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+    }
+
+    .inline-search {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.48rem 1rem;
+      min-width: 230px;
+    }
+
+    .inline-search:focus-within {
+      border-color: var(--primary);
+    }
+
+    .inline-search input,
+    .inline-select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.86rem;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .styled-select {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--espresso);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .styled-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Compact Buttons */
+    .btn-sm {
+      padding: 0.48rem 0.95rem;
+      font-size: 0.8rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFDF9;
+      border-color: var(--teal);
+    }
+
+    .btn-teal:hover {
+      background: #176056;
+    }
+
+    .btn-soft {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--espresso);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      border-color: rgba(169, 53, 21, 0.45);
+      color: var(--primary-dark);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--primary-dark);
+      color: #FFFDF9;
+      border-color: var(--primary-dark);
+    }
+
+    /* ==================== ORDER MANAGEMENT CARDS ==================== */
+    .orders-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .order-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .order-id-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .order-id-text {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .order-date-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .order-card-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-info-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .order-info-box h4 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .order-info-box p {
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .order-info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .remark-highlight {
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-size: 0.8rem;
+      color: var(--espresso);
+      font-weight: 600;
+    }
+
+    .order-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .order-drink-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .order-drink-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .order-drink-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .order-drink-left img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .order-drink-name {
+      font-weight: 800;
+      color: var(--espresso);
+      font-size: 0.88rem;
+    }
+
+    .order-drink-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .order-drink-price {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* Mini 4-Step Tracker inside Order Card */
+    .mini-tracker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .mini-step {
+      padding: 0.42rem 0.55rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mini-step.done {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: #FFFDF9;
+    }
+
+    .mini-step.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .order-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-top: 0.9rem;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .order-total-tag {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .order-total-tag span {
+      color: var(--primary);
+    }
+
+    .order-action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== DATA TABLES ==================== */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .sober-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .sober-table th {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 0.72rem 0.75rem;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+
+    .sober-table td {
+      padding: 0.82rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .sober-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .drink-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .drink-cell img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .drink-cell strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      color: var(--espresso);
+      font-size: 0.94rem;
+    }
+
+    .drink-cell small {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* Toggle Switch for Inventory Availability */
+    .stock-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .stock-toggle-btn.in-stock {
+      background: rgba(31, 122, 110, 0.13);
+      color: var(--teal);
+      border-color: rgba(31, 122, 110, 0.35);
+    }
+
+    .stock-toggle-btn.out-stock {
+      background: rgba(169, 53, 21, 0.13);
+      color: var(--primary-dark);
+      border-color: rgba(169, 53, 21, 0.38);
+    }
+
+    /* ==================== CATEGORY CARDS ==================== */
+    .cat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .cat-manage-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .cat-manage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .cat-id-badge {
+      background: var(--espresso);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .cat-manage-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .cat-manage-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .cat-manage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ==================== REVIEW MODERATION CARDS ==================== */
+    .mod-review-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 60px 1fr 120px;
+      gap: 1.15rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .mod-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--espresso) 0%, var(--primary) 100%);
+      border: 2px solid var(--accent);
+      color: #FFFDF9;
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mod-review-photo {
+      height: 88px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .mod-review-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mod-stars {
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      font-size: 0.98rem;
+      margin: 0.15rem 0 0.35rem;
+    }
+
+    .mod-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    /* ==================== ACTIVITY LOG ==================== */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .activity-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .activity-meta strong {
+      color: var(--espresso);
+      font-size: 0.8rem;
+    }
+
+    .activity-meta span {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(30, 22, 18, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-head h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--espresso);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--espresso);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .field-input,
+    .field-textarea,
+    .field-select {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.68rem 0.95rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus,
+    .field-select:focus {
+      border-color: var(--primary);
+      background: #FFFDF9;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.7rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1.5px solid var(--border);
+    }
+
+    /* Simulated Payment Transfer Receipt Preview */
+    .receipt-preview-card {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface-alt) 100%);
+      border: 1.5px dashed var(--accent);
+      border-radius: 18px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+
+    .receipt-amount {
+      font-family: 'Fraunces', serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .receipt-lines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .receipt-lines div span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .receipt-lines div strong {
+      color: var(--espresso);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: 18px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1080px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .overview-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .admin-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-sidebar {
+        position: static;
+      }
+
+      .admin-nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .admin-tab-btn {
+        width: auto;
+      }
+
+      .admin-main {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .order-card-grid,
+      .cat-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-tracker {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mod-review-card {
+        grid-template-columns: 52px 1fr;
+      }
+
+      .mod-review-photo {
+        grid-column: 1 / -1;
+        height: 130px;
+      }
+
+      .form-row-2,
+      .receipt-lines {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="admin.html" class="brand">
+        <img src="assets/logo.png" alt="Soberport Logo" onerror="handleImgFallback(this, 'SP')" />
+        <span>SOBERPORT</span>
+      </a>
+
+      <ul class="nav-links" id="adminTopNav">
+        <li><a href="#overview" class="active" data-navtab="overview" onclick="switchAdminTab('overview'); return false;">Overview</a></li>
+        <li><a href="#orders" data-navtab="orders" onclick="switchAdminTab('orders'); return false;">Orders</a></li>
+        <li><a href="#payments" data-navtab="payments" onclick="switchAdminTab('payments'); return false;">Payments</a></li>
+        <li><a href="#menu" data-navtab="menu" onclick="switchAdminTab('menu'); return false;">Inventory</a></li>
+        <li><a href="#reviews" data-navtab="reviews" onclick="switchAdminTab('reviews'); return false;">Reviews</a></li>
+        <li><a href="#accounts" data-navtab="accounts" onclick="switchAdminTab('accounts'); return false;">Accounts</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="portal-role-pill" style="cursor:default;" title="Signed in as Cafe Administrator">
+          <span class="portal-role-dot"></span>
+          <span id="activeAdminLabel">Admin: Farih Irfan</span>
+        </div>
+        <button type="button" class="reset-demo-btn" id="resetDemoBtn" title="Reset sample demo orders & stock">
+          Reset Demo
+        </button>
+        <button type="button" class="nav-auth-btn" id="adminLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPLIT PAGE BANNER -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <h1>Cafe Administrator Portal</h1>
+        <p>Manage incoming orders, verify payment proofs, control menu inventory &amp; moderate reviews.</p>
+      </div>
+
+      <div class="banner-showcase">
+        <img src="assets/cafe-banner.jpg" alt="Soberport Cafe Operations" onerror="handleImgFallback(this, 'ADMIN HQ')" />
+        <div>
+          <span class="banner-showcase-tag">Pantai Batu Burok HQ</span>
+          <strong id="bannerAdminName">Soberport Operations Console</strong>
+          <span id="bannerAdminStatus">5 Staff Members • Live Sync with Rider Portal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container">
+    <div class="admin-workspace">
+      <!-- LEFT SIDEBAR -->
+      <aside class="admin-sidebar" aria-label="Administrator Sections">
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-heading">
+            <span>Operations</span>
+            <small>Admin</small>
+          </div>
+          <div class="admin-nav-list">
+            <button type="button" class="admin-tab-btn active" data-tab="overview">
+              <span>Overview</span>
+              <span class="tab-badge" id="badgeOverview">Live</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="orders">
+              <span>Incoming Orders</span>
+              <span class="tab-badge alert" id="badgeOrders">0</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="payments">
+              <span>Verify Payments</span>
+              <span class="tab-badge alert" id="badgePayments">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-heading">
+            <span>Catalog &amp; Community</span>
+            <small>Store</small>
+          </div>
+          <div class="admin-nav-list">
+            <button type="button" class="admin-tab-btn" data-tab="menu">
+              <span>Menu &amp; Inventory</span>
+              <span class="tab-badge" id="badgeMenu">23</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="categories">
+              <span>Drink Categories</span>
+              <span class="tab-badge" id="badgeCategories">6</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="reviews">
+              <span>Review Moderation</span>
+              <span class="tab-badge alert" id="badgeReviews">0</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="accounts">
+              <span>User Accounts</span>
+              <span class="tab-badge" id="badgeAccounts">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-shortcut-card">
+          <strong>Admin-Only Access</strong>
+          <p>Dispatched orders sync automatically to assigned delivery riders in real time.</p>
+        </div>
+      </aside>
+
+      <!-- MAIN PANELS -->
+      <section class="admin-main">
+        <!-- ==================== PANEL 1: OVERVIEW ==================== -->
+        <div class="admin-panel active" id="panel-overview">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Dashboard Overview</h2>
+              <p>Real-time snapshot of Soberport Kuala Terengganu orders, payments, inventory &amp; riders.</p>
+            </div>
+            <div class="order-action-group">
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchAdminTab('orders')">Manage Orders</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openMenuModal()">+ Add Drink</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <div class="overview-two-col">
+            <div class="surface-card">
+              <div class="surface-card-head">
+                <h3>Active Order Queue</h3>
+                <button type="button" class="btn btn-soft btn-sm" onclick="switchAdminTab('orders')">View All Orders →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="sober-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewOrdersBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="surface-card">
+                <div class="surface-card-head">
+                  <h3>Action Needed</h3>
+                </div>
+                <div id="actionNeededList" class="activity-list"></div>
+              </div>
+
+              <div class="surface-card">
+                <div class="surface-card-head">
+                  <h3>Recent Activity</h3>
+                </div>
+                <div id="activityFeedList" class="activity-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 2: INCOMING ORDERS ==================== -->
+        <div class="admin-panel" id="panel-orders">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Order Management</h2>
+              <p>Review incoming orders, update preparation status &amp; assign delivery riders.</p>
+            </div>
+            <span class="status-pill status-confirmed" id="ordersCountSummary">0 orders</span>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="filter-pills" id="orderStatusFilters">
+              <button type="button" class="filter-pill active" data-status="All">All</button>
+              <button type="button" class="filter-pill" data-status="Order Confirmed">Confirmed</button>
+              <button type="button" class="filter-pill" data-status="Preparing Your Order">Preparing</button>
+              <button type="button" class="filter-pill" data-status="Out for Delivery">Out for Delivery</button>
+              <button type="button" class="filter-pill" data-status="Delivered">Delivered</button>
+            </div>
+
+            <div class="inline-search">
+              <span>🔍</span>
+              <input type="text" id="orderSearchInput" placeholder="Search #SP ID or customer..." />
+            </div>
+          </div>
+
+          <div class="orders-stack" id="ordersListContainer"></div>
+        </div>
+
+        <!-- ==================== PANEL 3: VERIFY PAYMENTS ==================== -->
+        <div class="admin-panel" id="panel-payments">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Payment Proof Verification</h2>
+              <p>Cross-check Touch ’n Go eWallet, FPX Online Banking, Card &amp; COD records cleanly.</p>
+            </div>
+            <span class="status-pill status-pending" id="pendingPaySummary">0 awaiting verification</span>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="filter-pills" id="paymentStatusFilters">
+              <button type="button" class="filter-pill active" data-payfilter="All">All Records</button>
+              <button type="button" class="filter-pill" data-payfilter="Pending Verification">Pending Verification</button>
+              <button type="button" class="filter-pill" data-payfilter="Verified">Verified</button>
+              <button type="button" class="filter-pill" data-payfilter="COD">Cash on Delivery</button>
+              <button type="button" class="filter-pill" data-payfilter="Rejected">Flagged / Rejected</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="table-wrap">
+              <table class="sober-table">
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Order &amp; Customer</th>
+                    <th>Method &amp; Ref No.</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 4: MENU & INVENTORY ==================== -->
+        <div class="admin-panel" id="panel-menu">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Catalog &amp; Inventory Management</h2>
+              <p>Add new beverages, update pricing &amp; toggle real-time In Stock / Out of Stock status.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openMenuModal()">+ Add New Drink</button>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="order-action-group">
+              <select id="menuCatFilter" class="styled-select" aria-label="Filter by category"></select>
+              <select id="menuStockFilter" class="styled-select" aria-label="Filter by stock">
+                <option value="All">All Stock Status</option>
+                <option value="In Stock">In Stock Only</option>
+                <option value="Out of Stock">Out of Stock Only</option>
+              </select>
+            </div>
+
+            <div class="inline-search">
+              <span>🔍</span>
+              <input type="text" id="menuSearchInput" placeholder="Search drink name or ID..." />
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="table-wrap">
+              <table class="sober-table">
+                <thead>
+                  <tr>
+                    <th>Drink</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="menuTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 5: DRINK CATEGORIES ==================== -->
+        <div class="admin-panel" id="panel-categories">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Manage Drink Categories</h2>
+              <p>Organize Soberport’s menu collections and view item availability per category.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCategoryModal()">+ Add Category</button>
+          </div>
+
+          <div class="cat-cards-grid" id="categoriesGrid"></div>
+        </div>
+
+        <!-- ==================== PANEL 6: REVIEW MODERATION ==================== -->
+        <div class="admin-panel" id="panel-reviews">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Customer Review Moderation</h2>
+              <p>Approve verified customer feedback for storefront display or deny spam submissions.</p>
+            </div>
+            <span class="status-pill status-approved" id="approvedReviewsTag">Storefront Synced</span>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="filter-pills" id="reviewModFilters">
+              <button type="button" class="filter-pill active" data-mod="All">All Reviews</button>
+              <button type="button" class="filter-pill" data-mod="Pending">Pending Approval</button>
+              <button type="button" class="filter-pill" data-mod="Approved">Approved</button>
+              <button type="button" class="filter-pill" data-mod="Denied">Denied</button>
+            </div>
+          </div>
+
+          <div id="reviewsModContainer"></div>
+        </div>
+
+        <!-- ==================== PANEL 7: USER ACCOUNTS ==================== -->
+        <div class="admin-panel" id="panel-accounts">
+          <div class="panel-header-bar">
+            <div>
+              <h2>Account &amp; Role Management</h2>
+              <p>Manage registered Soberport customers, delivery riders &amp; internal cafe administrators.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddRiderModal()">+ Register Rider</button>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="filter-pills" id="accountRoleTabs">
+              <button type="button" class="filter-pill active" data-role="customers">Customers</button>
+              <button type="button" class="filter-pill" data-role="riders">Delivery Riders</button>
+              <button type="button" class="filter-pill" data-role="staff">Cafe Staff (5)</button>
+            </div>
+
+            <div class="inline-search">
+              <span>🔍</span>
+              <input type="text" id="accountSearchInput" placeholder="Search name or email..." />
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="table-wrap">
+              <table class="sober-table" id="accountsTable"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SOBERPORT</strong>
+        <small>© 2026 SOBERPORT. All Rights Reserved.</small>
+      </div>
+      <div class="social-links">
+        <span style="font-size:0.86rem;font-weight:700;color:#D7C6B0;">Cafe Administrator Portal • Restricted Access</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: PAYMENT PROOF INSPECTOR ==================== -->
+  <div class="modal-backdrop" id="paymentProofModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Verify Payment Transfer Proof</h3>
+        <button type="button" class="modal-close" onclick="closeModal('paymentProofModal')">✕</button>
+      </div>
+      <div id="paymentProofBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT MENU ITEM ==================== -->
+  <div class="modal-backdrop" id="menuItemModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="menuModalTitle">Add New Drink</h3>
+        <button type="button" class="modal-close" onclick="closeModal('menuItemModal')">✕</button>
+      </div>
+      <form class="form-grid" id="menuItemForm">
+        <input type="hidden" id="editDrinkId" />
+        <div class="field-group">
+          <label for="drinkNameInput">Drink Name</label>
+          <input type="text" id="drinkNameInput" class="field-input" placeholder="e.g. Coastal Mango Fizz" required />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="drinkCategoryInput">Category</label>
+            <select id="drinkCategoryInput" class="field-select" required></select>
+          </div>
+          <div class="field-group">
+            <label for="drinkPriceInput">Price (RM)</label>
+            <input type="number" step="0.10" min="1" id="drinkPriceInput" class="field-input" placeholder="11.60" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="drinkStockInput">Daily Stock Units</label>
+            <input type="number" min="0" id="drinkStockInput" class="field-input" value="25" required />
+          </div>
+          <div class="field-group">
+            <label for="drinkTagInput">Badge Tag (Optional)</label>
+            <select id="drinkTagInput" class="field-select">
+              <option value="">None</option>
+              <option value="BESTSELLER">BESTSELLER</option>
+              <option value="NEW DROP">NEW DROP</option>
+              <option value="LIMITED">LIMITED</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="drinkImageInput">Drink Photo Asset</label>
+          <select id="drinkImageInput" class="field-select">
+            <option value="assets/drinks/Sunkissed berry.jpeg">Sunkissed Berry Photo</option>
+            <option value="assets/drinks/Spanish Latte.jpeg">Spanish Latte Photo</option>
+            <option value="assets/drinks/Matcha Horlick.jpeg">Matcha Horlick Photo</option>
+            <option value="assets/drinks/Lychee bluevelvet.jpeg">Lychee Blue Velvet Photo</option>
+            <option value="assets/drinks/Ferre Bliss.jpeg">Ferre Bliss Photo</option>
+            <option value="assets/drinks/Havana Current.jpeg">Havana Current Photo</option>
+            <option value="assets/drinks/Golden Dragon.jpeg">Golden Dragon Photo</option>
+            <option value="assets/drinks/Strawberry cheesecake.jpeg">Strawberry Cheesecake Photo</option>
+            <option value="assets/drinks/Belgian Chocolate.jpeg">Belgian Chocolate Photo</option>
+            <option value="assets/drinks/Sober Mocktail.jpeg">Sober Mocktail Photo</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="drinkDescInput">Description</label>
+          <textarea id="drinkDescInput" class="field-textarea" rows="3" placeholder="Rich espresso extraction poured over chilled fresh milk..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('menuItemModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Drink</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT CATEGORY ==================== -->
+  <div class="modal-backdrop" id="categoryModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="categoryModalTitle">Add Drink Category</h3>
+        <button type="button" class="modal-close" onclick="closeModal('categoryModal')">✕</button>
+      </div>
+      <form class="form-grid" id="categoryForm">
+        <input type="hidden" id="editCategoryId" />
+        <div class="field-group">
+          <label for="catNameInput">Category Name</label>
+          <input type="text" id="catNameInput" class="field-input" placeholder="e.g. Seasonal Mocktails" required />
+        </div>
+        <div class="field-group">
+          <label for="catDescInput">Description</label>
+          <textarea id="catDescInput" class="field-textarea" rows="3" placeholder="Short description for this drink group..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('categoryModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REGISTER DELIVERY RIDER ==================== -->
+  <div class="modal-backdrop" id="addRiderModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Register Delivery Rider</h3>
+        <button type="button" class="modal-close" onclick="closeModal('addRiderModal')">✕</button>
+      </div>
+      <form class="form-grid" id="addRiderForm">
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="riderNameInput">Rider Full Name</label>
+            <input type="text" id="riderNameInput" class="field-input" placeholder="e.g. Luqman Hakim" required />
+          </div>
+          <div class="field-group">
+            <label for="riderPhoneInput">Phone Number</label>
+            <input type="tel" id="riderPhoneInput" class="field-input" placeholder="+60 11-XXXX XXXX" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="riderEmailInput">Email Address</label>
+          <input type="email" id="riderEmailInput" class="field-input" placeholder="rider@soberport.my" required />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="riderVehicleInput">Vehicle Plate Number</label>
+            <input type="text" id="riderVehicleInput" class="field-input" placeholder="e.g. TDA 5510" required />
+          </div>
+          <div class="field-group">
+            <label for="riderZoneInput">Coverage Zone</label>
+            <input type="text" id="riderZoneInput" class="field-input" value="Kuala Terengganu / UMT" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('addRiderModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Register Rider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SWITCH ACTIVE STAFF ==================== -->
+  <div class="modal-backdrop" id="staffModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Switch Active Cafe Administrator</h3>
+        <button type="button" class="modal-close" onclick="closeModal('staffModal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">
+        Select which Soberport staff member is operating the console. Payment verifications and status updates will be logged under their Staff ID.
+      </p>
+      <div id="staffSelectList" class="activity-list"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/portal-store.js"></script>
+  <script>
+    let currentTab = 'overview';
+    let orderStatusFilter = 'All';
+    let paymentFilter = 'All';
+    let reviewModFilter = 'All';
+    let accountRoleTab = 'customers';
+
+    /* ==================== HELPERS ==================== */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function orderBadgeClass(status) {
+      if (status === 'Order Confirmed') return 'status-confirmed';
+      if (status === 'Preparing Your Order') return 'status-preparing';
+      if (status === 'Out for Delivery') return 'status-delivery';
+      return 'status-delivered';
+    }
+
+    function paymentBadgeClass(status) {
+      if (status === 'Verified' || status === 'COD Collected') return 'status-verified';
+      if (status === 'COD Pending') return 'status-cod';
+      if (status === 'Rejected') return 'status-rejected';
+      return 'status-pending';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    /* ==================== TAB NAVIGATION ==================== */
+    function switchAdminTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('#adminTopNav a').forEach((link) => {
+        const navKey = link.dataset.navtab;
+        const isMatch = navKey === tabName || (navKey === 'menu' && tabName === 'categories');
+        link.classList.toggle('active', isMatch);
+      });
+      document.querySelectorAll('.admin-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+      });
+      renderAll();
+    }
+
+    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+    });
+
+    /* ==================== SIDEBAR BADGES & HEADER ==================== */
+    function renderHeaderAndBadges() {
+      const admin = PortalStore.getActiveAdmin();
+      const orders = PortalStore.getOrders();
+      const menu = PortalStore.getMenu();
+      const categories = PortalStore.getCategories();
+      const reviews = PortalStore.getReviews();
+      const customers = PortalStore.getCustomers();
+      const riders = PortalStore.getRiders();
+      const staff = PortalStore.getStaff();
+
+      document.getElementById('activeAdminLabel').textContent = `Admin: ${admin.adminName}`;
+      document.getElementById('bannerAdminName').textContent = `${admin.adminName} (${admin.adminID})`;
+      document.getElementById('bannerAdminStatus').textContent = `${admin.role} • Live Sync Enabled`;
+
+      const activeOrders = orders.filter((o) => o.orderStatus !== 'Delivered').length;
+      const pendingPayments = orders.filter((o) => o.payment.paymentStatus === 'Pending Verification').length;
+      const pendingReviews = reviews.filter((r) => r.moderationStatus === 'Pending').length;
+
+      const bOrders = document.getElementById('badgeOrders');
+      bOrders.textContent = activeOrders;
+      bOrders.classList.toggle('alert', activeOrders > 0);
+
+      const bPayments = document.getElementById('badgePayments');
+      bPayments.textContent = pendingPayments;
+      bPayments.classList.toggle('alert', pendingPayments > 0);
+
+      document.getElementById('badgeMenu').textContent = menu.length;
+      document.getElementById('badgeCategories').textContent = categories.length;
+
+      const bReviews = document.getElementById('badgeReviews');
+      bReviews.textContent = pendingReviews;
+      bReviews.classList.toggle('alert', pendingReviews > 0);
+
+      document.getElementById('badgeAccounts').textContent = customers.length + riders.length + staff.length;
+    }
+
+    /* ==================== PANEL 1: OVERVIEW ==================== */
+    function renderOverview() {
+      const orders = PortalStore.getOrders();
+      const menu = PortalStore.getMenu();
+      const riders = PortalStore.getRiders();
+      const reviews = PortalStore.getReviews();
+
+      const totalSales = orders
+        .filter((o) => o.payment.paymentStatus !== 'Rejected')
+        .reduce((sum, o) => sum + Number(o.totals.grandTotal || 0), 0);
+
+      const pendingPayments = orders.filter((o) => o.payment.paymentStatus === 'Pending Verification').length;
+      const activeOrders = orders.filter((o) => o.orderStatus !== 'Delivered').length;
+      const outOfStock = menu.filter((m) => !m.availability).length;
+      const onDutyRiders = riders.filter((r) => r.onDuty).length;
+      const pendingReviews = reviews.filter((r) => r.moderationStatus === 'Pending').length;
+
+      document.getElementById('overviewKpis').innerHTML = `
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Today's Sales</span>
+            <span class="kpi-icon">💰</span>
+          </div>
+          <div class="kpi-value">${formatRM(totalSales)}</div>
+          <div class="kpi-sub">${orders.length} total orders recorded</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Queue</span>
+            <span class="kpi-icon">🧾</span>
+          </div>
+          <div class="kpi-value">${activeOrders}</div>
+          <div class="kpi-sub"><strong>${pendingPayments}</strong> payment proof(s) awaiting check</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Menu Catalog</span>
+            <span class="kpi-icon">🥤</span>
+          </div>
+          <div class="kpi-value">${menu.length - outOfStock}/${menu.length}</div>
+          <div class="kpi-sub">${outOfStock > 0 ? `<strong>${outOfStock}</strong> item(s) out of stock` : 'All drinks currently in stock'}</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Riders &amp; Reviews</span>
+            <span class="kpi-icon">🛵</span>
+          </div>
+          <div class="kpi-value">${onDutyRiders}/${riders.length}</div>
+          <div class="kpi-sub">Riders on duty • <strong>${pendingReviews}</strong> pending review(s)</div>
+        </article>
+      `;
+
+      // Overview Orders Table
+      const tbody = document.getElementById('overviewOrdersBody');
+      tbody.innerHTML = orders
+        .slice(0, 6)
+        .map(
+          (o) => `
+          <tr>
+            <td>
+              <strong style="font-family:'Fraunces',serif;color:var(--espresso);">${escapeHtml(o.orderNumber)}</strong><br/>
+              <small style="color:var(--muted);">${escapeHtml(o.delivery.deliveryOption)}</small>
+            </td>
+            <td>
+              <strong>${escapeHtml(o.customer.name)}</strong><br/>
+              <small style="color:var(--muted);">${o.items.reduce((s, i) => s + i.qty, 0)} drink(s)</small>
+            </td>
+            <td>
+              <span class="status-pill ${paymentBadgeClass(o.payment.paymentStatus)}">${escapeHtml(o.payment.paymentStatus)}</span>
+            </td>
+            <td>
+              <span class="status-pill ${orderBadgeClass(o.orderStatus)}">${escapeHtml(o.orderStatus)}</span>
+            </td>
+            <td style="font-family:'Fraunces',serif;font-weight:900;color:var(--primary);">${formatRM(o.totals.grandTotal)}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      // Action Needed List
+      const actions = [];
+      if (pendingPayments > 0) {
+        actions.push(`
+          <div class="activity-item">
+            <div class="activity-meta">
+              <strong>💳 ${pendingPayments} Payment Proof(s) Pending</strong>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchAdminTab('payments')">Verify</button>
+            </div>
+            <div>Cross-check eWallet &amp; FPX transfer slips before preparation.</div>
+          </div>
+        `);
+      }
+
+      const unassigned = orders.filter((o) => !o.delivery.assignedRiderID && o.orderStatus !== 'Delivered');
+      if (unassigned.length > 0) {
+        actions.push(`
+          <div class="activity-item">
+            <div class="activity-meta">
+              <strong>🛵 ${unassigned.length} Order(s) Need Rider Dispatch</strong>
+              <button type="button" class="btn btn-dark btn-sm" onclick="switchAdminTab('orders')">Assign</button>
+            </div>
+            <div>Assign a Kuala Terengganu rider to dispatch drinks promptly.</div>
+          </div>
+        `);
+      }
+
+      if (pendingReviews > 0) {
+        actions.push(`
+          <div class="activity-item">
+            <div class="activity-meta">
+              <strong>⭐ ${pendingReviews} Customer Review(s) Awaiting Approval</strong>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchAdminTab('reviews')">Moderate</button>
+            </div>
+            <div>Approve authentic customer reviews to publish on the Reviews page.</div>
+          </div>
+        `);
+      }
+
+      if (actions.length === 0) {
+        actions.push(`
+          <div class="activity-item">
+            <strong>All caught up!</strong>
+            <div style="color:var(--muted);">No pending payment verifications, unassigned orders, or reviews.</div>
+          </div>
+        `);
+      }
+      document.getElementById('actionNeededList').innerHTML = actions.join('');
+
+      // Activity Feed
+      const logs = PortalStore.getActivity().slice(0, 5);
+      document.getElementById('activityFeedList').innerHTML = logs
+        .map(
+          (log) => `
+          <div class="activity-item">
+            <div class="activity-meta">
+              <strong>${escapeHtml(log.actor)}</strong>
+              <span>${escapeHtml(log.time)}</span>
+            </div>
+            <div style="color:var(--muted);">${escapeHtml(log.message)}</div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* ==================== PANEL 2: INCOMING ORDERS ==================== */
+    function renderOrders() {
+      const orders = PortalStore.getOrders();
+      const riders = PortalStore.getRiders();
+      const query = (document.getElementById('orderSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = orders.filter((o) => {
+        const matchesStatus = orderStatusFilter === 'All' || o.orderStatus === orderStatusFilter;
+        const matchesQuery =
+          !query ||
+          o.orderNumber.toLowerCase().includes(query) ||
+          o.customer.name.toLowerCase().includes(query) ||
+          o.customer.address.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      document.getElementById('ordersCountSummary').textContent = `${filtered.length} order${filtered.length === 1 ? '' : 's'} shown`;
+
+      const container = document.getElementById('ordersListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No orders match the selected filter or search query.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((o) => {
+          const stageIdx = ORDER_STATUS_STAGES.indexOf(o.orderStatus);
+          const assignedRider = riders.find((r) => r.riderID === o.delivery.assignedRiderID);
+          const riderOptions = riders
+            .map(
+              (r) =>
+                `<option value="${r.riderID}" ${o.delivery.assignedRiderID === r.riderID ? 'selected' : ''}>${escapeHtml(r.riderName)} (${r.riderID} • ${r.status})</option>`
+            )
+            .join('');
+
+          const itemsHtml = (o.items || [])
+            .map(
+              (it) => `
+              <div class="order-drink-row">
+                <div class="order-drink-left">
+                  <img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.menuName)}" onerror="handleImgFallback(this, 'DRINK')" />
+                  <div>
+                    <div class="order-drink-name">${it.qty}× ${escapeHtml(it.menuName)}</div>
+                    <div class="order-drink-meta">Sugar: ${escapeHtml(it.sugar || 'Medium')} • ${escapeHtml(it.ice || 'Normal Ice')}${it.addons && it.addons.length ? ' • +' + escapeHtml(it.addons.join(', ')) : ''}</div>
+                  </div>
+                </div>
+                <div class="order-drink-price">${formatRM((it.unitPrice || 0) * (it.qty || 1))}</div>
+              </div>
+            `
+            )
+            .join('');
+
+          const trackerHtml = ORDER_STATUS_STAGES.map((stage, idx) => {
+            const cls = idx < stageIdx ? 'done' : idx === stageIdx ? 'current' : '';
+            const shortLabel =
+              idx === 0 ? '1. Confirmed' : idx === 1 ? '2. Preparing' : idx === 2 ? '3. Out for Delivery' : '4. Delivered';
+            return `<div class="mini-step ${cls}">${shortLabel}</div>`;
+          }).join('');
+
+          return `
+            <article class="order-card">
+              <div class="order-card-head">
+                <div class="order-id-group">
+                  <span class="order-id-text">${escapeHtml(o.orderNumber)}</span>
+                  <span class="status-pill ${orderBadgeClass(o.orderStatus)}">${escapeHtml(o.orderStatus)}</span>
+                  <span class="status-pill ${paymentBadgeClass(o.payment.paymentStatus)}">${escapeHtml(o.payment.paymentMethod)} • ${escapeHtml(o.payment.paymentStatus)}</span>
+                </div>
+                <span class="order-date-text">${escapeHtml(o.orderDate)} • ${escapeHtml(o.delivery.deliveryOption)} (${escapeHtml(o.estimatedDelivery)})</span>
+              </div>
+
+              <div class="mini-tracker">${trackerHtml}</div>
+
+              <div class="order-card-grid">
+                <div class="order-info-box">
+                  <h4>Customer &amp; Delivery (${escapeHtml(o.delivery.deliveryID)})</h4>
+                  <p><strong>${escapeHtml(o.customer.name)}</strong> • ${escapeHtml(o.customer.phone)}</p>
+                  <p>📍 ${escapeHtml(o.customer.address)}</p>
+                  <p>🛵 Assigned Rider: <strong>${assignedRider ? `${escapeHtml(assignedRider.riderName)} (${assignedRider.riderID} • ${escapeHtml(assignedRider.vehicleNumber)})` : 'Not assigned yet'}</strong></p>
+                  ${o.customer.remark ? `<div class="remark-highlight">📝 Remark: ${escapeHtml(o.customer.remark)}</div>` : ''}
+                </div>
+
+                <div class="order-info-box">
+                  <h4>Ordered Drinks &amp; Customizations</h4>
+                  <div class="order-items-list">${itemsHtml || '<p>No itemized drinks recorded.</p>'}</div>
+                </div>
+              </div>
+
+              <div class="order-card-footer">
+                <div class="order-total-tag">
+                  Total: <span>${formatRM(o.totals.grandTotal)}</span>
+                  <small style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.75rem;color:var(--muted);font-weight:600;">
+                    (Delivery ${formatRM(o.totals.deliveryFee)}${o.totals.discount > 0 ? `, Promo -${formatRM(o.totals.discount)}` : ''})
+                  </small>
+                </div>
+
+                <div class="order-action-group">
+                  ${
+                    o.payment.paymentStatus === 'Pending Verification'
+                      ? `<button type="button" class="btn btn-accent btn-sm" onclick="openPaymentProofModal('${escapeHtml(o.orderNumber)}')">Verify Payment Proof</button>`
+                      : ''
+                  }
+                  ${
+                    o.orderStatus === 'Order Confirmed'
+                      ? `<button type="button" class="btn btn-dark btn-sm" onclick="handleAdvanceStatus('${escapeHtml(o.orderNumber)}', 'Preparing Your Order')">Start Preparing</button>`
+                      : ''
+                  }
+                  ${
+                    o.orderStatus !== 'Delivered'
+                      ? `
+                        <select class="styled-select" id="assignRider-${escapeHtml(o.orderNumber.replace('#', ''))}" aria-label="Select Rider">
+                          <option value="">Select Rider...</option>
+                          ${riderOptions}
+                        </select>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="handleDispatchRider('${escapeHtml(o.orderNumber)}')">Dispatch Rider</button>
+                      `
+                      : ''
+                  }
+                  ${
+                    o.orderStatus === 'Out for Delivery'
+                      ? `<button type="button" class="btn btn-teal btn-sm" onclick="handleAdvanceStatus('${escapeHtml(o.orderNumber)}', 'Delivered')">Mark Delivered</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function handleAdvanceStatus(orderNumber, nextStatus) {
+      PortalStore.updateOrderStatus(orderNumber, nextStatus);
+      showToast(`Order ${orderNumber} updated to "${nextStatus}".`);
+      renderAll();
+    }
+
+    function handleDispatchRider(orderNumber) {
+      const selectEl = document.getElementById('assignRider-' + orderNumber.replace('#', ''));
+      const riderID = selectEl ? selectEl.value : '';
+      if (!riderID) {
+        showToast('Please select a Delivery Rider first.');
+        return;
+      }
+      PortalStore.arrangeDelivery(orderNumber, riderID);
+      const rider = PortalStore.getRiders().find((r) => r.riderID === riderID);
+      showToast(`Dispatched ${orderNumber} to ${rider ? rider.riderName : riderID}!`);
+      renderAll();
+    }
+
+    /* ==================== PANEL 3: VERIFY PAYMENTS ==================== */
+    function renderPayments() {
+      const orders = PortalStore.getOrders();
+      const pendingCount = orders.filter((o) => o.payment.paymentStatus === 'Pending Verification').length;
+      document.getElementById('pendingPaySummary').textContent = `${pendingCount} awaiting verification`;
+
+      const filtered = orders.filter((o) => {
+        if (paymentFilter === 'All') return true;
+        if (paymentFilter === 'COD') return o.payment.paymentStatus.startsWith('COD');
+        return o.payment.paymentStatus === paymentFilter;
+      });
+
+      const tbody = document.getElementById('paymentsTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No payment records under this filter.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (o) => `
+          <tr>
+            <td>
+              <strong>${escapeHtml(o.payment.paymentID)}</strong><br/>
+              <small style="color:var(--muted);">${escapeHtml(o.payment.paymentDate)}</small>
+            </td>
+            <td>
+              <strong style="font-family:'Fraunces',serif;">${escapeHtml(o.orderNumber)}</strong><br/>
+              <small style="color:var(--muted);">${escapeHtml(o.customer.name)}</small>
+            </td>
+            <td>
+              <strong>${escapeHtml(o.payment.paymentMethod)}</strong><br/>
+              <small style="color:var(--muted);">Ref: ${escapeHtml(o.payment.referenceNo)}</small>
+            </td>
+            <td style="font-family:'Fraunces',serif;font-weight:900;color:var(--primary);">${formatRM(o.payment.amount)}</td>
+            <td><span class="status-pill ${paymentBadgeClass(o.payment.paymentStatus)}">${escapeHtml(o.payment.paymentStatus)}</span></td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openPaymentProofModal('${escapeHtml(o.orderNumber)}')">
+                Inspect Proof
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function openPaymentProofModal(orderNumber) {
+      const order = PortalStore.getOrders().find((o) => o.orderNumber === orderNumber);
+      if (!order) return;
+
+      const isCOD = order.payment.paymentMethod.toLowerCase().includes('cash');
+
+      document.getElementById('paymentProofBody').innerHTML = `
+        <div class="receipt-preview-card">
+          <div class="receipt-top">
+            <div>
+              <span class="status-pill ${paymentBadgeClass(order.payment.paymentStatus)}">${escapeHtml(order.payment.paymentStatus)}</span>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:0.35rem;">${escapeHtml(order.payment.bankOrApp)}</div>
+            </div>
+            <div class="receipt-amount">${formatRM(order.payment.amount)}</div>
+          </div>
+          <div class="receipt-lines">
+            <div><span>Payment ID</span><strong>${escapeHtml(order.payment.paymentID)}</strong></div>
+            <div><span>Order Number</span><strong>${escapeHtml(order.orderNumber)}</strong></div>
+            <div><span>Transfer Reference</span><strong>${escapeHtml(order.payment.referenceNo)}</strong></div>
+            <div><span>Customer Name</span><strong>${escapeHtml(order.customer.name)}</strong></div>
+            <div><span>Submitted At</span><strong>${escapeHtml(order.payment.paymentDate)}</strong></div>
+            <div><span>Order Total Match</span><strong style="color:var(--teal);">✓ Exact Match (${formatRM(order.totals.grandTotal)})</strong></div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0.85rem;">
+          <label for="verifyNoteInput">Verification Note</label>
+          <input type="text" id="verifyNoteInput" class="field-input" value="${escapeHtml(order.payment.proofNote || '')}" placeholder="Add staff verification remarks..." />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="confirmPaymentAction('${escapeHtml(order.orderNumber)}', 'Rejected')">Flag / Reject</button>
+          <button type="button" class="btn btn-teal btn-sm" onclick="confirmPaymentAction('${escapeHtml(order.orderNumber)}', '${isCOD ? 'COD Collected' : 'Verified'}')">
+            ${isCOD ? '✓ Mark COD Collected' : '✓ Verify Payment'}
+          </button>
+        </div>
+      `;
+
+      openModal('paymentProofModal');
+    }
+
+    function confirmPaymentAction(orderNumber, status) {
+      const note = (document.getElementById('verifyNoteInput')?.value || '').trim();
+      PortalStore.verifyPayment(orderNumber, status, note);
+      if (status === 'Verified') {
+        const order = PortalStore.getOrders().find((o) => o.orderNumber === orderNumber);
+        if (order && order.orderStatus === 'Order Confirmed') {
+          PortalStore.updateOrderStatus(orderNumber, 'Preparing Your Order');
+        }
+      }
+      closeModal('paymentProofModal');
+      showToast(`Payment for ${orderNumber} updated to "${status}".`);
+      renderAll();
+    }
+
+    /* ==================== PANEL 4: MENU & INVENTORY ==================== */
+    function renderMenuTable() {
+      const menu = PortalStore.getMenu();
+      const categories = PortalStore.getCategories();
+
+      // Sync category filter dropdown options
+      const catSelect = document.getElementById('menuCatFilter');
+      const prevCat = catSelect.value || 'All';
+      catSelect.innerHTML =
+        `<option value="All">All Categories (${menu.length})</option>` +
+        categories
+          .map((c) => {
+            const count = menu.filter((m) => m.category === c.categoryName).length;
+            return `<option value="${escapeHtml(c.categoryName)}">${escapeHtml(c.categoryName)} (${count})</option>`;
+          })
+          .join('');
+      catSelect.value = Array.from(catSelect.options).some((opt) => opt.value === prevCat) ? prevCat : 'All';
+
+      const selectedCat = catSelect.value;
+      const stockFilter = document.getElementById('menuStockFilter').value;
+      const query = (document.getElementById('menuSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = menu.filter((d) => {
+        const matchCat = selectedCat === 'All' || d.category === selectedCat;
+        const matchStock =
+          stockFilter === 'All' ||
+          (stockFilter === 'In Stock' && d.availability) ||
+          (stockFilter === 'Out of Stock' && !d.availability);
+        const matchQuery =
+          !query ||
+          d.menuName.toLowerCase().includes(query) ||
+          (d.menuID || '').toLowerCase().includes(query) ||
+          d.category.toLowerCase().includes(query);
+        return matchCat && matchStock && matchQuery;
+      });
+
+      const tbody = document.getElementById('menuTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">No drinks match your search or filters.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (drink) => `
+          <tr>
+            <td>
+              <div class="drink-cell">
+                <img src="${escapeHtml(drink.image)}" alt="${escapeHtml(drink.menuName)}" onerror="handleImgFallback(this, 'DRINK')" />
+                <div>
+                  <strong>${escapeHtml(drink.menuName)} ${drink.featuredTag ? `<span class="status-pill status-confirmed" style="font-size:0.65rem;padding:0.1rem 0.45rem;margin-left:0.25rem;">${escapeHtml(drink.featuredTag)}</span>` : ''}</strong>
+                  <small>${escapeHtml(drink.menuID || drink.id)} • ${drink.stockCount ?? 0} cups left</small>
+                </div>
+              </div>
+            </td>
+            <td><span class="status-pill status-pending" style="background:var(--surface-alt);border-color:var(--border);color:var(--espresso);">${escapeHtml(drink.category)}</span></td>
+            <td style="font-family:'Fraunces',serif;font-weight:900;color:var(--primary);">${formatRM(drink.price)}</td>
+            <td>
+              <button
+                type="button"
+                class="stock-toggle-btn ${drink.availability ? 'in-stock' : 'out-stock'}"
+                onclick="handleToggleStock('${escapeHtml(drink.id)}')"
+                title="Click to toggle stock availability"
+              >
+                ${drink.availability ? '● In Stock' : '○ Out of Stock'}
+              </button>
+            </td>
+            <td>
+              <div class="order-action-group">
+                <button type="button" class="btn btn-soft btn-sm" onclick="openMenuModal('${escapeHtml(drink.id)}')">Edit</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="handleDeleteDrink('${escapeHtml(drink.id)}')">Remove</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function handleToggleStock(id) {
+      const updated = PortalStore.toggleMenuAvailability(id);
+      if (updated) {
+        showToast(`${updated.menuName} marked as ${updated.availability ? 'In Stock' : 'Out of Stock'}.`);
+        renderAll();
+      }
+    }
+
+    function handleDeleteDrink(id) {
+      const drink = PortalStore.getMenu().find((m) => m.id === id);
+      if (!drink) return;
+      if (!confirm(`Remove "${drink.menuName}" from Soberport catalog?`)) return;
+      PortalStore.deleteMenuItem(id);
+      showToast(`Removed ${drink.menuName} from catalog.`);
+      renderAll();
+    }
+
+    function openMenuModal(drinkId = '') {
+      const categories = PortalStore.getCategories();
+      const catInput = document.getElementById('drinkCategoryInput');
+      catInput.innerHTML = categories
+        .map((c) => `<option value="${escapeHtml(c.categoryName)}">${escapeHtml(c.categoryName)}</option>`)
+        .join('');
+
+      const drink = drinkId ? PortalStore.getMenu().find((m) => m.id === drinkId) : null;
+      document.getElementById('menuModalTitle').textContent = drink ? `Edit ${drink.menuName}` : 'Add New Drink';
+      document.getElementById('editDrinkId').value = drink ? drink.id : '';
+      document.getElementById('drinkNameInput').value = drink ? drink.menuName : '';
+      document.getElementById('drinkCategoryInput').value = drink ? drink.category : (categories[0]?.categoryName || 'Coffee');
+      document.getElementById('drinkPriceInput').value = drink ? Number(drink.price).toFixed(2) : '11.60';
+      document.getElementById('drinkStockInput').value = drink ? (drink.stockCount ?? 25) : 25;
+      document.getElementById('drinkTagInput').value = drink ? (drink.featuredTag || '') : '';
+      document.getElementById('drinkDescInput').value = drink ? (drink.description || '') : '';
+
+      const imgSel = document.getElementById('drinkImageInput');
+      if (drink && drink.image) {
+        if (!Array.from(imgSel.options).some((opt) => opt.value === drink.image)) {
+          const opt = document.createElement('option');
+          opt.value = drink.image;
+          opt.textContent = drink.menuName + ' (Current Image)';
+          imgSel.appendChild(opt);
+        }
+        imgSel.value = drink.image;
+      }
+
+      openModal('menuItemModal');
+    }
+
+    document.getElementById('menuItemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editDrinkId').value.trim();
+      const menuName = document.getElementById('drinkNameInput').value.trim();
+      const category = document.getElementById('drinkCategoryInput').value;
+      const price = parseFloat(document.getElementById('drinkPriceInput').value);
+      const stockCount = parseInt(document.getElementById('drinkStockInput').value, 10) || 0;
+      const featuredTag = document.getElementById('drinkTagInput').value;
+      const image = document.getElementById('drinkImageInput').value;
+      const description = document.getElementById('drinkDescInput').value.trim();
+
+      if (!menuName || !Number.isFinite(price) || price <= 0) {
+        showToast('Please enter a valid drink name and price.');
+        return;
+      }
+
+      PortalStore.upsertMenuItem({
+        id: id || undefined,
+        menuName,
+        category,
+        price,
+        stockCount,
+        availability: stockCount > 0,
+        featuredTag,
+        image,
+        description
+      });
+
+      closeModal('menuItemModal');
+      showToast(id ? `Updated "${menuName}".` : `Added "${menuName}" to ${category}!`);
+      renderAll();
+    });
+
+    /* ==================== PANEL 5: DRINK CATEGORIES ==================== */
+    function renderCategories() {
+      const categories = PortalStore.getCategories();
+      const menu = PortalStore.getMenu();
+
+      document.getElementById('categoriesGrid').innerHTML = categories
+        .map((cat) => {
+          const items = menu.filter((m) => m.category === cat.categoryName);
+          const availableCount = items.filter((m) => m.availability).length;
+          return `
+            <article class="cat-manage-card">
+              <div class="cat-manage-head">
+                <span class="cat-id-badge">${escapeHtml(cat.categoryID)}</span>
+                <span class="status-pill status-instock">${availableCount}/${items.length} In Stock</span>
+              </div>
+              <h3>${escapeHtml(cat.categoryName)}</h3>
+              <p>${escapeHtml(cat.description)}</p>
+              <div class="cat-manage-foot">
+                <small style="color:var(--muted);font-weight:700;">${items.length} beverage${items.length === 1 ? '' : 's'} listed</small>
+                <div class="order-action-group">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="openCategoryModal('${escapeHtml(cat.categoryID)}')">Edit</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" onclick="handleDeleteCategory('${escapeHtml(cat.categoryID)}')">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openCategoryModal(categoryID = '') {
+      const cat = categoryID ? PortalStore.getCategories().find((c) => c.categoryID === categoryID) : null;
+      document.getElementById('categoryModalTitle').textContent = cat ? `Edit ${cat.categoryName}` : 'Add Drink Category';
+      document.getElementById('editCategoryId').value = cat ? cat.categoryID : '';
+      document.getElementById('catNameInput').value = cat ? cat.categoryName : '';
+      document.getElementById('catDescInput').value = cat ? cat.description : '';
+      openModal('categoryModal');
+    }
+
+    function handleDeleteCategory(categoryID) {
+      const cat = PortalStore.getCategories().find((c) => c.categoryID === categoryID);
+      if (!cat) return;
+      if (!confirm(`Delete category "${cat.categoryName}"?`)) return;
+      PortalStore.deleteCategory(categoryID);
+      showToast(`Deleted category "${cat.categoryName}".`);
+      renderAll();
+    }
+
+    document.getElementById('categoryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const categoryID = document.getElementById('editCategoryId').value.trim();
+      const categoryName = document.getElementById('catNameInput').value.trim();
+      const description = document.getElementById('catDescInput').value.trim();
+      if (!categoryName) return;
+
+      PortalStore.upsertCategory({ categoryID: categoryID || undefined, categoryName, description });
+      closeModal('categoryModal');
+      showToast(`Category "${categoryName}" saved.`);
+      renderAll();
+    });
+
+    /* ==================== PANEL 6: REVIEW MODERATION ==================== */
+    function renderReviewsMod() {
+      const reviews = PortalStore.getReviews();
+      const filtered = reviews.filter((r) => reviewModFilter === 'All' || r.moderationStatus === reviewModFilter);
+
+      const container = document.getElementById('reviewsModContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No customer reviews under "${reviewModFilter}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((rev) => {
+          const stars = '★'.repeat(rev.rating || 5) + '☆'.repeat(5 - (rev.rating || 5));
+          const statusCls =
+            rev.moderationStatus === 'Approved'
+              ? 'status-approved'
+              : rev.moderationStatus === 'Denied'
+              ? 'status-denied'
+              : 'status-pending';
+
+          return `
+            <article class="mod-review-card">
+              <div class="mod-avatar">${escapeHtml(rev.initials || 'SP')}</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+                  <strong style="color:var(--espresso);">${escapeHtml(rev.name)}</strong>
+                  <span style="font-size:0.78rem;color:var(--muted);">${escapeHtml(rev.timeAgo)} • ${escapeHtml(rev.drink || 'Order Review')}</span>
+                  <span class="status-pill ${statusCls}">${escapeHtml(rev.moderationStatus)}</span>
+                </div>
+                <div class="mod-stars">${stars}</div>
+                <p style="font-size:0.9rem;color:var(--text);">${escapeHtml(rev.comment)}</p>
+                <div class="mod-actions">
+                  ${
+                    rev.moderationStatus !== 'Approved'
+                      ? `<button type="button" class="btn btn-teal btn-sm" onclick="handleModerateReview('${escapeHtml(rev.id)}', 'Approved')">✓ Approve &amp; Publish</button>`
+                      : ''
+                  }
+                  ${
+                    rev.moderationStatus !== 'Pending'
+                      ? `<button type="button" class="btn btn-soft btn-sm" onclick="handleModerateReview('${escapeHtml(rev.id)}', 'Pending')">Hold Pending</button>`
+                      : ''
+                  }
+                  ${
+                    rev.moderationStatus !== 'Denied'
+                      ? `<button type="button" class="btn btn-danger-outline btn-sm" onclick="handleModerateReview('${escapeHtml(rev.id)}', 'Denied')">✕ Deny</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+              <div class="mod-review-photo">
+                <img src="${escapeHtml(rev.photo || 'assets/drinks/Spanish Latte.jpeg')}" alt="Review photo" onerror="handleImgFallback(this, 'REVIEW')" />
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function handleModerateReview(reviewId, status) {
+      PortalStore.moderateReview(reviewId, status);
+      showToast(`Review status updated to "${status}".`);
+      renderAll();
+    }
+
+    /* ==================== PANEL 7: ACCOUNTS ==================== */
+    function renderAccounts() {
+      const query = (document.getElementById('accountSearchInput').value || '').trim().toLowerCase();
+      const table = document.getElementById('accountsTable');
+
+      if (accountRoleTab === 'customers') {
+        const list = PortalStore.getCustomers().filter(
+          (c) =>
+            !query ||
+            c.username.toLowerCase().includes(query) ||
+            c.email.toLowerCase().includes(query) ||
+            c.accountID.toLowerCase().includes(query)
+        );
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Account ID</th>
+              <th>Customer Name</th>
+              <th>Contact</th>
+              <th>Orders</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              list.length
+                ? list
+                    .map(
+                      (c) => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.accountID)}</strong><br/><small style="color:var(--muted);">${escapeHtml(c.joinedDate)}</small></td>
+                    <td><strong>${escapeHtml(c.username)}</strong></td>
+                    <td>${escapeHtml(c.email)}<br/><small style="color:var(--muted);">${escapeHtml(c.phone)}</small></td>
+                    <td><strong>${c.ordersCount}</strong></td>
+                    <td><span class="status-pill ${c.status === 'Active' ? 'status-active' : 'status-suspended'}">${escapeHtml(c.status)}</span></td>
+                    <td>
+                      <button type="button" class="btn btn-soft btn-sm" onclick="handleToggleCustomer('${escapeHtml(c.accountID)}')">
+                        ${c.status === 'Active' ? 'Suspend' : 'Activate'}
+                      </button>
+                    </td>
+                  </tr>
+                `
+                    )
+                    .join('')
+                : `<tr><td colspan="6"><div class="empty-state">No matching customer accounts.</div></td></tr>`
+            }
+          </tbody>
+        `;
+      } else if (accountRoleTab === 'riders') {
+        const list = PortalStore.getRiders().filter(
+          (r) =>
+            !query ||
+            r.riderName.toLowerCase().includes(query) ||
+            r.riderID.toLowerCase().includes(query) ||
+            r.vehicleNumber.toLowerCase().includes(query)
+        );
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Rider ID</th>
+              <th>Rider Name</th>
+              <th>Vehicle &amp; Zone</th>
+              <th>Contact</th>
+              <th>Shift Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map(
+                (r) => `
+              <tr>
+                <td><strong>${escapeHtml(r.riderID)}</strong></td>
+                <td><strong>${escapeHtml(r.riderName)}</strong></td>
+                <td><strong>${escapeHtml(r.vehicleNumber)}</strong> (${escapeHtml(r.vehicleModel)})<br/><small style="color:var(--muted);">${escapeHtml(r.zone)}</small></td>
+                <td>${escapeHtml(r.phoneNumber)}<br/><small style="color:var(--muted);">${escapeHtml(r.email)}</small></td>
+                <td><span class="status-pill ${r.onDuty ? 'status-active' : 'status-suspended'}">${escapeHtml(r.status)}</span></td>
+                <td>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="handleToggleRider('${escapeHtml(r.riderID)}')">
+                    ${r.onDuty ? 'Set Off Duty' : 'Set On Duty'}
+                  </button>
+                </td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        `;
+      } else {
+        const list = PortalStore.getStaff().filter(
+          (s) =>
+            !query ||
+            s.adminName.toLowerCase().includes(query) ||
+            s.role.toLowerCase().includes(query) ||
+            s.email.toLowerCase().includes(query)
+        );
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Admin ID</th>
+              <th>Staff Name</th>
+              <th>Operational Role</th>
+              <th>Contact</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map(
+                (s) => `
+              <tr>
+                <td><strong>${escapeHtml(s.adminID)}</strong></td>
+                <td><strong>${escapeHtml(s.adminName)}</strong></td>
+                <td>${escapeHtml(s.role)}</td>
+                <td>${escapeHtml(s.email)}<br/><small style="color:var(--muted);">${escapeHtml(s.phone)}</small></td>
+                <td><span class="status-pill status-active">${escapeHtml(s.status)}</span></td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        `;
+      }
+    }
+
+    function handleToggleCustomer(accountID) {
+      const updated = PortalStore.toggleCustomerStatus(accountID);
+      if (updated) {
+        showToast(`Customer ${updated.username} is now ${updated.status}.`);
+        renderAll();
+      }
+    }
+
+    function handleToggleRider(riderID) {
+      const updated = PortalStore.toggleRiderDuty(riderID);
+      if (updated) {
+        showToast(`Rider ${updated.riderName} is now ${updated.status}.`);
+        renderAll();
+      }
+    }
+
+    function openAddRiderModal() {
+      document.getElementById('addRiderForm').reset();
+      document.getElementById('riderZoneInput').value = 'Kuala Terengganu / UMT';
+      openModal('addRiderModal');
+    }
+
+    document.getElementById('addRiderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const riderName = document.getElementById('riderNameInput').value.trim();
+      const phoneNumber = document.getElementById('riderPhoneInput').value.trim();
+      const email = document.getElementById('riderEmailInput').value.trim();
+      const vehicleNumber = document.getElementById('riderVehicleInput').value.trim();
+      const zone = document.getElementById('riderZoneInput').value.trim();
+      if (!riderName || !phoneNumber || !vehicleNumber) return;
+
+      const added = PortalStore.addRider({ riderName, phoneNumber, email, vehicleNumber, zone });
+      closeModal('addRiderModal');
+      showToast(`Registered rider ${added.riderName} (${added.riderID})!`);
+      accountRoleTab = 'riders';
+      document.querySelectorAll('#accountRoleTabs .filter-pill').forEach((p) => {
+        p.classList.toggle('active', p.dataset.role === 'riders');
+      });
+      renderAll();
+    });
+
+    /* ==================== FILTER & INPUT EVENTS ==================== */
+    document.querySelectorAll('#orderStatusFilters .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#orderStatusFilters .filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        orderStatusFilter = pill.dataset.status;
+        renderOrders();
+      });
+    });
+
+    document.querySelectorAll('#paymentStatusFilters .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#paymentStatusFilters .filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        paymentFilter = pill.dataset.payfilter;
+        renderPayments();
+      });
+    });
+
+    document.querySelectorAll('#reviewModFilters .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#reviewModFilters .filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        reviewModFilter = pill.dataset.mod;
+        renderReviewsMod();
+      });
+    });
+
+    document.querySelectorAll('#accountRoleTabs .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#accountRoleTabs .filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        accountRoleTab = pill.dataset.role;
+        renderAccounts();
+      });
+    });
+
+    document.getElementById('orderSearchInput').addEventListener('input', renderOrders);
+    document.getElementById('menuCatFilter').addEventListener('change', renderMenuTable);
+    document.getElementById('menuStockFilter').addEventListener('change', renderMenuTable);
+    document.getElementById('menuSearchInput').addEventListener('input', renderMenuTable);
+    document.getElementById('accountSearchInput').addEventListener('input', renderAccounts);
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      if (!confirm('Reset demo orders, payment proofs, inventory & reviews to initial state?')) return;
+      PortalStore.resetDemoData();
+      showToast('Demo data restored to default state.');
+      renderAll();
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      showToast('Logged out of Admin Portal.');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 500);
+    });
+
+    /* Cross-tab real-time sync with Rider Portal & Storefront */
+    window.addEventListener('storage', () => {
+      enforceRoleAccess();
+      PortalStore.syncLatestCustomerCheckout();
+      renderAll();
+    });
+
+    function renderAll() {
+      renderHeaderAndBadges();
+      renderOverview();
+      renderOrders();
+      renderPayments();
+      renderMenuTable();
+      renderCategories();
+      renderReviewsMod();
+      renderAccounts();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
